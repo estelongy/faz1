@@ -120,6 +120,21 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url)
   }
 
+  // Gecici sifreyle acilmis hesap: once /sifre-yenile. Orada yeni sifre,
+  // e-posta ve dogum yili alinir. Bayrak user_metadata'da tutulur ki
+  // her istekte veritabanina gidilmesin (sifre-yenile ekrani temizler).
+  if (
+    session &&
+    (session.user.user_metadata as Record<string, unknown>)?.must_change_password === true &&
+    !pathname.startsWith('/sifre-yenile') &&
+    !pathname.startsWith('/cikis')
+  ) {
+    const url = request.nextUrl.clone()
+    url.pathname = '/sifre-yenile'
+    if (isProtected) url.searchParams.set('next', pathname)
+    return NextResponse.redirect(url)
+  }
+
   // Admin-only rotalar: giriş yok → /giris, admin değil → /panel
   const isAdminOnly = ADMIN_ONLY.some(p => pathname.startsWith(p))
   if (isAdminOnly) {

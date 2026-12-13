@@ -168,9 +168,12 @@ function GirisInner() {
             <>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className={labelCls}>E-posta</label>
-                  <input type="email" required value={email} onChange={e => setEmail(e.target.value)}
-                    placeholder="ornek@email.com" className={inputCls} />
+                  {/* Telefon da e-posta da kabul: type="email" olsaydi
+                      tarayici numarayi gecersiz sayardi. */}
+                  <label className={labelCls}>Telefon veya e-posta</label>
+                  <input type="text" required value={email} onChange={e => setEmail(e.target.value)}
+                    autoComplete="username"
+                    placeholder="05XX XXX XX XX veya ornek@email.com" className={inputCls} />
                 </div>
                 <div>
                   <div className="flex items-center justify-between mb-2">

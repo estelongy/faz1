@@ -39,11 +39,18 @@ export async function POST(req: Request): Promise<Response> {
   } catch {
     return NextResponse.json({ error: 'Geçersiz istek' }, { status: 400 })
   }
-  const email = body.email?.trim().toLowerCase()
+  // Tek alan: telefon da e-posta da kabul edilir. Hizli uyelikle acilan
+  // hesaplarin e-postasi ilk girise kadar yok; onlar numarayla girer.
+  const girdi = body.email?.trim().toLowerCase() ?? ''
   const password = body.password
-  if (!email || !password) {
-    return NextResponse.json({ error: 'E-posta ve şifre zorunludur' }, { status: 400 })
+  if (!girdi || !password) {
+    return NextResponse.json({ error: 'Telefon veya e-posta ve şifre zorunludur' }, { status: 400 })
   }
+  const rakam = girdi.replace(/\D/g, '').replace(/^90/, '').replace(/^0/, '')
+  const telefon = !girdi.includes('@') && rakam.length === 10 && rakam.startsWith('5')
+    ? '+90' + rakam
+    : null
+  const email = girdi
 
   const bypass = LOCKOUT_BYPASS_EMAILS.has(email)
 
@@ -67,7 +74,9 @@ export async function POST(req: Request): Promise<Response> {
 
   // 3. Supabase login (cookie'leri SSR client set eder)
   const supabase = await createClient()
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+  const { data, error } = await supabase.auth.signInWithPassword(
+    telefon ? { phone: telefon, password } : { email, password }
+  )
 
   if (error) {
     // 4a. Başarısız → IP sayacı + (opsiyonel) hesap sayacı arttır (bypass hariç)

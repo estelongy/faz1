@@ -1,27 +1,21 @@
 'use client'
 
 import { useState, useEffect, Suspense } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/client'
-import PhoneOtpStep from '@/components/PhoneOtpStep'
 import { GALAXY_THEMES, resolveGalaxy, type Galaxy } from '@/lib/galaxy-themes'
 
 import SafeLink from '@/components/SafeLink'
-type Step = 'form' | 'otp' | 'verify'
+type Step = 'form' | 'smsGitti'
 
 function KayitInner() {
-  const router = useRouter()
   const searchParams = useSearchParams()
   const galaxy: Galaxy = resolveGalaxy(searchParams.get('g'))
   const t = GALAXY_THEMES[galaxy]
 
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName]   = useState('')
-  const [email, setEmail]         = useState('')
   const [phone, setPhone]         = useState('')
-  const [password, setPassword]   = useState('')
-  const [birthYear, setBirthYear] = useState('')
   const [agreed, setAgreed]       = useState(false)
   const [refCode, setRefCode]     = useState('')
 
@@ -41,14 +35,7 @@ function KayitInner() {
   const [error, setError]     = useState<string | null>(null)
 
   // OTP state — sadece doğrulanacak telefon
-  const [otpPhone, setOtpPhone] = useState('')
 
-  function formatPhone(raw: string) {
-    const d = raw.replace(/\D/g, '')
-    if (d.startsWith('90')) return `+${d}`
-    if (d.startsWith('0')) return `+90${d.slice(1)}`
-    return `+90${d}`
-  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -58,22 +45,8 @@ function KayitInner() {
       setError('Ad ve soyad zorunludur.')
       return
     }
-    if (!email.trim()) {
-      setError('E-posta adresi zorunludur.')
-      return
-    }
-    const birthYearNum = parseInt(birthYear)
-    const currentYear = new Date().getFullYear()
-    if (!birthYear || isNaN(birthYearNum) || birthYearNum < 1900 || birthYearNum > currentYear - 18) {
-      setError('Geçerli bir doğum yılı girin (18 yaş ve üzeri).')
-      return
-    }
     if (phone.replace(/\D/g, '').length < 10) {
       setError('Geçerli bir telefon numarası girin.')
-      return
-    }
-    if (password.length < 8) {
-      setError('Şifre en az 8 karakter olmalıdır.')
       return
     }
     if (!agreed) {
@@ -81,57 +54,35 @@ function KayitInner() {
       return
     }
 
-    // Phone OTP adımına geç — PhoneOtpStep component autoSend ile SMS atar
-    setOtpPhone(formatPhone(phone))
-    setStep('otp')
-  }
-
-  // OTP doğrulandıktan SONRA hesap oluştur, giriş yap, panele at
-  async function handleOtpVerified() {
-    setError(null)
+    // Hesap gecici sifreyle acilir, sifre SMS ile gider. E-posta, dogum yili
+    // ve kalici sifre ilk giriste /sifre-yenile ekraninda alinir.
     setLoading(true)
-    const birthYearNum = parseInt(birthYear)
-    const e164 = formatPhone(phone)
-
-    const res = await fetch('/api/kayit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        email,
-        password,
-        phone: e164,
-        first_name: firstName.trim(),
-        last_name: lastName.trim(),
-        birth_year: birthYearNum,
-        phone_verified: true,
-        referral_code: refCode.trim() || undefined,
-        signup_source: galaxy,
-      }),
-    })
-    const result = await res.json()
-    if (!res.ok) {
-      setError(result.error || 'Hesap oluşturulamadı.')
+    try {
+      const res = await fetch('/api/hizli-kayit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          first_name: firstName.trim(),
+          last_name: lastName.trim(),
+          phone,
+          sozlesme: true,
+          signup_source: galaxy,
+          referral_code: refCode.trim() || undefined,
+        }),
+      })
+      const result = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setError(result.error || 'Hesap oluşturulamadı.')
+        return
+      }
+      setStep('smsGitti')
+    } catch {
+      setError('Ağ hatası. Lütfen tekrar deneyin.')
+    } finally {
       setLoading(false)
-      setStep('form')
-      return
     }
-    const supabase = createClient()
-    const { error: signInErr } = await supabase.auth.signInWithPassword({ email, password })
-    setLoading(false)
-    if (signInErr) { setStep('verify'); return }
-    // Galaksi context'i varsa kullanıcı o galaksiye dönsün (kayıt olduğu evren)
-    router.push(galaxy !== 'default' ? `/${galaxy}` : '/panel')
-    router.refresh()
   }
 
-  async function handleResendEmail() {
-    setLoading(true)
-    setError(null)
-    const supabase = createClient()
-    const { error } = await supabase.auth.resend({ type: 'signup', email })
-    if (error) setError('E-posta tekrar gönderilemedi.')
-    setLoading(false)
-  }
 
   // ─── Ortak class şablonları ──────────────────────────────────────────
   const inputCls = `w-full px-4 py-3 ${t.inputBg} border ${t.inputBorder} rounded-xl ${t.inputText} ${t.inputPlaceholder} focus:outline-none ${t.inputFocus} transition-colors`
@@ -141,57 +92,32 @@ function KayitInner() {
   const homeLabel = galaxy === 'default' ? 'Anasayfa' : t.name
 
   // ─── SMS OTP Doğrulama Ekranı ─────────────────────────────────────────
-  if (step === 'otp') return (
-    <main className={`min-h-screen bg-gradient-to-b ${t.bgFrom} ${t.bgVia} ${t.bgTo} flex items-center justify-center p-4`}>
-      <div className="w-full max-w-md">
-        <div className={`${t.cardBg} backdrop-blur-sm rounded-2xl p-8 border ${t.cardBorder} shadow-xl`}>
-          <PhoneOtpStep
-            phone={otpPhone}
-            onVerified={handleOtpVerified}
-            onBack={() => { setStep('form'); setError(null) }}
-          />
-          {error && (
-            <p className={`${t.errorText} text-sm text-center mt-4`}>{error}</p>
-          )}
-          {loading && (
-            <p className={`${t.mutedText} text-sm text-center mt-4`}>Hesap oluşturuluyor…</p>
-          )}
-        </div>
-      </div>
-    </main>
-  )
-
-  // ─── E-posta Doğrulama Ekranı ──────────────────────────────────────────
-  if (step === 'verify') return (
+  // ─── SMS Gönderildi Ekranı ───────────────────────────────────────────
+  if (step === 'smsGitti') return (
     <main className={`min-h-screen bg-gradient-to-b ${t.bgFrom} ${t.bgVia} ${t.bgTo} flex items-center justify-center p-4`}>
       <div className="w-full max-w-md">
         <div className={`${t.cardBg} backdrop-blur-sm rounded-2xl p-8 border ${t.cardBorder} shadow-xl text-center`}>
-          <div className={`w-16 h-16 mx-auto bg-gradient-to-br ${t.iconGradient} rounded-xl flex items-center justify-center mb-4 shadow-lg`}>
-            <svg className={`w-8 h-8 ${t.iconColor}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-emerald-500/15 flex items-center justify-center">
+            <svg className="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h2 className={`text-2xl font-bold ${t.headingText} mb-2`}>E-postanızı doğrulayın</h2>
-          <p className={`${t.mutedText} mb-1`}>
-            <span className={`${t.accent} font-medium`}>{email}</span> adresine doğrulama bağlantısı gönderdik.
+          <h1 className={`text-xl font-bold ${t.headingText} mb-2`}>Hesabın hazır</h1>
+          <p className={`${t.mutedText} text-sm mb-6`}>
+            Giriş şifreni <span className={t.headingText}>+90 {phone}</span> numarasına SMS ile gönderdik.
+            İlk girişinde kendi şifreni belirleyeceksin.
           </p>
-          <p className={`${t.mutedText} text-sm mb-6 opacity-80`}>Spam kutunuzu da kontrol edin.</p>
-          {error && <div className={`${errorBoxCls} mb-4`}>{error}</div>}
-          <button onClick={handleResendEmail} disabled={loading}
-            className={`w-full py-3 ${t.inputBg} border ${t.inputBorder} hover:opacity-80 disabled:opacity-50 ${t.headingText} font-medium rounded-xl text-sm transition-colors mb-3`}>
-            {loading ? 'Gönderiliyor...' : 'Tekrar gönder'}
-          </button>
-          <SafeLink href={`/giris${galaxy !== 'default' ? `?g=${galaxy}` : ''}`}
-            className={`inline-flex items-center justify-center w-full py-3 bg-gradient-to-r ${t.buttonGradient} ${t.buttonHover} ${t.buttonText} font-semibold rounded-xl shadow-lg`}>
-            Giriş sayfasına dön
+          <SafeLink
+            href={`/giris${galaxy !== 'default' ? `?g=${galaxy}` : ''}`}
+            className={`block w-full py-3.5 rounded-xl font-semibold text-center bg-gradient-to-r ${t.buttonGradient} ${t.buttonHover} ${t.buttonText} shadow-lg transition-all`}
+          >
+            Giriş Yap
           </SafeLink>
         </div>
       </div>
     </main>
   )
 
-  // ─── Kayıt Formu ───────────────────────────────────────────────────────
   return (
     <main className={`min-h-screen bg-gradient-to-b ${t.bgFrom} ${t.bgVia} ${t.bgTo} flex items-center justify-center p-4`}>
       <div className="w-full max-w-md">
@@ -233,14 +159,6 @@ function KayitInner() {
               </div>
             </div>
 
-            {/* Doğum Yılı */}
-            <div>
-              <label className={labelCls}>Doğum Yılı <span className="text-red-500">*</span></label>
-              <input type="number" required min={1900} max={new Date().getFullYear() - 18}
-                value={birthYear} onChange={e => setBirthYear(e.target.value)}
-                placeholder={String(new Date().getFullYear() - 30)} className={inputCls} />
-            </div>
-
             {/* Telefon */}
             <div>
               <label className={labelCls}>Telefon <span className="text-red-500">*</span></label>
@@ -254,35 +172,8 @@ function KayitInner() {
               </div>
             </div>
 
-            {/* E-posta */}
-            <div>
-              <label className={labelCls}>E-posta <span className="text-red-500">*</span></label>
-              <input type="email" required value={email} onChange={e => setEmail(e.target.value)}
-                placeholder="ornek@email.com" className={inputCls} />
-            </div>
-
-            {/* Şifre */}
-            <div>
-              <label className={labelCls}>Şifre <span className="text-red-500">*</span></label>
-              <input type="password" required value={password} onChange={e => setPassword(e.target.value)}
-                placeholder="En az 8 karakter" className={inputCls} />
-              {password.length > 0 && (
-                <div className="mt-2 space-y-1">
-                  <div className="flex gap-1">
-                    {[1, 2, 3, 4].map(i => (
-                      <div key={i} className={`flex-1 h-1 rounded-full transition-colors ${
-                        password.length >= i * 3
-                          ? i <= 1 ? 'bg-red-500' : i <= 2 ? 'bg-amber-500' : i <= 3 ? 'bg-emerald-500' : 'bg-[#00d4ff]'
-                          : t.mode === 'light' ? 'bg-slate-200' : 'bg-slate-700'
-                      }`} />
-                    ))}
-                  </div>
-                  <p className={`${t.strengthText} text-sm`}>
-                    {password.length < 6 ? 'Çok zayıf' : password.length < 8 ? 'Zayıf' : password.length < 12 ? 'Orta' : password.length < 16 ? 'Güçlü' : 'Çok güçlü'}
-                  </p>
-                </div>
-              )}
-            </div>
+            {/* E-posta, doğum yılı ve şifre ilk girişte alınır:
+                hesap geçici şifreyle açılır, şifre SMS ile gider. */}
 
             {/* Referans kodu (opsiyonel) */}
             <div>
