@@ -116,8 +116,19 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </svg>
           </div>
           <span className="text-white text-sm font-bold flex-1">Admin Panel</span>
-          <span className="text-slate-600 text-sm">Estelongy</span>
+          <span className="text-slate-600 text-sm pr-20">Estelongy</span>
         </Link>
+        {/* Çıkış sabit: menü şeridi yatay kaydığı için oradaki düğme
+            ekrana sığmayabiliyordu — burası her zaman görünür */}
+        <form action={handleSignOut} className="absolute top-0 right-3 h-12 flex items-center z-10">
+          <button type="submit" aria-label="Çıkış yap"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-slate-400 hover:text-red-400 transition-all">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Çıkış
+          </button>
+        </form>
         {/* Nav row */}
         <nav className="flex gap-1 px-3 pb-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {NAV.map(({ href, label, icon, exact }) => (
@@ -158,13 +169,15 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </div>
         </Link>
 
-        <nav className="flex-1 p-3 space-y-1">
+        {/* min-h-0 + overflow-y-auto: menü uzayınca kendi içinde kayar,
+            alttaki çıkış bölümü ekran dışına taşmaz */}
+        <nav className="flex-1 min-h-0 overflow-y-auto p-3 space-y-1">
           {NAV.map(({ href, label, icon, exact }) => (
             <AdminNavLink key={href} href={href} label={label} icon={icon} exact={exact} />
           ))}
         </nav>
 
-        <div className="p-3 border-t border-slate-800 space-y-2">
+        <div className="shrink-0 p-3 border-t border-slate-800 space-y-2">
           <SafeLink
             href="/panel"
             className="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-slate-800 transition-all text-base font-semibold"
