@@ -2,7 +2,7 @@
 
 export const dynamic = 'force-dynamic'
 
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 
@@ -16,7 +16,7 @@ import { createClient } from '@/lib/supabase/client'
  *   - e-posta     (tek kurtarma kapısı; numara değişirse hesap yoksa gider)
  *   - doğum yılı  (skor yaşa göre normalize ediliyor)
  */
-export default function SifreYenilePage() {
+function SifreYenileIcerik() {
   const router = useRouter()
   const params = useSearchParams()
   const next = params.get('next') || '/panel'
@@ -157,5 +157,14 @@ export default function SifreYenilePage() {
         </button>
       </div>
     </main>
+  )
+}
+
+/** useSearchParams prerender sirasinda Suspense sinirı ister. */
+export default function SifreYenilePage() {
+  return (
+    <Suspense fallback={null}>
+      <SifreYenileIcerik />
+    </Suspense>
   )
 }
