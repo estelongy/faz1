@@ -25,13 +25,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Eksik alan' }, { status: 400 })
     }
 
-    // Klinik randevu kabul modu: auto_confirm true → direkt confirmed, false → pending (klinik onayı bekler)
+    // Randevu klinik onayini bekler: slot, hekim kabul edene kadar kesin kapanmaz.
+    // Jeton da kabul aninda dusuyor (consume_credit) — otomatik onayda o adim
+    // hic yasanmadigi icin sayac donmez. Varsayilan bu yuzden 'pending';
+    // yalnizca klinik acikca auto_confirm=true secerse dogrudan onaylanir.
     const { data: clinicRow } = await supabase
       .from('clinics')
       .select('auto_confirm_appointments')
       .eq('id', clinicId)
       .maybeSingle()
-    const initialStatus = clinicRow?.auto_confirm_appointments === false ? 'pending' : 'confirmed'
+    const initialStatus = clinicRow?.auto_confirm_appointments === true ? 'confirmed' : 'pending'
 
     const { data, error } = await supabase
       .from('appointments')

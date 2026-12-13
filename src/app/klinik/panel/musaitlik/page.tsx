@@ -19,6 +19,17 @@ export default async function MusaitlikPage() {
     .single()
   if (!clinic) redirect('/klinik/panel')
 
+  // Musaitligin tek kaynagi klinik panelidir. Panel kullanan klinik icin bu
+  // eski ekran gecersiz: clinic_availability artik gorunum, yazilamaz.
+  // Panel kullanmayan klinikler eski ekranda kalir.
+  const { data: panelRow } = await supabase
+    .from('internal_availability')
+    .select('day_of_week')
+    .eq('owner_id', user.id)
+    .limit(1)
+    .maybeSingle()
+  if (panelRow) redirect('/klinik/panel/muhasebe/randevu/musaitlik')
+
   const { data: availability } = await supabase
     .from('clinic_availability')
     .select('id, day_of_week, start_time, end_time, slot_duration_minutes, is_active')
