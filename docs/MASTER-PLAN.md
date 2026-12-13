@@ -28,6 +28,31 @@ Cilt bakımı bunun için. Uyku düzeni bunun için. Mezoterapi bunun için. NAD
 
 Bugün bunlar birbirinden kopuk konuşuluyor; her biri kendi dünyasında haklı. **Skor hepsini aynı birimde ölçüyor** — karşılaştırılabilir kılıyor. Kirliliğin çözümü budur: bir şey skoru ne kadar değiştiriyorsa o kadar değerlidir.
 
+### Üç halka
+
+Ölçüm merkezdeyse, ondan çıkan her şey bir zincir oluşturur:
+
+| Halka | Ne yapar | Neye dayanır |
+|---|---|---|
+| **1. Takip** | Ölçüm, geçmiş, protokol | Zincirin temeli |
+| **2. Klinik önermesi** | Skor yönlendirir, hekime gider, onay alır | Takibe |
+| **3. Satış (ürün önermesi)** | Skor ve geçmiş ürünü önerir | Takip + kliniğe |
+
+Her halka öncekine dayanır. **Takip yoksa klinik önerisi dayanaksız; klinik yoksa ürün önerisi reklamdır** — ve bu, *"reklam değil gerekçeli yönlendirme"* ilkesine aykırı olur.
+
+Bu yüzden EsteStore rastgele ertelenmiş değil: **zincirin üçüncü halkası olduğu için sonra geliyor.**
+
+### İki eksen: inşa ve düzeltme
+
+| Eksen | Sıra |
+|---|---|
+| **İnşa** | takip → klinik → satış |
+| **Düzeltme** | satış → klinik → takip (**tersten**) |
+
+Satış halkası beklemeye alındığı için **düzeltmesi de ertelendi.** Mağaza ekranları, mobil uyum, sepet akışı — hiçbirine dokunulmuyor; zaten gizli.
+
+Şu an yalnızca **takip halkası** düzeltiliyor.
+
 ## 4. İKİ YÖNLÜ TAKİP
 
 | Yön | Soru | Çıktı |
@@ -138,7 +163,7 @@ Klinik yazılım için değil, **doğru hastayı doğru zamanda** aldığı içi
 
 | Parça | Durum | Gerçek veri |
 |---|---|---|
-| Üyelik / auth | ✅ | 101 üye |
+| Üyelik / auth | ✅ | **40 gerçek üye** (27 giriş yapmış, 14 analiz yapmış) · +61 simülasyon kaydı (`@estelongy.test`, 10 Haz toplu üretim) |
 | Selfie analizi | ✅ | 130 analiz |
 | Skor üretimi | ✅ | 157 skor / 13 kişi |
 | **Tekrar ölçüm** | ✅ | **9 kişi birden fazla** |
@@ -173,7 +198,12 @@ Klinik yazılım için değil, **doğru hastayı doğru zamanda** aldığı içi
 4. Tema kopuyor — koyu / mor / beyaz
 5. Demo skorlar rastgele ve kötü (51, 63, "Çok Düşük")
 6. Dört ekran derinlik — ana sayfa → BiyoAGE → giriş → analiz
-7. EsteStore her yerde görünür (menü, kart, footer)
+7. ~~EsteStore her yerde görünür~~ ✅ **çözüldü** (bayrak, commit `c19bc8a`)
+
+**Sonradan bulunan:**
+8. **Üye pasife alma çalışmıyor** — admin `is_active`'i kapatabiliyor ama middleware/giriş akışı bunu hiç kontrol etmiyor. Pasif üye siteye girmeye devam eder; yalnızca admin listesinde pasif görünür. (Klinik tarafı sağlam: rol `clinic`→`user` düştüğü için gerçek engel var.)
+9. **Site içeriği admin panelinden yönetilemiyor** — ana sayfa metinleri, başlıklar, kartlar, menü, footer hepsi kodda. Bir cümle değişikliği bile yeni dağıtım gerektiriyor. (`app_settings` tablosu var ama kullanılmıyor.)
+10. **61 simülasyon kaydı istatistikleri bozuyor** — admin panelinde 101 üye görünüyor, gerçek 40.
 
 ---
 
@@ -229,7 +259,7 @@ Klinik yazılım için değil, **doğru hastayı doğru zamanda** aldığı içi
 
 | | Ne zaman |
 |---|---|
-| EsteStore | Kullanıcı tabanı oluşunca |
+| EsteStore (satış halkası) | **Takip ve klinik önermesi oturunca.** Dayanaksız ürün önerisi reklam olur |
 | Mobil app | Web kanıtlandıktan sonra, **tek app** |
 | AI asistan | Protokol ve veri oturunca |
 | Gelir modeli | **Otorite kurulunca** — kurucu kararı: *"önce otör olmayı başaralım"* |
