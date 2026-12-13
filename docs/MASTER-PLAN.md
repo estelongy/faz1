@@ -93,16 +93,66 @@ Bu yüzden skor sadece görüntüden olamaz. Kan değeri, uyku, metabolik veri d
 
 Koruyucu hekimliğin dijital yönetimi, ama **dar alanda.**
 
-## 8. KLİNİĞE SUNULAN
+## 8. KLİNİĞE SUNULAN — iki ayrı şey
 
-| Ne | Değeri |
+Kliniğin elinde **iki ayrı kutu** var. Aynı panelden girilir ama farklı şeylerdir.
+
+### 8.1 Klinik Yönetimi — hediye
+
+Hekimin kendi işini yürüttüğü basit CRM: hasta kartı, işlem, fotoğraf, tahsilat,
+randevu defteri, referans.
+
+| | |
 |---|---|
-| Klinik programı (PMS) | Operasyon kolaylığı |
-| Referans programı | Hasta kazanımı |
-| Randevu yönetimi | Takvim doluluğu |
-| **Hasta yönlendirme** | **Asıl değer** |
+| Kimin | Kliniğin kendisinin |
+| Ücret | **Yok, hiç olmayacak** |
+| Amaç | Hekimi teşvik etmek, sisteme alıştırmak |
+| Kapsam | **Basic kalır.** Stok, SGK, e-fatura, personel YOK |
 
-Klinik yazılım için değil, **doğru hastayı doğru zamanda** aldığı için bağlanır. Ve o yönlendirme ölçümden gelir, reklamdan değil.
+Estelongy'nin **parçası değil, hediyesidir.** Dizinler (Doktorsitesi, HangiDoktor)
+CRM vermez; biz hekimi teşvik etmek için veriyoruz. Ondan para kazanma niyeti yok.
+"Ultra klinik için eksik" olması kusur değil — kimse bunun için ödemiyor.
+
+### 8.2 Estelongy Varlığı — asıl iş
+
+Kliniğin platformdaki görünürlüğü: vitrin profili, müsaitlik, gelen randevu
+talepleri, jeton bakiyesi, yorumlar, akademi.
+
+| | |
+|---|---|
+| Kimin | Estelongy'nin |
+| Ücret | Jeton (bugün ücretsiz hak, ileride ödemeli) |
+| Asıl değer | **Doğru hastayı doğru zamanda almak** |
+
+Ve o yönlendirme ölçümden gelir, reklamdan değil.
+
+### 8.3 İki kutu arasında duvar var
+
+**Kullanıcı verisi klinikle PAYLAŞILMAZ.** Skor, cilt analizi, ölçüm geçmişi —
+hiçbiri hekime gitmez.
+
+Klinik bir randevuda yalnızca şunu görür: **isim, telefon, tarih, hastanın
+yazdığı not.**
+
+Neden:
+- Kullanıcı kendini ölçmeye geldi; verisinin bir kliniğe gitmesi güveni bitirir
+- Sağlık verisi KVKK'da özel nitelikli — her paylaşım ayrı rıza, ayrı risk
+- Veri hekime giderse hekim hastayı doğrudan arar, Estelongy devre dışı kalır
+- Bir kez paylaşılan veri geri alınamaz
+
+Fayda hekime, zarar kullanıcıya ve platforma. Dengesiz.
+
+**Tek istisna (ileride):** kullanıcının kendisi ister. Randevu alırken
+"skorumu hekimle paylaş" kutusu — tek seferlik, geri alınabilir. Veri hekime
+platformdan değil kullanıcıdan gider. Bugün uygulanmıyor.
+
+**CRM'deki hasta ile Estelongy üyesi aynı kişi değildir.** Kliniğin 146 hastasının
+çoğu siteye hiç girmemiştir. İki liste birleştirilmez.
+
+### 8.4 "Klinik onaylı" devam ediyor
+
+Vazgeçilen şey veri paylaşımıydı, doğrulama değil. KYC, diploma kontrolü,
+onaylı rozet — hepsi kalır. Bunun için kliniğin kullanıcı verisini görmesi gerekmez.
 
 ## 9. ESTELONGY NE DEĞİLDİR
 
