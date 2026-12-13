@@ -216,8 +216,7 @@ export default async function BiyoAGEPage() {
             <p className="text-slate-700 text-base leading-relaxed">
               BiyoAGE, biyolojik yaşlanmanı ölçülebilir kılar. Skor bir hedef değil, bir başlangıç çizgisi.
               Aksiyon <span className="text-[#10876B] font-semibold">EsteKlinik</span>&apos;te,
-              süreklilik <span className="text-[#8B7339] font-semibold">EsteStore</span>&apos;da —
-              ama hepsi bu rakamla başlar.
+              süreklilik düzenli ölçümde — ama hepsi bu rakamla başlar.
             </p>
           </div>
         </section>

@@ -2,6 +2,7 @@
 import type { Metadata } from 'next'
 
 import SafeLink from '@/components/SafeLink'
+import { ESTESTORE_ACIK } from '@/lib/ozellik-bayraklari'
 export const metadata: Metadata = {
   title: 'Sayfa Bulunamadı',
 }
@@ -54,8 +55,12 @@ export default function NotFound() {
           <span className="text-slate-800">·</span>
           <Link href="/esteklinik" className="hover:text-slate-400 transition-colors">Klinik Randevu</Link>
           <span className="text-slate-800">·</span>
-          <Link href="/estestore" className="hover:text-slate-400 transition-colors">EsteStore</Link>
-          <span className="text-slate-800">·</span>
+          {ESTESTORE_ACIK && (
+            <>
+              <Link href="/estestore" className="hover:text-slate-400 transition-colors">EsteStore</Link>
+              <span className="text-slate-800">·</span>
+            </>
+          )}
           <Link href="/hakkinda/iletisim" className="hover:text-slate-400 transition-colors">İletişim</Link>
         </div>
       </div>

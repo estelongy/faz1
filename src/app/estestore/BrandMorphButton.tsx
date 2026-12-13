@@ -3,15 +3,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { useGalaxyTransition, type Galaxy } from '@/components/GalaxyTransition'
+import { ESTESTORE_ACIK } from '@/lib/ozellik-bayraklari'
 
 /* ============================================================
    3 sub-brand — her biri kendi kartı, mor noktadan açılır
    ============================================================ */
-const SUB_BRANDS = [
+const TUM_SUB_BRANDS = [
   { name: 'BiyoAGE',    href: '/biyoage',   color: '#9F8CE0', tag: 'Analiz', galaxy: 'biyoage' as Galaxy },
   { name: 'EsteStore',  href: '/estestore', color: '#C9A961', tag: 'Mağaza', galaxy: 'estestore' as Galaxy },
   { name: 'EsteKlinik', href: '/esteklinik', color: '#10876B', tag: 'Klinik', galaxy: 'esteklinik' as Galaxy },
 ] as const
+
+// EsteStore beklemede (ozellik-bayraklari.ts) — kartı listeden düşer
+const SUB_BRANDS = TUM_SUB_BRANDS.filter(b => ESTESTORE_ACIK || b.galaxy !== 'estestore')
 
 const MASTER_COLOR = '#F8F7F4'
 

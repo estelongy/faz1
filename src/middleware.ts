@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { isAdminOtpVerified } from '@/lib/admin-otp'
+import { ESTESTORE_ACIK } from '@/lib/ozellik-bayraklari'
 
 // Giriş gerektiren rotalar (prefix eşleşmesi)
 // /randevu herkese açık — girişsiz kullanıcılar saat seçtikten sonra modal'dan email-OTP ile kaydolup onaylar
@@ -67,6 +68,16 @@ function kanonikYonlendir(request: NextRequest): NextResponse | null {
 export async function middleware(request: NextRequest) {
   const kanonik = kanonikYonlendir(request)
   if (kanonik) return kanonik
+
+  // EsteStore beklemede (ozellik-bayraklari.ts): bağlantılar gizli, adresi
+  // elle yazan da ana sayfaya döner. Kod ve veri yerinde duruyor.
+  if (!ESTESTORE_ACIK) {
+    const yol = request.nextUrl.pathname
+    if (yol.startsWith('/estestore') || yol.startsWith('/satici') ||
+        yol.startsWith('/sepet') || yol.startsWith('/odeme')) {
+      return NextResponse.redirect(new URL('/', request.url))
+    }
+  }
 
   let response = NextResponse.next({ request: { headers: request.headers } })
 

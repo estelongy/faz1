@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 import SafeLink from '@/components/SafeLink'
+import { ESTESTORE_ACIK } from '@/lib/ozellik-bayraklari'
 type World = 'estestore' | 'klinik' | 'root'
 
 function detectWorld(path: string | null): World {
@@ -54,7 +55,9 @@ function RootFooter() {
               <li><Link href="/analiz" className="text-slate-200 hover:text-white transition-colors">Ön Analiz</Link></li>
               <li><Link href="/esteklinik" className="text-slate-200 hover:text-white transition-colors">Klinikler</Link></li>
               <li><Link href="/esteklinik" className="text-slate-200 hover:text-white transition-colors">Klinik Randevu</Link></li>
-              <li><Link href="/estestore" className="text-slate-200 hover:text-white transition-colors">EsteStore</Link></li>
+              {ESTESTORE_ACIK && (
+                <li><Link href="/estestore" className="text-slate-200 hover:text-white transition-colors">EsteStore</Link></li>
+              )}
               <li><SafeLink href="/panel" className="text-slate-200 hover:text-white transition-colors">Panelim</SafeLink></li>
               <li><Link href="/rehber" className="text-slate-200 hover:text-white transition-colors">Estelongy Rehberi</Link></li>
             </ul>

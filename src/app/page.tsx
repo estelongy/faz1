@@ -8,6 +8,7 @@ import { createClient } from '@/lib/supabase/server'
 import SafeLink from '@/components/SafeLink'
 import GalaxyLink from '@/components/GalaxyLink'
 import NativeHomeRedirect from '@/components/native/NativeHomeRedirect'
+import { ESTESTORE_ACIK } from '@/lib/ozellik-bayraklari'
 export const dynamic = 'force-dynamic'
 
 const SCORE_ZONES = [
@@ -142,10 +143,12 @@ export default async function Home({
                 className="hidden sm:block px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-base font-semibold rounded-lg transition-all shadow-lg shadow-emerald-500/20">
                 EsteKlinik
               </GalaxyLink>
-              <GalaxyLink galaxy="estestore"
-                className="px-4 py-2 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-900 text-base font-bold rounded-lg transition-all shadow-lg shadow-amber-500/20">
-                EsteStore
-              </GalaxyLink>
+              {ESTESTORE_ACIK && (
+                <GalaxyLink galaxy="estestore"
+                  className="px-4 py-2 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-900 text-base font-bold rounded-lg transition-all shadow-lg shadow-amber-500/20">
+                  EsteStore
+                </GalaxyLink>
+              )}
               {isLoggedIn && (
                 <SafeLink href="/panel"
                   className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition-all"
@@ -238,7 +241,7 @@ export default async function Home({
         <div className="max-w-6xl mx-auto">
           <h2 className="text-white text-xl sm:text-2xl font-bold mb-6 text-center">Nereden başlamak istersin?</h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <div className={`grid grid-cols-1 gap-4 sm:gap-6 ${ESTESTORE_ACIK ? 'md:grid-cols-3' : 'md:grid-cols-2 max-w-4xl mx-auto'}`}>
 
             {/* Kapı 1 — BiyoAGE galaksisi */}
             <GalaxyLink galaxy="biyoage" className="group relative overflow-hidden rounded-3xl border border-violet-500/30 bg-gradient-to-br from-violet-600/20 via-purple-600/10 to-pink-500/5 p-8 text-left transition-all hover:border-violet-400 hover:scale-[1.02] hover:shadow-2xl hover:shadow-violet-500/20">
@@ -295,7 +298,8 @@ export default async function Home({
               </div>
             </GalaxyLink>
 
-            {/* Kapı 3 — Ürün Al */}
+            {/* Kapı 3 — Ürün Al (EsteStore beklemede: ozellik-bayraklari.ts) */}
+            {ESTESTORE_ACIK && (
             <GalaxyLink galaxy="estestore" className="group relative overflow-hidden rounded-3xl border border-amber-500/30 bg-gradient-to-br from-amber-600/20 via-orange-600/10 to-rose-500/5 p-8 text-left transition-all hover:border-amber-400 hover:scale-[1.02] hover:shadow-2xl hover:shadow-amber-500/20 md:col-span-1 col-span-1">
               <div className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-amber-500/10 blur-3xl group-hover:bg-amber-500/20 transition-all" />
               <div className="relative">
@@ -321,6 +325,7 @@ export default async function Home({
                 </div>
               </div>
             </GalaxyLink>
+            )}
           </div>
 
           <div className="mt-10 text-center">
