@@ -233,9 +233,17 @@ html.is-app .klinik-panel-main .max-w-4xl {
   padding-right: 16px !important;
 }
 
-/* Mobile alt-nav için her panel sayfası altına 80px+safe boşluk. */
+/* Mobile alt-nav için her panel sayfası altına 80px+safe boşluk.
+   Masaüstü genişliğinde alt-nav yok (sm:hidden), o yüzden boşluk da
+   olmamalı: kurulu uygulamada ekranın dibinde boş alan bırakıyordu. */
 html.is-app .klinik-panel-main {
   padding-bottom: calc(80px + env(safe-area-inset-bottom)) !important;
+}
+
+@media (min-width: 640px) {
+  html.is-app .klinik-panel-main {
+    padding-bottom: env(safe-area-inset-bottom) !important;
+  }
 }
 
 /* EsteStorePRO app — satıcı panel sayfaları için aynı full-bleed + alt-nav
