@@ -985,7 +985,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
 
   return (
     <div
-      className="flex flex-col gap-4 lg:h-[calc(100vh-5.5rem)]"
+      className="flex flex-col gap-4 lg:h-[calc(100vh-5.5rem)] lg:pb-0"
       suppressHydrationWarning
       style={{
         // Açık tema: invert hilesi — tüm koyu paleti tersine çevirir, görseller
@@ -3313,7 +3313,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
       )}
 
       {/* ALT ŞERİT — masaüstünde sabit; mobilde alt nav var, şerit akışın sonunda */}
-      <div className="sm:sticky sm:bottom-0 pb-1 hidden sm:block shrink-0">
+      <div className="sm:sticky sm:bottom-0 pb-1 lg:pb-2 hidden sm:block shrink-0">
         <div className="bg-slate-900/95 backdrop-blur border border-slate-700/60 rounded-xl px-3 py-2 flex flex-wrap items-center gap-2 text-sm">
           <button
             onClick={() => { setLeftView('gun'); setMobilePanelOpen(false) }}

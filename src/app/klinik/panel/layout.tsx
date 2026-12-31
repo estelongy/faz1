@@ -97,7 +97,7 @@ export default async function KlinikPanelLayout({ children }: { children: React.
         </header>
 
         <AppTopSpacer />
-        <main className="klinik-panel-main p-4 lg:p-8">
+        <main className="klinik-panel-main p-4 lg:px-8 lg:pt-8 lg:pb-0">
           {children}
         </main>
       </div>
