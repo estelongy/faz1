@@ -543,6 +543,8 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
     }
   }, [selectedId, patients, bridgeHost, photoStage, photoNote, photoTreatmentId])
   // Karşılaştırma modu: 2 foto seç → yan yana
+  // Galeri varsayilan KAPALI: hasta karti acilinca onlarca foto yuklenmesin.
+  const [fotoAcik, setFotoAcik] = useState(false)
   const [compareMode, setCompareMode] = useState(false)
   const [compareSel, setCompareSel] = useState<string[]>([])
   const [compareView, setCompareView] = useState<'yanyana' | 'kaydir'>('yanyana')
@@ -1623,10 +1625,13 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
 
       {/* Ana gövde: sol akış + sağ karne */}
       {leftView === 'gun' && (
-      <div className="grid lg:grid-cols-[340px,1fr] gap-4 items-start">
+      /* Iki sutun BAGIMSIZ kayar: fare hangi alandaysa orasi hareket eder.
+         Masaustunde her sutun kendi yuksekligi kadar kayar (lg:overflow-y-auto);
+         mobilde tek sutun gorundugu icin sayfa normal kayar. */
+      <div className="grid lg:grid-cols-[340px,1fr] gap-4 items-start lg:h-[calc(100vh-7rem)]">
 
         {/* SOL — GÜN AKIŞI veya ALACAKLAR */}
-        <div className={`space-y-2 ${mobilePanelOpen ? 'hidden lg:block' : ''}`}>
+        <div className={`space-y-2 lg:h-full lg:overflow-y-auto lg:pr-1 ${mobilePanelOpen ? 'hidden lg:block' : ''}`}>
 
           {/* SABAH HATIRLATMA ŞERİDİ — bugüne bakarken, gönderilmemiş varsa.
               wa.me otomatik gönderemez (link tıklanmalı); bu şerit sabah
@@ -1907,7 +1912,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
         </div>
 
         {/* SAĞ — HASTA KARNESİ */}
-        <div className={`${mobilePanelOpen ? '' : 'hidden lg:block'}`}>
+        <div className={`lg:h-full lg:overflow-y-auto lg:pr-1 ${mobilePanelOpen ? '' : 'hidden lg:block'}`}>
           {!selected ? (
             <div className="text-center py-16 bg-slate-800/20 border border-dashed border-slate-700 rounded-2xl">
               <p className="text-slate-400">Soldan hasta seç veya yukarıdan ara.</p>
@@ -2086,6 +2091,97 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                 <Link href={`/klinik/panel/muhasebe/${selected.id}`} className="ml-auto px-3 py-2 text-xs font-semibold text-slate-400 hover:text-white">
                   Tam geçmiş →
                 </Link>
+              </div>
+
+              {/* Geçmiş: iki sütun — işlemler (borç) | tahsilatlar (ödeme) */}
+              <div>
+                <p className="text-sm font-bold text-slate-300 mb-2">Geçmiş</p>
+                {patientTimeline.length === 0 && <p className="text-sm text-slate-500">Henüz kayıt yok.</p>}
+                {patientTimeline.length > 0 && (
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {([
+                      { kind: 'islem' as const, title: 'İşlemler', dot: 'bg-violet-400', total: 'text-slate-200' },
+                      { kind: 'tahsilat' as const, title: 'Tahsilatlar', dot: 'bg-emerald-400', total: 'text-emerald-300' },
+                    ]).map(col => {
+                      const items = patientTimeline.filter(t => t.kind === col.kind)
+                      const sum = items.reduce((s, t) => s + t.amount, 0)
+                      return (
+                        <div key={col.kind} className="bg-slate-900/30 border border-slate-700/50 rounded-xl p-2.5">
+                          <div className="flex items-center justify-between px-1 mb-1.5">
+                            <span className="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                              <span className={`w-1.5 h-1.5 rounded-full ${col.dot}`} />{col.title}
+                            </span>
+                            <span className={`text-xs font-black tabular-nums ${col.total}`}>{TRY(sum)}</span>
+                          </div>
+                          {items.length === 0 && <p className="text-xs text-slate-600 px-1 py-2">Kayıt yok.</p>}
+                          <div className="space-y-1 max-h-[360px] overflow-y-auto pr-1">
+                            {items.map(t => (
+                              <div key={`${t.kind}-${t.id}`} className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-900/50">
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <span className="text-xs text-slate-500 tabular-nums shrink-0">
+                                    {new Date(t.date + 'T12:00:00').toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: '2-digit' })}
+                                  </span>
+                                  <span className="text-sm text-slate-200 truncate">
+                                    {t.kind === 'tahsilat' ? (t.label || 'Tahsilat') : t.label}
+                                  </span>
+                                </div>
+                                <span className="flex items-center gap-1.5 shrink-0">
+                                  <span className={`text-sm font-bold tabular-nums ${col.total}`}>
+                                    {t.kind === 'tahsilat' ? '+' : ''}{TRY(t.amount)}
+                                  </span>
+                                  {!t.id.startsWith('opt-') && (
+                                    <button
+                                      onClick={() => {
+                                        const dateStr = new Date(t.date + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
+                                        if (t.kind === 'islem') {
+                                          const pk = pkgById.get(t.id)
+                                          setConfirmBox({
+                                            title: `"${t.label}" işlemi silinecek`,
+                                            lines: [
+                                              `${dateStr} tarihli ${TRY(t.amount)} tutarlı işlem kaydı silinir`,
+                                              `Hastanın borcu ${TRY(t.amount)} azalır`,
+                                              ...(pk ? [
+                                                pk.planned > 0 ? `PAKET: ${pk.planned} planlı seans randevusu da silinir` : 'PAKET: planlı seans randevusu yok',
+                                                pk.done > 0 ? `${pk.done} tamamlanmış seans tarihçede kalır` : '',
+                                              ].filter(Boolean) : []),
+                                              'Alınmış tahsilatlar SİLİNMEZ',
+                                            ],
+                                            confirmLabel: 'İşlemi Sil',
+                                            action: () => {
+                                              setRemovedTxIds(prev => new Set(prev).add(t.id))
+                                              setRemovedPkgIds(prev => new Set(prev).add(t.id))
+                                              run(() => deleteTreatmentCascade(t.id))
+                                            },
+                                          })
+                                        } else {
+                                          setConfirmBox({
+                                            title: 'Tahsilat kaydı silinecek',
+                                            lines: [
+                                              `${dateStr} · ${TRY(t.amount)}${t.label ? ` · ${t.label}` : ''} tahsilatı silinir`,
+                                              `Hastanın borcu ${TRY(t.amount)} ARTAR`,
+                                            ],
+                                            confirmLabel: 'Tahsilatı Sil',
+                                            action: () => {
+                                              setRemovedTxIds(prev => new Set(prev).add(t.id))
+                                              run(() => deletePayment(t.id, t.patient_id))
+                                            },
+                                          })
+                                        }
+                                      }}
+                                      title="Kaydı sil"
+                                      className="text-slate-600 hover:text-rose-300 text-xs font-bold" aria-label="Kaydı sil">
+                                      ✕
+                                    </button>
+                                  )}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
               </div>
 
               {/* ── Paketler / seans sayacı ── */}
@@ -2759,9 +2855,17 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
               {/* ── Fotoğraflar ── */}
               {patientPhotos.length > 0 && (
                 <div>
+                  {/* Galeri KAPALI baslar: kart acilir acilmaz onlarca fotograf
+                      yuklenmesin, karne ozeti ilk ekranda gorunsun. */}
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-sm font-bold text-slate-300">Fotoğraflar ({patientPhotos.length})</p>
-                    {patientPhotos.length > 1 && (
+                    <button type="button"
+                      onClick={() => { setFotoAcik(v => !v); if (fotoAcik) { setCompareMode(false); setCompareSel([]) } }}
+                      className="flex items-center gap-1.5 text-sm font-bold text-slate-300 hover:text-white transition-colors"
+                      aria-expanded={fotoAcik}>
+                      <span className={`text-slate-500 transition-transform ${fotoAcik ? 'rotate-90' : ''}`}>›</span>
+                      Fotoğraflar ({patientPhotos.length})
+                    </button>
+                    {fotoAcik && patientPhotos.length > 1 && (
                       <button type="button"
                         onClick={() => { setCompareMode(!compareMode); setCompareSel([]) }}
                         className={`text-xs font-bold px-2.5 py-1 rounded-lg transition-colors ${compareMode ? 'bg-violet-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>
@@ -2769,6 +2873,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                       </button>
                     )}
                   </div>
+                  {fotoAcik && (<>
                   {compareMode && compareSel.length < 2 && (
                     <p className="text-xs text-violet-300 mb-2">Karşılaştırılacak {compareSel.length === 0 ? 'ilk' : 'ikinci'} fotoğrafı seç (önce öncesi, sonra sonrası).</p>
                   )}
@@ -2825,6 +2930,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                       </div>
                     ))}
                   </div>
+                  </>)}
                 </div>
               )}
 
@@ -2873,96 +2979,6 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                 </div>
               )}
 
-              {/* Geçmiş: iki sütun — işlemler (borç) | tahsilatlar (ödeme) */}
-              <div>
-                <p className="text-sm font-bold text-slate-300 mb-2">Geçmiş</p>
-                {patientTimeline.length === 0 && <p className="text-sm text-slate-500">Henüz kayıt yok.</p>}
-                {patientTimeline.length > 0 && (
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    {([
-                      { kind: 'islem' as const, title: 'İşlemler', dot: 'bg-violet-400', total: 'text-slate-200' },
-                      { kind: 'tahsilat' as const, title: 'Tahsilatlar', dot: 'bg-emerald-400', total: 'text-emerald-300' },
-                    ]).map(col => {
-                      const items = patientTimeline.filter(t => t.kind === col.kind)
-                      const sum = items.reduce((s, t) => s + t.amount, 0)
-                      return (
-                        <div key={col.kind} className="bg-slate-900/30 border border-slate-700/50 rounded-xl p-2.5">
-                          <div className="flex items-center justify-between px-1 mb-1.5">
-                            <span className="text-xs font-bold text-slate-400 flex items-center gap-1.5">
-                              <span className={`w-1.5 h-1.5 rounded-full ${col.dot}`} />{col.title}
-                            </span>
-                            <span className={`text-xs font-black tabular-nums ${col.total}`}>{TRY(sum)}</span>
-                          </div>
-                          {items.length === 0 && <p className="text-xs text-slate-600 px-1 py-2">Kayıt yok.</p>}
-                          <div className="space-y-1 max-h-[360px] overflow-y-auto pr-1">
-                            {items.map(t => (
-                              <div key={`${t.kind}-${t.id}`} className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-900/50">
-                                <div className="flex items-center gap-2 min-w-0">
-                                  <span className="text-xs text-slate-500 tabular-nums shrink-0">
-                                    {new Date(t.date + 'T12:00:00').toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: '2-digit' })}
-                                  </span>
-                                  <span className="text-sm text-slate-200 truncate">
-                                    {t.kind === 'tahsilat' ? (t.label || 'Tahsilat') : t.label}
-                                  </span>
-                                </div>
-                                <span className="flex items-center gap-1.5 shrink-0">
-                                  <span className={`text-sm font-bold tabular-nums ${col.total}`}>
-                                    {t.kind === 'tahsilat' ? '+' : ''}{TRY(t.amount)}
-                                  </span>
-                                  {!t.id.startsWith('opt-') && (
-                                    <button
-                                      onClick={() => {
-                                        const dateStr = new Date(t.date + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
-                                        if (t.kind === 'islem') {
-                                          const pk = pkgById.get(t.id)
-                                          setConfirmBox({
-                                            title: `"${t.label}" işlemi silinecek`,
-                                            lines: [
-                                              `${dateStr} tarihli ${TRY(t.amount)} tutarlı işlem kaydı silinir`,
-                                              `Hastanın borcu ${TRY(t.amount)} azalır`,
-                                              ...(pk ? [
-                                                pk.planned > 0 ? `PAKET: ${pk.planned} planlı seans randevusu da silinir` : 'PAKET: planlı seans randevusu yok',
-                                                pk.done > 0 ? `${pk.done} tamamlanmış seans tarihçede kalır` : '',
-                                              ].filter(Boolean) : []),
-                                              'Alınmış tahsilatlar SİLİNMEZ',
-                                            ],
-                                            confirmLabel: 'İşlemi Sil',
-                                            action: () => {
-                                              setRemovedTxIds(prev => new Set(prev).add(t.id))
-                                              setRemovedPkgIds(prev => new Set(prev).add(t.id))
-                                              run(() => deleteTreatmentCascade(t.id))
-                                            },
-                                          })
-                                        } else {
-                                          setConfirmBox({
-                                            title: 'Tahsilat kaydı silinecek',
-                                            lines: [
-                                              `${dateStr} · ${TRY(t.amount)}${t.label ? ` · ${t.label}` : ''} tahsilatı silinir`,
-                                              `Hastanın borcu ${TRY(t.amount)} ARTAR`,
-                                            ],
-                                            confirmLabel: 'Tahsilatı Sil',
-                                            action: () => {
-                                              setRemovedTxIds(prev => new Set(prev).add(t.id))
-                                              run(() => deletePayment(t.id, t.patient_id))
-                                            },
-                                          })
-                                        }
-                                      }}
-                                      title="Kaydı sil"
-                                      className="text-slate-600 hover:text-rose-300 text-xs font-bold" aria-label="Kaydı sil">
-                                      ✕
-                                    </button>
-                                  )}
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-                )}
-              </div>
 
               {/* ── Ödeme sözleri (alacak planı) ── */}
               {(patientPromises.length > 0 || (selRemaining > 0 && openForm === 'soz')) && (
