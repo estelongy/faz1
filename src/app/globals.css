@@ -318,14 +318,13 @@ html.is-app .satici-panel-main { padding-bottom: calc(80px + env(safe-area-inset
   .pwa-nopad { padding-left: 0 !important; }
   .klinik-panel-main { padding: 0.75rem !important; }
 
-  /* Kurulu uygulamada ust bar gizli (.pwa-hide): govde tum ekrani alir.
-     Kokun lg:h-[calc(100vh-5.5rem)] hesabi burada FAZLA kisa kaliyordu
-     (cikarilacak ust bar yok), bu yuzden serit yukarida duruyor ve
-     altinda bos alan kaliyordu.
+  /* ARADA SARMALAYICI VAR: main > div.max-w-[1800px] > div.flex.flex-col
+     Asil kok bir kat daha iceride; onceki seciciler sarmalayiciyi
+     hedefledigi icin hicbir duzeltme tutmamisti.
 
-     Duzen: kok dikey flex, govde (.grid) flex:1 ile kalan alani tuketir,
-     serit dogal son parca olarak dibe oturur. sticky kalkar: ekranin
-     dibine sabitlenmeyi garanti etmez, kendi kaydirma kabina baglidir. */
+     Govde (.grid) flex:1 ile kalan alani tuketir, serit dogal son parca
+     olarak dibe oturur. sticky kalkar: ekranin dibine sabitlenmeyi
+     garanti etmez, kendi kaydirma kabina baglidir. */
   .klinik-panel-main {
     height: 100vh !important;
     min-height: 0 !important;
@@ -333,32 +332,43 @@ html.is-app .satici-panel-main { padding-bottom: calc(80px + env(safe-area-inset
     overflow: hidden !important;
     box-sizing: border-box;
   }
-  html body .klinik-panel-main > div {
+  .klinik-panel-main > div {
     display: flex !important;
     flex-direction: column !important;
     height: 100% !important;
     min-height: 0 !important;
     overflow: hidden !important;
-    padding-top: 0.75rem !important;
+  }
+  .klinik-panel-main > div > div {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
     padding-bottom: 0 !important;
   }
-  html body .klinik-panel-main > div > .grid {
+  .klinik-panel-main > div > div > .grid {
     flex: 1 1 0% !important;
     min-height: 0 !important;
     overflow-y: auto !important;
   }
-  html body .klinik-panel-main > div > .sm\:sticky {
+  .klinik-panel-main > div > div > .sm\:sticky {
     position: static !important;
     flex: 0 0 auto !important;
     margin-top: 0 !important;
   }
 }
-/* Test: standalone yerlesimini tarayicida denemek icin.
-   Konsolda document.documentElement.classList.add('pwa-layout-test') */
+/* ARADA SARMALAYICI VAR: main > div.max-w-[1800px] > div.flex.flex-col
+   Asil kok bir kat daha iceride; onceki seciciler sarmalayiciyi
+   hedefledigi icin hicbir duzeltme tutmamisti.
+
+   Govde (.grid) flex:1 ile kalan alani tuketir, serit dogal son parca
+   olarak dibe oturur. sticky kalkar: ekranin dibine sabitlenmeyi
+   garanti etmez, kendi kaydirma kabina baglidir. */
 html.pwa-layout-test .klinik-panel-main {
   height: 100vh !important;
   min-height: 0 !important;
-  padding: 0.75rem !important;
   padding-bottom: 0 !important;
   overflow: hidden !important;
   box-sizing: border-box;
@@ -369,19 +379,27 @@ html.pwa-layout-test .klinik-panel-main > div {
   height: 100% !important;
   min-height: 0 !important;
   overflow: hidden !important;
-  padding-top: 0.75rem !important;
+}
+html.pwa-layout-test .klinik-panel-main > div > div {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 0% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
   padding-bottom: 0 !important;
 }
-html.pwa-layout-test .klinik-panel-main > div > .grid {
+html.pwa-layout-test .klinik-panel-main > div > div > .grid {
   flex: 1 1 0% !important;
   min-height: 0 !important;
   overflow-y: auto !important;
 }
-html.pwa-layout-test .klinik-panel-main > div > .sm\:sticky {
+html.pwa-layout-test .klinik-panel-main > div > div > .sm\:sticky {
   position: static !important;
   flex: 0 0 auto !important;
   margin-top: 0 !important;
 }
+
 
 .pwa-only { display: none !important; }
 @media (display-mode: standalone) {
