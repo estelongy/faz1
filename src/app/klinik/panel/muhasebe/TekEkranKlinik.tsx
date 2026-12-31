@@ -1625,13 +1625,13 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
 
       {/* Ana gövde: sol akış + sağ karne */}
       {leftView === 'gun' && (
-      /* Iki sutun BAGIMSIZ kayar: fare hangi alandaysa orasi hareket eder.
-         Masaustunde her sutun kendi yuksekligi kadar kayar (lg:overflow-y-auto);
-         mobilde tek sutun gorundugu icin sayfa normal kayar. */
-      <div className="grid lg:grid-cols-[340px,1fr] gap-4 items-start lg:h-[calc(100vh-7rem)]">
+      /* Sol gun akisi ekranda SABIT durur ve kendi icinde kayar; sag hasta
+         kartini sayfa normal kaydirir. Boylece hasta kartinda asagi inerken
+         gunun randevulari gozden kaybolmaz. */
+      <div className="grid lg:grid-cols-[340px,1fr] gap-4 items-start">
 
         {/* SOL — GÜN AKIŞI veya ALACAKLAR */}
-        <div className={`space-y-2 lg:h-full lg:overflow-y-auto lg:pr-1 ${mobilePanelOpen ? 'hidden lg:block' : ''}`}>
+        <div className={`space-y-2 lg:sticky lg:top-16 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto lg:pr-1 ${mobilePanelOpen ? 'hidden lg:block' : ''}`}>
 
           {/* SABAH HATIRLATMA ŞERİDİ — bugüne bakarken, gönderilmemiş varsa.
               wa.me otomatik gönderemez (link tıklanmalı); bu şerit sabah
@@ -1912,7 +1912,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
         </div>
 
         {/* SAĞ — HASTA KARNESİ */}
-        <div className={`lg:h-full lg:overflow-y-auto lg:pr-1 ${mobilePanelOpen ? '' : 'hidden lg:block'}`}>
+        <div className={`${mobilePanelOpen ? '' : 'hidden lg:block'}`}>
           {!selected ? (
             <div className="text-center py-16 bg-slate-800/20 border border-dashed border-slate-700 rounded-2xl">
               <p className="text-slate-400">Soldan hasta seç veya yukarıdan ara.</p>
