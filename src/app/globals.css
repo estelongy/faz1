@@ -323,7 +323,7 @@ html.is-app .satici-panel-main { padding-bottom: calc(80px + env(safe-area-inset
      (cikarilacak ust bar yok), bu yuzden serit yukarida duruyor ve
      altinda bos alan kaliyordu. Yukseklik burada ezilir. */
   .klinik-panel-main {
-    height: 100dvh !important;
+    height: 100vh !important;
     padding-bottom: 0 !important;
     overflow: hidden !important;
   }
