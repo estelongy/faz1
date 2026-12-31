@@ -1630,7 +1630,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
       <div className="grid lg:grid-cols-[340px,1fr] gap-4 items-start lg:items-stretch lg:flex-1 lg:min-h-0 lg:overflow-hidden">
 
         {/* SOL — GÜN AKIŞI veya ALACAKLAR */}
-        <div className={`space-y-2 lg:min-h-0 lg:overflow-y-auto lg:pr-1 scroll-hover ${mobilePanelOpen ? 'hidden lg:block' : ''}`}>
+        <div className={`space-y-2 lg:min-h-0 lg:overflow-y-auto scroll-hover ${mobilePanelOpen ? 'hidden lg:block' : ''}`}>
 
           {/* SABAH HATIRLATMA ŞERİDİ — bugüne bakarken, gönderilmemiş varsa.
               wa.me otomatik gönderemez (link tıklanmalı); bu şerit sabah
@@ -1911,7 +1911,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
         </div>
 
         {/* SAĞ — HASTA KARNESİ */}
-        <div className={`lg:min-h-0 lg:overflow-y-auto lg:pr-1 scroll-hover ${mobilePanelOpen ? '' : 'hidden lg:block'}`}>
+        <div className={`lg:min-h-0 lg:overflow-y-auto scroll-hover ${mobilePanelOpen ? '' : 'hidden lg:block'}`}>
           {!selected ? (
             <div className="text-center py-16 bg-slate-800/20 border border-dashed border-slate-700 rounded-2xl">
               <p className="text-slate-400">Soldan hasta seç veya yukarıdan ara.</p>

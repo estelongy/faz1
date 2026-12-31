@@ -85,12 +85,33 @@
   }
 
   /* Kaydirma cubugu sadece fare o alandayken gorunur. */
-  .scroll-hover { scrollbar-width: none; scrollbar-color: rgb(71 85 105) transparent; }
-  .scroll-hover::-webkit-scrollbar { width: 8px; }
+  /* Kaydirma cubugu: icerigin USTUNDE durur, yer kaplamaz (overlay).
+     scrollbar-gutter/width yerine cubugu icerige bindiriyoruz, boylece
+     kutular daralmaz. Kalin ve yuvarlak; fare gelince belirir.
+     Boyu icerik oranina gore kisadir (tarayici hesaplar). */
+  /* overflow:overlay kullanimdan kalkti. Yerine: cubuk ekseni yer
+     kaplamasin diye scrollbar-gutter kullanmiyoruz ve WebKit cubugunu
+     icerige bindirmek icin negatif margin yerine saydam track +
+     ince kenar veriyoruz; Firefox'ta cubuk gizli (scrollbar-width:none),
+     fare ile kaydirma calisir. */
+  .scroll-hover {
+    scrollbar-width: none;
+  }
+  .scroll-hover::-webkit-scrollbar {
+    width: 10px;
+    background: transparent;
+  }
   .scroll-hover::-webkit-scrollbar-track { background: transparent; }
-  .scroll-hover::-webkit-scrollbar-thumb { background-color: transparent; border-radius: 9999px; }
-  .scroll-hover:hover { scrollbar-width: thin; }
-  .scroll-hover:hover::-webkit-scrollbar-thumb { background-color: rgb(71 85 105); }
+  .scroll-hover::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 9999px;
+    border: 2px solid transparent;    /* ic bosluk: cubuk kenara yapismaz */
+    background-clip: padding-box;
+    min-height: 40px;                 /* cok kisalmasin */
+  }
+  .scroll-hover:hover::-webkit-scrollbar-thumb {
+    background-color: rgb(100 116 139);
+  }
 
   /* EsteStore — brand morph button (text fade-up + progress bar) */
   @keyframes brand-morph-in {
