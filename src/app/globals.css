@@ -321,29 +321,68 @@ html.is-app .satici-panel-main { padding-bottom: calc(80px + env(safe-area-inset
   /* Kurulu uygulamada ust bar gizli (.pwa-hide): govde tum ekrani alir.
      Kokun lg:h-[calc(100vh-5.5rem)] hesabi burada FAZLA kisa kaliyordu
      (cikarilacak ust bar yok), bu yuzden serit yukarida duruyor ve
-     altinda bos alan kaliyordu. Yukseklik burada ezilir. */
+     altinda bos alan kaliyordu.
+
+     Duzen: kok dikey flex, govde (.grid) flex:1 ile kalan alani tuketir,
+     serit dogal son parca olarak dibe oturur. sticky kalkar: ekranin
+     dibine sabitlenmeyi garanti etmez, kendi kaydirma kabina baglidir. */
   .klinik-panel-main {
     height: 100vh !important;
+    min-height: 0 !important;
     padding-bottom: 0 !important;
     overflow: hidden !important;
+    box-sizing: border-box;
   }
   html body .klinik-panel-main > div {
+    display: flex !important;
+    flex-direction: column !important;
     height: 100% !important;
-    max-height: 100% !important;
     min-height: 0 !important;
+    overflow: hidden !important;
     padding-top: 0.75rem !important;
     padding-bottom: 0 !important;
   }
-
-  /* Alt serit: sticky DEGIL, flex duzeninin dogal son parcasi.
-     sticky ekranin dibine sabitlenmeyi garanti etmez (kendi kaydirma
-     kabina baglidir); kurulu uygulamada serit dipten yukarida kaliyordu. */
+  html body .klinik-panel-main > div > .grid {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+  }
   html body .klinik-panel-main > div > .sm\:sticky {
     position: static !important;
     flex: 0 0 auto !important;
-    margin-top: auto !important;
+    margin-top: 0 !important;
   }
 }
+/* Test: standalone yerlesimini tarayicida denemek icin.
+   Konsolda document.documentElement.classList.add('pwa-layout-test') */
+html.pwa-layout-test .klinik-panel-main {
+  height: 100vh !important;
+  min-height: 0 !important;
+  padding: 0.75rem !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+html.pwa-layout-test .klinik-panel-main > div {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 0 !important;
+}
+html.pwa-layout-test .klinik-panel-main > div > .grid {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+}
+html.pwa-layout-test .klinik-panel-main > div > .sm\:sticky {
+  position: static !important;
+  flex: 0 0 auto !important;
+  margin-top: 0 !important;
+}
+
 .pwa-only { display: none !important; }
 @media (display-mode: standalone) {
   .pwa-only { display: inline-flex !important; }
