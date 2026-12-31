@@ -367,7 +367,9 @@ html.is-app .satici-panel-main { padding-bottom: calc(80px + env(safe-area-inset
    olarak dibe oturur. sticky kalkar: ekranin dibine sabitlenmeyi
    garanti etmez, kendi kaydirma kabina baglidir. */
 html.pwa-layout-test .klinik-panel-main {
-  height: 100vh !important;
+  /* Test sinifinda ust baslik GORUNUR (standalone'da .pwa-hide ile
+     gizlenir), bu yuzden onun yuksekligi cikarilir. */
+  height: calc(100vh - 3.5rem) !important;
   min-height: 0 !important;
   padding-bottom: 0 !important;
   overflow: hidden !important;
