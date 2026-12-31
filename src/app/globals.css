@@ -318,16 +318,21 @@ html.is-app .satici-panel-main { padding-bottom: calc(80px + env(safe-area-inset
   .pwa-nopad { padding-left: 0 !important; }
   .klinik-panel-main { padding: 0.75rem !important; }
 
-  /* Kurulu uygulamada ust bar gizli (.pwa-hide): govde tum ekrani alir
-     ve alta bosluk kalmaz. Alt serit ekranin dibine oturur. */
+  /* Kurulu uygulamada ust bar gizli (.pwa-hide): govde tum ekrani alir.
+     Kokun lg:h-[calc(100vh-5.5rem)] hesabi burada FAZLA kisa kaliyordu
+     (cikarilacak ust bar yok), bu yuzden serit yukarida duruyor ve
+     altinda bos alan kaliyordu. Yukseklik burada ezilir. */
   .klinik-panel-main {
-    height: 100vh !important;
+    height: 100dvh !important;
     padding-bottom: 0 !important;
     overflow: hidden !important;
   }
-  .klinik-panel-main > div {
+  html body .klinik-panel-main > div {
     height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
     padding-top: 0.75rem !important;
+    padding-bottom: 0 !important;
   }
 }
 .pwa-only { display: none !important; }
