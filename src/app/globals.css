@@ -334,6 +334,15 @@ html.is-app .satici-panel-main { padding-bottom: calc(80px + env(safe-area-inset
     padding-top: 0.75rem !important;
     padding-bottom: 0 !important;
   }
+
+  /* Alt serit: sticky DEGIL, flex duzeninin dogal son parcasi.
+     sticky ekranin dibine sabitlenmeyi garanti etmez (kendi kaydirma
+     kabina baglidir); kurulu uygulamada serit dipten yukarida kaliyordu. */
+  html body .klinik-panel-main > div > .sm\:sticky {
+    position: static !important;
+    flex: 0 0 auto !important;
+    margin-top: auto !important;
+  }
 }
 .pwa-only { display: none !important; }
 @media (display-mode: standalone) {
