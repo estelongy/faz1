@@ -63,7 +63,7 @@ export default async function KlinikPanelLayout({ children }: { children: React.
   const freeCredit = clinic.free_appointments_remaining ?? 0
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-slate-950 text-white">
       {/* PWA (kurulu uygulama) modunda site kabuğu gizlenir — saf işlem alanı */}
       <div className="pwa-hide">
         <KlinikSidebar
@@ -76,7 +76,7 @@ export default async function KlinikPanelLayout({ children }: { children: React.
       </div>
 
       {/* Ana içerik — sidebar collapsed offset (72px), expanded sidebar overlays */}
-      <div className="lg:pl-[72px] pwa-nopad">
+      <div className="lg:pl-[72px] lg:h-full lg:flex lg:flex-col pwa-nopad">
         {/* Üst bar (mobil için boşluk + çıkış) */}
         <header
           className="pwa-hide web-only sticky top-0 z-30 bg-slate-900/80 backdrop-blur border-b border-slate-800 h-14 flex items-center justify-between px-4 lg:px-8"
@@ -97,7 +97,7 @@ export default async function KlinikPanelLayout({ children }: { children: React.
         </header>
 
         <AppTopSpacer />
-        <main className="klinik-panel-main p-4 lg:p-8">
+        <main className="klinik-panel-main p-4 lg:p-8 lg:flex-1 lg:min-h-0 lg:overflow-hidden">
           {children}
         </main>
       </div>

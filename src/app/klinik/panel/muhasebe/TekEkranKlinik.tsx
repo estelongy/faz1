@@ -985,7 +985,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
 
   return (
     <div
-      className="flex flex-col gap-4"
+      className="flex flex-col gap-4 lg:h-full lg:min-h-0 lg:overflow-hidden"
       suppressHydrationWarning
       style={{
         // Açık tema: invert hilesi — tüm koyu paleti tersine çevirir, görseller
@@ -1628,7 +1628,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
       /* Ekran SABIT: iki sutun da kendi icinde kayar, sayfa kaymaz.
          Kaydirma cubuklari .scroll-hover ile gizli durur, sadece fare
          o alana gelince belirir. */
-      <div className="grid lg:grid-cols-[340px,1fr] gap-4 items-start lg:h-[calc(100vh-7.5rem)] lg:overflow-hidden">
+      <div className="grid lg:grid-cols-[340px,1fr] gap-4 items-start lg:flex-1 lg:min-h-0 lg:overflow-hidden">
 
         {/* SOL — GÜN AKIŞI veya ALACAKLAR */}
         <div className={`space-y-2 lg:h-full lg:overflow-y-auto lg:pr-1 scroll-hover ${mobilePanelOpen ? 'hidden lg:block' : ''}`}>
