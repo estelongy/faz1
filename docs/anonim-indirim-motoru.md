@@ -12349,3 +12349,823 @@ listede olduğu için "iki" gerekiyor.
 
 **Ücret:** TR'de fark yok. EPO'da 18 istem → 3 × €290 = **€870** ek
 ücret (26 istemde €3.190 idi).
+
+---
+
+## 72. ⭐⭐⭐ SİSTEM İSTEMİ KAPANDI — SET 19 İSTEM (8 Kasım)
+
+**Durum:** ✅ Kurucu onaylı. §70.9'daki tek açık madde kapandı.
+
+### 72.1 İSTEM 19 — KESİN
+
+> Öğeleri listelenebilen bir topluluk öğelerinin katılımıyla
+> akışkanlaştırılarak oluşturulabilen veya büyüklüğü önceden kesin
+> bilinmeyen ve olağan yaşam olaylarında da oluşabilen akışkan evrenlerde
+> öğe belirleme sistemi olup; öğenin evrene katılımını algılayan **en az
+> bir algılama birimi** ve hangi öğe veya öğelerin belirlenmiş öğe
+> olacağını, akışkanlıkla katılan **her bir öğenin** belirlenmiş öğe olup
+> olmadığını; evrene eklenmiş veya eklenebilecek olan öğelerden ve
+> bunların **ölçüt haricindeki** verilerinden bağımsız olarak belirleyip
+> tespit eden **en az bir belirleme ve tespit birimi** ile karakterize
+> edilir.
+
+**Üç katman:**
+
+| Katman | İşlevi |
+|---|---|
+| Evren zemini | İki evren tipi tek çatıda — prior art'ı eler (N kesin bilinmiyor) |
+| Algılama birimi | Katılımı alır |
+| Belirleme ve tespit birimi | Ölçütü koyar + uygular; öğelerden ve öğe verilerinden bağımsız |
+
+### 72.2 ⭐ KURUCUNUN ŞEMASI — istemin doğduğu yer
+
+> *"öğe---kutu----o/değil---ilan"*
+
+| Ok | Taşınan | Taşınmayan |
+|---|---|---|
+| öğe → kutu | "geldi" | kim, ne, nereden |
+| kutu → sonuç | "o" / "değil" | gerekçe, kimlik |
+| sonuç → ilan | ödülün kendisi | kime ait olduğu |
+
+**İlan istemde yok, bilinçli.** Kurucunun tespiti: *"ilan, bildirim,
+gösterim bu istemden bağımsız yapılamaz ki. biri ben ayrıca ilan da
+ediyorum dese beni ezemez."* Kapsama ekleme yapmak ihlalden kurtarmaz.
+
+**Çıktı kimliksiz:** ekran "KAZANDINIZ" yazar, o anda geçen kişi kendini
+tanır. Eşleşme sistemde değil, **kişinin zihninde** olur. Zamansal-mekânsal
+adresleme; kimlik yok.
+
+### 72.3 SÜRÜM GEÇMİŞİ — S0'dan S5'e
+
+| | İçerik | Genişlik | Güç | Neden elendi |
+|---|---|---|---|---|
+| **S0** | Dört birim (§70.9 kayıtlı hâl) | Dar | Çok zayıf | Yöntemin dört adımını birim adıyla tekrarlıyor |
+| **S1** | Altı birim + *"başka girişi bulunmaması"* | En dar | Zayıf | Altı zorunlu unsur; olumsuz şart rakibe bedava çıkış veriyor |
+| **S2** | İki birim + iki *"yalnızca"* | En geniş | Orta | Kimlikli kaynakları dışlıyordu — kendi kurgusunu dışarı itiyordu |
+| **S3** | + *"kayıt tutmaksızın"* | Orta | İyi | Sadece geçmişi kapatıyor; N tahminine bakan sistem açıkta |
+| **S4** | + *"eklenmiş veya eklenebilecek öğelerden bağımsız"* | Orta-dar | Güçlü | — |
+| **S5** | + evren zemini | Orta-dar | **En güçlü** | ✅ Seçildi |
+
+### 72.4 ⛔ ELENEN YAZIMLAR — gerekçeleriyle
+
+| Yazım | Neden elendi |
+|---|---|
+| *"başka bir girişi bulunmaması"* | Olumsuz sınırlama. Rakip kullanmadığı bir giriş ekleyip istem dışına çıkar. Ayrıca tarifnameyle çelişir — kurucu paneli de bir giriş |
+| *"yalnızca bir öğe girişi olarak algılayan"* | Gereksiz. Tespit birimi zaten öğe verilerinden bağımsızsa, algılama biriminin kimlik taşıması işe yaramaz |
+| *"tahmin edilebilen"* | Tahmin edilemeyen evreni kaçırıyordu (yeni mağaza, viral kampanya, afet noktası). Prior art elemesini yapan şey zaten *"önceden kesin bilinmeyen"* |
+| *"evrene ait öğeler"* (dönüşüm kaynağı) | Dönüştürülebilirlik **topluluğu** evrene çevirir. Kaynak zaten evren sayılırsa dönüşümün anlamı kalmaz |
+| *"yeniden oluşturulabilecek"* | *"-ebilecek"* muğlak: oluşturulmuş mu, oluşturulacak mı? *"oluşturulabilen"* yetenek bildirir |
+| *"katılım ölçütleriyle"* (kısa hâl) | Olumlu ifade rezervuar örneklemeyi ve Madow'u içeri alır. Olumsuz ifade onları dışarıda tutar |
+| *"katılım ölçütü haricindeki"* | Sette tanımsız terim. **Ölçüt** İstem 2'de tanımlı; *"katılım ölçütü"* yeni terim, m.92'den açıklık itirazı çeker |
+| *"katılan öğelerin"* (çoğul, belirsiz) | Grup değerlendirmesi okuması doğuyordu — Anındalık (İstem 5) ile çatışır. *"Her bir öğenin"* anlık sınamayı netleştirir |
+| Ortam adı geçen istem (POS, kiosk, e-ticaret) | Liste asla kapanmaz; beşinci ortam icat edilince patent eskir. Ortamlar **tarifnameye** |
+| Ayrı e-ticaret istemi | İstem 19 zaten kapsıyor. Ayrı yazmak *"demek ki 19 online'ı kapsamıyormuş"* okumasına yol açar — **istem yorumu daraltması** |
+| Tek birimli istem | Zincir kopuyor. Tek başına algılama = sayaç; tek başına tespit = zar atan cihaz. Yenilik **ilişkide** |
+
+### 72.5 ⭐⭐ İFADE SEÇİMLERİ — her kelimenin işi
+
+**"belirleyip tespit eden"** — Kurucunun düzeltmesi. *"Tespit"* tek başına
+yazılınca birim sadece gelen öğeyi sınıyor, ölçütü kimin koyduğu belirsiz
+kalıyordu. İki fiil iki işi kapatıyor: **belirleme** eylem, **tespit**
+sonuç.
+
+**"hangi öğe veya öğelerin belirlenmiş öğe olacağını"** — Ölçütün
+kendisi. Birim kuralı **koyuyor** ve **uyguluyor**. Dışarıdan kural alan
+sistem değil → Mercisizlik sistem düzeyinde.
+
+**"her bir öğenin"** — Anlık ve bireysel sınama. Çoğul kazanan korunuyor
+(Nicelsellik), grup değerlendirmesi okuması kapanıyor (Anındalık).
+
+**"ölçüt haricindeki"** — Kurucunun düzeltmesi, mantık hatası kapattı.
+Önceki hâl (*"bunlara ilişkin verilerden bağımsız"*) katılım verisini de
+dışlıyordu; sistem kendi dayanağını yasaklamış oluyordu.
+
+| Veri | Kime ait | Kullanılır mı |
+|---|---|---|
+| Ölçüt, kesit boyutu, kazanan sayısı | Sisteme | ✅ |
+| Sayaç değeri | Katılım akışına | ✅ |
+| Kimlik, tutar, üyelik süresi, geçmiş | **Öğeye** | ❌ |
+
+**"en az bir"** — Çok kapılı AVM, çok kaynaklı kurgu, paralel evrenler
+(İstem 11) doğrudan kapsanıyor.
+
+**"olağan yaşam olaylarında da oluşabilen"** — *"da"* eki kritik: olağan
+yaşam olaylarını **örnek** yapıyor, şart olmaktan çıkarıyor. İfade m.82
+(soyutluk) itirazına karşı zemin veriyor.
+
+**Tek "akışkan evren" çatısı** — Kurucunun son yapılanması. İki evren
+tipi ayrı ayrı sayılmak yerine tek çatı altında toplandı; ikisi de akışkan
+evren, farkları nasıl oluştukları.
+
+### 72.6 ✅ PRIOR ART TESTİ
+
+| Teknik | Dışarıda mı | Neden |
+|---|---|---|
+| Fisher-Yates | ✅ | Tam liste bellekte gerekli |
+| Rezervuar örnekleme | ✅ | Görülen öğeleri tutuyor |
+| Madow | ✅ | N kesin bilinmeli |
+| Blok randomizasyon | ✅ | N kesin bilinmeli |
+| Piyango | ✅ | Havuz kapalı, biletler kayıtlı |
+| Sadakat sistemleri (Starbucks vb.) | ✅ | Kimlik belirlemeye giriyor |
+| Mağaza sayacı | ✅ | Belirleme birimi yok |
+
+**Çift eleme:** evren zemini (N kesin bilinmiyor) + bağımsızlık şartı
+(öğe kümesi tutulmuyor). Bir teknik birinden kaçsa öbürüne takılıyor.
+
+### 72.7 ⭐⭐ TEKNİK KATKI ARGÜMANI — m.82 savunması
+
+**İlk değerlendirme yanlıştı.** Kimliksizlik *gizlilik tercihi* diye
+okunmuştu; oysa **durumsuzluğun sonucu**. Kimlik saklanmıyor çünkü
+sistemin ona ihtiyacı yok.
+
+**Gerçek teknik etki: sistem, öğe kümesini bilmeden belirleme yapıyor.**
+
+Mevcut tüm seçim teknikleri önce kümeyi bilmek zorunda — kim var, kim
+yok, kaç kişi. Hepsi **durum tutuyor**. Bu sistem tek bir tamsayı
+tutuyor: kaçıncı giriş.
+
+| | Mevcut teknikler | Bu sistem |
+|---|---|---|
+| Bellek | O(n) — öğe sayısıyla büyür | **O(1)** — sabit |
+| Önkoşul | N bilinmeli | Bilinmesi gerekmez |
+| Karar süresi | Kümeye bağlı | Sabit |
+| Veri saklama | Zorunlu | **Sıfır** |
+
+**İki somut katkı:**
+1. Bellek karmaşıklığını lineerden sabite indirme
+2. Kümenin önceden bilinmesi önkoşulunu kaldırma
+
+İkincisi bir **yetenek farkı**: Fisher-Yates akışkan evrende yavaş
+çalışmaz, **çalışamaz**.
+
+**Üçüncü etki — tek sinyal arayüzü:** sistem her ortamda aynı çünkü
+hepsinden tek bit alıyor. Protokol dönüşümü değil, **bilgi indirgeme**.
+
+⚠️ **Bu argüman tarifnamede açıkça kurulmalı** — karşılaştırma tablosu,
+O(n)→O(1) tespiti, *"Fisher-Yates bunu yapamaz"* gerekçesi. Başvurudan
+sonra eklenemez (m.103).
+
+### 72.8 DİĞER İSTEMLERLE ÇELİŞKİ DENETİMİ
+
+| İstem | Kullandığı veri | Çelişki |
+|---|---|---|
+| 1 Katılımcılık | Katılım verisi | Yok — aynı şey |
+| 2 Çift Rastgelelik | Ölçüt | Yok — ölçüt öğeye ait değil |
+| 4 Eşihtimallilik | Katılım | Yok |
+| 5 Anındalık | Katılım anı | Yok — *"her bir öğe"* ile netleşti |
+| 6 Kesitsellik | Kesit sayacı | Yok — sisteme ait parametre |
+| 7 Nicelsellik | Kazanan sayısı | Yok — *"öğe veya öğeler"* çoğulu koruyor |
+| 8 Kimliksizlik | — | **Destekliyor** |
+| 11 Paralellik | Evren başına sayaç | Yok — *"en az bir"* kapsıyor |
+| 12 Ortam Bağımsızlığı | — | Kapsam farkı: 12 **girişi** kapatır, 19 **kullanımı** |
+| 13 Akış Körlüğü | — | **Destekliyor** |
+| 14 Mercisizlik | — | **Destekliyor** |
+
+**Çelişki yok.** İstem 12 ile ilişki tamamlayıcı: 12 araçtan bilgi
+alınmamasını, 19 alınsa bile kullanılmamasını söylüyor.
+
+### 72.9 ⭐ NEDEN SİSTEM İSTEMİ GEREKLİ — ikinci ihlal kapısı
+
+| | Yöntem istemi | Sistem istemi |
+|---|---|---|
+| İhlal fiili | Adımları **uygulamak** | Birimleri içeren ürünü **kurmak, satmak, ithal etmek** |
+| Ne zaman doğar | Sistem çalışırken | Ürün var olduğunda — çalışmasa bile |
+| Kanıt | Müşterinin nasıl kullandığını ispat | Ürünü al, aç, göster |
+| Gümrükte durdurma | Zor | **Mümkün** |
+
+**Somut fark:** yazılımcı motoru yazıp AVM'lere satıyorsa, yöntem
+istemiyle savunması *"ben satıyorum, uygulayan müşteri"* olur. Sistem
+istemi doğrudan onu tutar.
+
+**Kurucunun POS planı bu kapıyı birinci sıraya taşıyor:** cihaz
+satılacaksa rakip de cihaz satar; taklit cihaz gümrükte sistem istemiyle
+durdurulur.
+
+### 72.10 ⚠️ UYGULAMA NOTLARI — tarifnameye taşınacak
+
+**Entegrasyon üç kapı, hepsi tek bit taşıyor:**
+
+| Kapı | Kim kullanır | Ne gerekir |
+|---|---|---|
+| HTTP çağrısı | POS, kasa, bilet sistemi, e-ticaret | Tek satır kod |
+| Kuru kontak | Turnike, bariyer, kızılötesi sayaç | İki kablo + standart kart (ESP32 vb.) |
+| Manuel | Hiçbiri olmayan | Personel butona basar |
+
+**Kurucu paneli istemin dışında** — ticari arayüz, teknik katkı taşımaz.
+İçeri alınırsa istem zayıflar.
+
+**Sistem veri çekmez, veri ona yollanır.** Çekmek izin/şema/kimlik
+gerektirir; yollanmak tek *"oldu"* mesajıdır. Kimliksizliğin teknik
+karşılığı bu.
+
+**Güvenlik kesiti** (kurucunun kurgusu): T=100, k=10 için 9'luk kesitler
+→ 90'da 10 kazanan tamamlanır, artan 10 tampon. Evren tahminden önce
+kapanırsa ödüller dağıtılmış olur. Akışkanlık unsurunun pratik karşılığı.
+
+### 72.11 SET — 19 İSTEM
+
+| Blok | No | İçerik |
+|---|---|---|
+| Kökler | 1-3 | Katılımcılık · Çift Rastgelelik · ikisi birden |
+| Unsurlar | 4-14 | On bir unsur, her biri bir kökle, en geniş hâli |
+| Sigortalar | 15-16 | Köksüz kombinasyon, nicelik tabanlı |
+| Kombinasyon | 17-18 | *"En az ikisi"*, iki evren tipi |
+| **Sistem** | **19** | **✅ Kapandı** |
+
+**Ücret:** TR'de fark yok. EPO'da 19 istem → 4 × €290 = **€1.160** ek
+ücret.
+
+### 72.12 AÇIK İŞLER
+
+| № | İş | Durum |
+|---|---|---|
+| 1 | **Tarifname** — somutlaştırmalar (POS tam + e-ticaret, kiosk, turnike, otopark, etkinlik kısa) | ⬜ |
+| 2 | **Teknik katkı bölümü** — O(n)→O(1), önkoşul kaldırma, Fisher-Yates karşılaştırması | ⬜ |
+| 3 | Kurucunun **henüz paylaşmadığı kullanım** — tarifnameye girmeli | ⬜ |
+| 4 | **Patent vekili okuması** — özellikle m.82 açısından | ⬜ |
+
+⚠️ **Tarifname başvurudan sonra genişletilemez (m.103).** Bugün
+yazılmayan sonsuza kadar dışarıda kalır.
+
+---
+
+## 73. ⭐⭐ İSTEM 19 YENİDEN — ÇR TABANI + PRIOR ART US3944051 (9 Kasım)
+
+**Durum:** ✅ Kurucu onaylı. §72'deki iki birimli sistem istemi, yeni bulunan
+prior art nedeniyle kombinasyon yapısına çevrildi.
+
+### 73.1 İSTEM 19 — KESİN HÂL
+
+> Öğeleri listelenebilen bir topluluk öğelerinin katılımıyla
+> akışkanlaştırılarak oluşturulabilen veya büyüklüğü önceden kesin
+> bilinmeyen ve olağan yaşam olaylarında da oluşabilen akışkan evrenlerde,
+> ölçütün (hangi öğe veya öğelerin belirlenmiş öğe olacağını tayin eden
+> kural veya kurallar) rastgele saptandığı ve bu saptamanın evrene henüz
+> hiçbir öğe katılmamışken yapıldığı (Çift Rastgelelik Unsuru) öğe
+> belirleme sistemi olup; öğenin evrene katılımını algılayan **en az bir
+> algılama birimi** ve Katılımcılık, Eşihtimallilik, Anındalık,
+> Kesitsellik, Nicelsellik, Kimliksizlik, Paralellik, Ortam Bağımsızlığı,
+> Akış Körlüğü ve Mercisizlik unsurlarından **en az birinin** ortak
+> etkisiyle, akışkanlıkla katılan her bir öğenin belirlenmiş öğe olup
+> olmadığını belirleyip tespit eden **en az bir belirleme ve tespit
+> birimi** ile karakterize edilir.
+
+**Yapı:**
+
+| Katman | İçerik | Rolü |
+|---|---|---|
+| Evren | İki tip, *"veya"* ile tek cümlede | Çalışma alanı — unsur değil |
+| **Taban** | **Çift Rastgelelik** | US3944051'i keser |
+| Liste | Kalan on unsur, *"en az biri"* | Esneklik |
+| Birimler | Algılama + belirleme ve tespit | Zincir |
+
+**Zorunlu şart: 2** (ÇR + listeden bir unsur). Sigorta istemleriyle (15-16)
+aynı kalıp: nicelik tabanda olduğu için *"bir"* yeterli.
+
+### 73.2 ⭐ YENİ PRIOR ART — US3944051
+
+**Campbell Soup Company, "Automatic package selector", 1974/1976.**
+Konveyör bandındaki ürünlerden kalite kontrolü için rastgele numune seçimi.
+
+**Mekanizma:** Birinci sayaç ürün sensörü darbelerini N'e kadar sayar.
+İkinci sayaç yüksek frekanslı osilatörü (~10⁵ kat hızlı) sayar. Birinci
+sayaç dolduğunda ikinci sayacın girişi osilatörden ürün sensörüne çevrilir.
+İkinci sayaç dolduğunda o an geçen ürün banttan atılır.
+
+**Çakışma — yedi unsur:**
+
+| Unsur | US3944051'de |
+|---|---|
+| Kimliksizlik | ✅ Sensör sadece *"geçti"* diyor |
+| Akışkanlık | ✅ Toplam ürün sayısı bilinmiyor |
+| Kesitsellik | ✅ Her N'lik grupta bir seçim |
+| Eşihtimallilik | ✅ Grup içinde dengeli dağılım |
+| Anındalık | ✅ Geçerken ayrılıyor |
+| Mercisizlik | ✅ Müdahale noktası yok |
+| Durumsuzluk | ✅ Kayıt yok, sayaçlar döngüsel |
+| **Çift Rastgelelik** | ❌ **Ölçüt *preselected*** |
+
+**Ayrım noktası — istem metninden:** İstem 1 *"means to select at random
+one article out of every **preselected** number of articles"*, İstem 2
+*"said first counter being set to count to a **preselected** number"*.
+
+Rastgelelik **tek katmanlı**: kesit içindeki konum rastgele (osilatör faz
+kayması), ama kesit boyutu operatör tarafından seçiliyor. Senin İstem 2'n
+ölçütün **kendisinin** rastgele saptanmasını talep ediyor — ikinci katman
+Campbell'da yok.
+
+### 73.3 ⭐ KATILIMCILIK ÇAKIŞMIYOR — kurucunun tespiti
+
+**Kurucu:** *"dediğin patentteki katılımcılık ile bizimki aynı değil ki"*
+
+Doğru. İlk değerlendirme yanlıştı:
+
+| | US3944051 | Bu buluş |
+|---|---|---|
+| Katılım algılanıyor mu | Evet | Evet |
+| **Belirleme neye dayanıyor** | **Osilatör zamanlaması** | **Katılım verisinin kendisi** |
+
+Campbell'da katılım bir **tetikleyici**, belirleyici değil — ürün sinyali
+sadece sayacı tetikliyor, belirlemeyi osilatör faz kayması yapıyor. İstem
+1'in (Katılımcılık) *"belirlemenin katılıma ilişkin veriler aracılığıyla
+yapılması"* şartı karşılanmıyor.
+
+Bu, İstem 1, 4, 5, 9 ve 14'ün risk değerlendirmesini düşürüyor.
+
+### 73.4 SÜRESİ DOLMUŞ PATENT — yine de prior art
+
+**SMK m.83/2:** tekniğin bilinen durumu *"dünyanın herhangi bir yerinde"*
+ortaya konulmuş her türlü bilgiyi kapsar.
+
+| | Süresi dolmuş patent |
+|---|---|
+| İhlal davası açabilir mi | ❌ Hayır — kamu malı |
+| Prior art olur mu | ✅ **Evet** — hatta daha güçlü |
+
+Koruma ülkesel, **yenilik değerlendirmesi küresel**. TÜRKPATENT araştırma
+raporunu EPO araştırma sistemiyle çıkarıyor; US patentleri o havuzda.
+
+### 73.5 ⛔ ELENEN YAZIMLAR — bu turda
+
+| Yazım | Neden elendi |
+|---|---|
+| *"gerektiğinde ... unsurlarından en az biri"* | *"Gerektiğinde"* unsuru **isteğe bağlı** yapar; istem fiilen *"evren + ÇR + iki birim"*e indirgenir. Ayrıca m.92 açıklık itirazı: *"ne zaman gerekiyor?"* |
+| *"en az biri **veya** ikisi"* | Gereksiz — *"en az biri"* zaten üst sınır koymuyor |
+| Unsurları *"veya"* ile saymak | Kılavuz s.12'deki kabul edilmeyen çoklu bağımlı istem kalıplarına yakın; tek alternatif seçildiği izlenimi verir |
+| ÇR + Anındalık ayrı sistem istemi | İstem 19 zaten kapsıyor (Anındalık listede). Ayrı yazmak **istem yorumu daraltması** doğurur |
+| Çıplak sistem istemi (unsursuz) | İstem 19'un çekirdeği; ayrı yazılırsa *"iki birim + rastgele ölçüt"* olarak savunması zor |
+| İki ayrı sistem istemi (17-18 gibi) | İstem 19'da iki evren zaten *"veya"* ile birleşik — bölmeye gerek yok |
+
+### 73.6 ⭐ "EN AZ BİRİ" Mİ "EN AZ İKİSİ" Mİ — karar
+
+İki eşdeğer seçenek vardı:
+
+| | Evren + ÇR + en az bir | Evren + en az iki |
+|---|---|---|
+| Zorunlu şart | 2 | 2 |
+| ÇR garantili mi | ✅ **Evet** | ❌ Hayır |
+| Zayıf bileşim riski | Düşük — ÇR hep destekliyor | Orta |
+
+**Seçilen: ÇR tabanda + en az biri.** Gerekçe: hangi unsur seçilirse
+seçilsin ÇR hep içeride, yani US3944051 her bileşimde dışarıda kalıyor.
+
+**Not — neden *"en az biri"* sigortalarda yeterli (§71.9):** nicelik tabanda
+olduğunda *"bir"* yeterli, listede olduğunda *"iki"* gerekiyor. Burada ÇR
+tabanda, aynı mantık.
+
+### 73.7 ⚠️ İKİNCİ PATENT — US8087989 zararsız
+
+"Apparatus for making a sought-after choice more likely", 2012.
+Katılımcının kendi seçim yaptığı bir oyun mekaniği: katılımcı grupları
+bölüyor, zorunlu seçim yapıyor, sonra cihaz rastgele eleme yapıyor.
+
+Bu buluşta öğe hiçbir şey yapmıyor, sadece katılıyor. **Alakasız.**
+
+(Şekilleri yazım örneği olarak incelendi: sade çizgi, çerçeveli şekil,
+kutular içinde sadece harf — açıklama tarifnamede. İki şekil aynı sistemin
+iki anını gösteriyor.)
+
+### 73.8 SET — 19 İSTEM (değişmedi)
+
+| Blok | No | İçerik |
+|---|---|---|
+| Kökler | 1-3 | Katılımcılık · Çift Rastgelelik · ikisi birden |
+| Unsurlar | 4-14 | On bir unsur, her biri bir kökle |
+| Sigortalar | 15-16 | Köksüz, nicelik tabanlı, *en az biri* |
+| Kombinasyon | 17-18 | On bir unsur listede, *en az ikisi* |
+| **Sistem** | **19** | **ÇR tabanda + on unsurdan en az biri + iki birim** |
+
+### 73.9 BAŞVURU DURUMU
+
+**Buluş başlığı:** ŞANSLI ÖĞE BELİRLEME SİSTEMİ VE YÖNTEMİ
+
+Üç yerde aynı yazılacak: başvuru formu · tarifname başı · özet sayfası.
+
+| Unsur | Durum | Dosya |
+|---|---|---|
+| Başvuru formu | EPATS'ta | — |
+| Başvuru ücreti | — | — |
+| **Tarifname** | ⬜ **Sıradaki iş** | — |
+| İstemler | ✅ Bitti | docs/basvuru/ISTEMLER-set19.pdf |
+| Özet | ✅ Taslak | docs/basvuru/01-OZET.docx |
+| Resimler | ⬜ Taslak çizildi | — |
+
+**Kılavuz:** docs/kilavuz/patent-basvuru-kilavuzu-2026.pdf (46 sayfa)
+**Örnek başvuru:** docs/kilavuz/2018-19530.pdf (emlak öneri sistemi)
+
+**Tarifnamenin zorunlu kısımları (kılavuz s.5-7):**
+Teknik Alan · Tekniğin Bilinen Durumu · Buluşun Amacı · Şekillerin
+açıklaması · Referansların açıklaması · Buluşun Açıklaması · Buluşun
+sanayiye uygulanma biçimi
+
+⚠️ **Tarifname başvurudan sonra genişletilemez (m.103).**
+
+---
+
+## 74. ⭐⭐⭐ BULUŞUN KIYMET ÖLÇÜMÜ — TARİFNAMEYE GİRECEK (15-16 Kasım)
+
+**Durum:** ✅ Kurucu onaylı, kaydedildi. Bu bölümün tamamı **Buluşun Amacı**
+ve **Buluşun Açıklaması** bölümlerinin omurgasıdır.
+
+⚠️ **m.103 UYARISI:** Buradaki tespitlerin hiçbiri şu an tarifnamede YOK.
+Başvurudan sonra eklenemez. İncelemeci buluş basamağını sorguladığında
+kullanılacak argümanların yazılı dayanağı bu bölümdür.
+
+### 74.1 KURUCUNUN DÖRT HUSUSU — buluş ilk kez dile döküldü
+
+Kurucu: *"buluşu dile döktüm aslında ilk kez"*
+
+| # | Kurucunun ifadesi | Patent karşılığı | Nerede durur |
+|---|---|---|---|
+| 1 | *"herhangi bir çoktan az'ı seçmek"* | Alanın tanımı — öğe belirleme | Teknik Alan + Bilinen Durum P1/P3 |
+| 2 | *"hemen seçim"* | Anındalık + Nicelsellik (kesitle birlikte) | İstem 5, 7 · Bilinen Durum P7, P17 |
+| 3 | *"global piyango"* | Paralelliğin **uygulama örneği** | Buluşun Açıklaması — örnek olarak |
+| 4 | *"her şeyden bir şey seçebilme"* | **Öğeleştirilebilirlik** | Tanımlar — öğe tanımının altına |
+
+⚠️ **3. husus başlık veya çerçeve olarak YAZILMAZ.** Gerekçe: başvuruyu şans
+oyunu sınıfına çeker (m.82 tartışması oradan açılır), kapsamı piyango
+etrafında daraltır, "iyileştirme" konumlandırmasına düşürür. **Örnek olarak,
+kademeli değer dağıtımı adıyla girer.**
+
+### 74.2 ⭐ ÖĞELEŞTİRİLEBİLİRLİK — kurucunun kelimesi
+
+**Kurucu:** *"yoldan geçen de, camiye giren de, kesilen faturalar da,
+yapılan işlem de, yüklenen kasalar da, dağıtılan poşet de, oluşturulan
+sepet de, hatta dizilen bardak da öğeleştirilebiliyor"*
+
+Üç tür ve ortak yanları:
+
+| Tür | Örnekler | Ortak yanı |
+|---|---|---|
+| Kişi/nesne | yoldan geçen, camiye giren | Fiziksel varlık, hareket ediyor |
+| İşlem/kayıt | kesilen fatura, yapılan işlem, oluşturulan sepet | Soyut, bir olayla doğuyor |
+| Eylem sonucu | yüklenen kasa, dağıtılan poşet, **dizilen bardak** | Nesne + ona yapılan iş |
+
+⭐ **Üçüncü tür en güçlü:** bardak masada zaten vardı, *"dizilen bardak"*
+olduğu anda öğe oldu. **Öğeleştiren şey nesne değil, ona bağlanan olay.**
+
+Dosyadaki mevcut parça (§59.3): *"Öğe, varlığın kendisi değil, varlığın
+topluluğa katılma olayıdır."* Kurucunun tespiti bunu genişletiyor.
+
+#### TARİFNAME METNİ (Tanımlar bölümüne, öğe tanımının altına)
+
+> Bir varlığın öğe niteliği kazanması, kendisine ait bir özellikten değil,
+> ilgili evrene katılmasından doğar. Bu nedenle öğe belirleme işlemi
+> bakımından; bir yoldan geçen araç, bir binaya giren kişi, kesilen bir
+> fatura, yapılan bir işlem, yüklenen bir kasa, dağıtılan bir paket,
+> oluşturulan bir sepet veya dizilen bir bardak aynı niteliktedir. Söz
+> konusu varlıkların türü, büyüklüğü, fiziksel veya soyut olması belirleme
+> işlemini etkilemez; her biri ilgili evrene katıldığı anda o evrenin öğesi
+> hâline gelir.
+
+**Patent değeri:** Ortam Bağımsızlığı + Kimliksizlik unsurlarının ortak
+temeli. Rakip *"bizde öğe insan değil, veri"* veya *"bizde fiziksel nesne"*
+diyerek kaçamaz. Ayrıca İstem 18-19'daki algılama biriminin neden her türlü
+sinyali kabul ettiğinin cevabı.
+
+### 74.3 ⭐⭐⭐ MEVCUT AKIŞ GİRDİ OLUYOR — en güçlü teknik katkı argümanı
+
+**Kurucunun örnekleri:** *"tedaş abonelerine hediye dağıtmak istese kesilen
+faturalardan öğe belirleyebiliyor, lokanta oluşan adisyondan"*
+
+**Kilit tespit:** Fatura zaten kesiliyor, adisyon zaten oluşuyor. Sistem o
+akışın üstüne oturuyor, **hiçbir şey kurmuyor.**
+
+#### TEDAŞ çekilişi — yedi iş vs sıfır iş
+
+| Kalem | Mevcut yöntemle | Bu yöntemle |
+|---|---|---|
+| Katılım altyapısı | Kurulacak | **Zaten var** — fatura |
+| Katılım eylemi | Abone başvuracak | **Yok** — fatura kesilmesi yeterli |
+| Kimlik/kayıt | Başvuru kaydı tutulacak | **Yok** |
+| Havuz | Önce oluşacak | **Yok** |
+| Çekiliş | Düzenlenecek | **Yok** |
+| Gözetim | Noter, komisyon | **Yok** |
+| Sonucu ulaştırma | Kazananlara ulaşılacak | **Anında, aynı ekranda** |
+
+**Yedi kalem, yedisi düşüyor.** Sebep: yöntemin girdisi **zaten üretilen bir
+veri.** Başka hiçbir yöntem bunu girdi olarak kullanamıyor çünkü hepsi kendi
+girdisini kendisi üretmek zorunda (bilet basmak, kayıt almak, liste yapmak).
+
+**Patent dilindeki adı:** mevcut bir teknik akışın çıktısını, o akışa hiçbir
+müdahale yapmaksızın belirleme girdisine dönüştürmek. **Bir sistem kurmuyor,
+var olan bir sistemin yan ürününü kullanıyor.**
+
+### 74.4 ⭐⭐ RADYO ÖRNEĞİ — altı açık tek olayda
+
+**Kurucunun gözlemi (15 Kasım):** *"radyo dinliyordum. 3 dinleyiciye hediye
+bilet verecez dedi. şuraya foto atın. sonra bunları birikmesi beklendi,
+sonra belirledik dedi."*
+
+| Radyoda olan | Hangi açık | Bilinen Durum paragrafı |
+|---|---|---|
+| *"Şuraya foto atın"* | Katılım eylemi şartı — dinleyen ama atmayan dışarıda | P10 |
+| Birikmesi beklendi | Havuz önce oluşuyor | P6 |
+| *"Sonra belirledik"* | Sonuç katılım anında çıkmıyor | P9 |
+| Fotoğraflar toplandı | Kimlik/bilgi tutma | P11 |
+| Kim belirledi? | Güvenilirlik programı yapanın beyanına dayanıyor | P12 |
+| Kaç foto geldi, bilinmiyor | Evren belirsiz ama *"3"* deniyor → eşit olasılık yok | P8 |
+
+⭐⭐ **EN KIYMETLİ TESPİT:** Fotoğraf isteme sebebi **katılımı ölçebilmek.**
+Dinleyiciyi sayamadıkları için saymanın bir yolunu uyduruyorlar. Yani
+**katılım eylemi şartı bir ihtiyaçtan değil, ÖLÇEMEMEKTEN doğuyor.**
+
+Buluş bu zorunluluğu kaldırıyor: akışı olduğu gibi kabul ediyor, ölçmeye
+gerek yok, **tahmin yeterli** — kesit büyüklüğü tahminden gelir ve tahmin
+yanlış çıksa da mekanizma çalışır (§54.5).
+
+#### ÜÇ ÖRNEK — aynı yapı, üç ortam
+
+| | Mevcut akış | Uydurulan yapay katılım eylemi |
+|---|---|---|
+| TEDAŞ | Fatura kesiliyor | Başvuru formu |
+| Lokanta | Adisyon açılıyor | Kampanya kaydı |
+| **Radyo** | Yayın dinleniyor | **Fotoğraf atmak** |
+
+Üçünde de zaten bir akış var; yöntem onu kullanamadığı için üstüne yapay bir
+eylem ekliyor. **Buluşun yaptığı: o yapay eylemi kaldırmak.**
+
+→ Sanayiye Uygulanma bölümünün omurgası.
+
+### 74.5 ⭐⭐⭐ ÖLÇEKTEN BAĞIMSIZLIK — dosyada ADI YOKTU
+
+**Kurucu:** *"düşünsene 2 kişiden birini de seçiyor, 2 milyardan 1 ini deeee"*
+
+**Mevcut yöntemlerde evren büyüklüğü YÖNTEMİ değiştiriyor:**
+
+| Evren | Mevcut yöntem | Bu buluş |
+|---|---|---|
+| 2 öğeli | Doğrudan seçim yeterli, sistem gereksiz | Kesit = 2 |
+| Bin öğeli | Liste + numaralandırma gerekir | Kesit = 1.000 |
+| Milyar öğeli | Havuz + çekiliş düzeni + gözetim gerekir | Kesit = 1.000.000.000 |
+| **Değişen ne** | **Yöntemin kendisi** | **Bir sayı** |
+
+**Patent karşılığı:** Mevcut yöntemlerde büyüklük bir **girdi**, bu buluşta
+bir **parametre.** Girdi olduğunda yöntem ona göre yeniden kurulur;
+parametre olduğunda sadece değeri değişir.
+
+**Ortam Bağımsızlığı'nın kardeşi ama farklı:** OB *nerede* çalıştığıyla,
+ölçek bağımsızlığı *ne kadar büyükte* çalıştığıyla ilgili.
+
+⚠️ **İsteme YAZILMAZ** — bu bir etki, mekanizma değil. Etkiyi isteme
+yazarsan rakip *"bende maliyet artıyor"* diyerek kaçar. Etkiyi üreten
+mekanizma istemde zaten var: kesit (İstem 6), nicelik (İstem 7), anındalık
+(İstem 5).
+
+**Tanımlar bölümüne gerekli cümle (şu an YOK):**
+> Kesit büyüklüğünün alabileceği değer sınırlı değildir ve kesit
+> büyüklüğünün değişmesi belirleme mekanizmasını değiştirmez.
+
+### 74.6 ⭐⭐ KÜRESEL ÖLÇEK — eşzamanlama şartının kalkması
+
+**Kurucu:** *"dünyada ortak bir piyango düzenleyecem. dünyanın işi, dünyanın
+masrafı ve belki de yapamazsın. ama buluş için çocuk oyuncağı bu"*
+
+**Mevcut yöntemle dünya çapında belirleme:** her ülkede dağıtım ağı, çok
+dilli kayıt, her ülkenin mevzuatına uygun gözetim, tek merkezde havuz,
+satış kapanışının eşzamanlanması, tek çekiliş anı, sonuçların yüz ülkeye
+ulaştırılması.
+
+⭐ **En zoru: tüm dünyada aynı anda satışı kesmek** — çünkü havuzun kapanması
+gerekiyor.
+
+**Bu buluşta:** kesit büyüklüğü bir sayı (10 milyar yazılır), ölçüt bir kere
+saptanır, katılım hangi ülke/saat/cihaz olursa aynı akışa düşer, sonuç
+katıldığı anda çıkar. **Kapanış yok, eşzamanlama yok, çekiliş anı yok.**
+
+Üç unsurun birleşimi:
+
+| Unsur | Ne sağlıyor |
+|---|---|
+| Ortam Bağımsızlığı | Katılım nereden gelirse aynı işleniyor, ülke başına kurulum yok |
+| **Ölçek bağımsızlığı** | 2 ↔ 2 milyar arasında mekanizma farkı yok |
+| Anındalık | Kapanış beklenmediği için **eşzamanlama sorunu hiç doğmuyor** |
+
+**Teknik etki — m.82'nin en sağlam ayağı:** mevcut yöntemlerde belirleme
+işleminin maliyeti ve karmaşıklığı evren büyüklüğüne ve ortam sayısına bağlı
+artıyor; bu yöntemde ikisinden de bağımsız **sabit** kalıyor.
+
+*"İş kolaylaştı"* demiyor — **"karmaşıklık ölçekle artmıyor"** diyor. Ölçülebilir.
+
+⭐ **Kurucunun "çocuk oyuncağı" dediğinin sebebi:** yöntem evreni bir bütün
+olarak hiç ele almıyor. 10 milyar öğeyi işlemek = 10 milyar kere tek bir
+öğeyi işlemek. Hiçbir yerde 10 milyarın tamamının bir arada tutulması
+gerekmiyor. **Bu, O(n)→O(1) tespitinin günlük karşılığı** ve tarifnamede bu
+cümle yok.
+
+### 74.7 ⭐⭐ VARSAYIMSIZLIK — Buluşun Amacı'nın açılış cümlesi
+
+Kurucunun son dört tespiti (öğeleştirilebilirlik · mevcut akış · ölçek ·
+küresel) **aynı şeyin dört yüzü:**
+
+> **Yöntem hiçbir şey hakkında varsayım yapmıyor.** Öğenin ne olduğu
+> hakkında, akışın nereden geldiği hakkında, kaç tane olduğu hakkında.
+> Varsayım yapmadığı için her yerde çalışıyor.
+
+**Mevcut yöntemlerin hepsi bir varsayımla kurulu:**
+
+| Varsayım | Hangi yöntemde |
+|---|---|
+| Liste var | Liste karıştırma, sistematik örnekleme |
+| Kimlik var | Sadakat, klinik, çekiliş |
+| N biliniyor | Piyango, istatistiksel örnekleme |
+| Katılım eylemi yapılıyor | Piyango, çekiliş, kampanya, kontenjan |
+| Akış sonlanıyor | Akış örneklemesi |
+
+**Buluş hiçbirini varsaymıyor.** → Buluşun Amacı bölümünün açılışı.
+
+### 74.8 İSTEM DENETİMİ — ne var, ne yok
+
+| Tespit | İstemde | Durum |
+|---|---|---|
+| Öğeleştirilebilirlik | ⚠️ Dolaylı | İstemler öğe türünü kısıtlamıyor → kapsıyor ama **söylemiyor** |
+| Mevcut akışın girdi olması | ✅ Var | İstem 1 Katılımcılık |
+| Katılım eylemi gerekmemesi | ⚠️ Dolaylı | Katılımcılık ima ediyor, açık yazılmamış |
+| **Ölçekten bağımsızlık** | ❌ Yok | Etki — isteme yazılmaz, **tarifnameye yazılmalı** |
+| Varsayımsızlık | ⚠️ Parça parça | Akışkanlık + Kimliksizlik var, bütün olarak yok |
+| **Maliyetin ölçekle artmaması** | ❌ Yok | Etki — tarifnamede de yok |
+| **Eşzamanlama gerekmemesi** | ❌ Yok | Hiçbir yerde |
+
+**SONUÇ: İstemler mekanizmayı yakalıyor, tarifname etkiyi söylemiyor.**
+Anlatamadığımız yer istem değil, **tarifname.**
+
+### 74.9 ⚠️ İSTEM 11 DESTEKSİZ — m.103 riski
+
+İstem 11 (Paralellik) tarifnamede **kademeli değer örneği olmadan** duruyor.
+Mevcut örnek yalnızca dört evrenli araç kurgusu (5 araca A, 10 araca B,
+kırmızılara C) — paralelliği gösteriyor ama **kademeli değer yapısını**
+göstermiyor: büyük kesit → tek kazanan → yüksek değer mantığı yok.
+
+Kurucunun *"global piyango"* kurgusu tam o örnek. **Yazılmazsa İstem 11
+desteksiz kalır ve başvurudan sonra eklenemez.**
+
+→ Buluşun Açıklaması / Paralellik bölümüne, piyango adı verilmeden,
+kademeli değer dağıtımı olarak yazılacak.
+
+### 74.10 SIRADAKİ İŞ
+
+| | Konu | Durum |
+|---|---|---|
+| 1 | Bilinen Durum P4 — piyango tek örneğe indirme | Öneri hazır, onay bekliyor |
+| 2 | **Buluşun Amacı** — §74.7 açılış + dokuz gereksinim | ⬜ Hiç yok |
+| 3 | Tanımlar — öğeleştirilebilirlik (§74.2) + kesit sınırsızlığı (§74.5) | ⬜ Eksik |
+| 4 | Buluşun Açıklaması — sistem birimleri (m.92 riski) | ⬜ Hiç yok |
+| 5 | Paralellik — kademeli değer örneği (§74.9) | ⬜ Hiç yok |
+| 6 | Ortam Bağımsızlığı — tarifname İstem 12 ile uyuşmuyor | ⬜ Düzeltilecek |
+| 7 | Sanayiye Uygulanma — §74.4 üç örnek omurga | ⬜ Hiç yok |
+
+### 74.11 BİLİNEN DURUM — ONAYLANAN PARAGRAFLAR
+
+**P1 ✅ onaylı:** İki aileye sıkıştırıldı (piyango ailesi ×2, bilimsel
+örnekleme + sadakat). Son cümle: *"amaçları farklı olmakla birlikte bu
+uygulamaların tamamı, bir topluluk içerisinden belirli olanların tespit
+edilmesi işlemine dayanmaktadır."*
+
+**P2 ✅ onaylı:** Tek örnek (piyango/çekiliş), *"buluş kapsamında tariflenen
+anlamda bir nevi öğe belirleme olan"* ibaresiyle alan iddiası kuruluyor.
+Diğer alanlar *"diğer uygulama alanlarında da"* diye toplanıyor.
+
+**P3 ✅ yazıldı:** Üç blok — terminoloji ayrışması · **kurumsal ayrışma** ·
+hiçbir sınıflandırmanın belirleme işlemini esas almaması.
+
+#### ⭐ P3 SINIFLANDIRMA DAYANAĞI — doğrulandı (16 Kasım)
+
+Kurucunun talebi: *"patent literatüründe dahi bu ayrışmanın olduğunu
+söyleyelim"* + *"bir kod bul yaaaa"*
+
+| Uygulama | Kod | Ana bölüm | Hangi mantığa göre |
+|---|---|---|---|
+| Bilimsel örnekleme | `G01N 1/20` | G01 — Ölçme/test | **Ölçme ve numune alma** |
+| Sadakat programı | `G06Q 30/0226` | G06 — Hesaplama | **Pazarlama** |
+| POS indirimi (ödeme) | `G06Q 20/387` | G06 | **Ödeme protokolü** |
+| POS indirimi (kampanya) | `G06Q 30/0238` | G06 | **Pazarlama** |
+| Piyango / çekiliş | `G07C 15/00` | G07 — Sayma | **Sayma cihazı** |
+| Kumar / şans oyunu | `G07F 17/32` | G07 | **Jetonlu otomat** |
+
+⭐ **POS indirimi tek başına iki koda bölünmüş** — aynı uygulamayı
+sınıflandırmanın bile tek bir yolu yok.
+
+**Kendi taramamızın dağılımı — en sağlam kanıt:**
+
+| Belge | Sınıf | Ana bölüm |
+|---|---|---|
+| US3944051 (konveyör numune) | `B07C 5/00` civarı | **B** — İşlemler |
+| US8087989 (oyun mekaniği) | `A63F` | **A** — İnsan ihtiyaçları |
+| US5774884 / US2014-0149200 / US20130144700 | `G06Q 30/02` | G06 |
+
+**Dört ayrı ana bölüm: A, B, G06, G07.** Aynı işlemi arayan biri dört ayrı
+sınıflandırma dalını taramak zorunda kaldı. Hiçbiri *"öğe belirleme"* diye
+bir yere konmamış — **çünkü öyle bir yer yok.**
+
+⚠️ **Kodlar metne YAZILMAYACAK.** Kod yazmak incelemeciye *"şu sınıflarda
+ara"* demek. Metinde yalnızca **sınıflandırma mantıkları** sayılıyor: ölçme
+ve numune alma · ayırma ve tasnif düzeneği · oyun ve eğlence düzeneği ·
+sayma cihazı · pazarlama veya ödeme yöntemi.
+
+**P3'ün asıl iddiası:** Bu sınıflandırmaların hiçbiri belirleme işlemini
+esas almıyor; her biri uygulamanın amacını, cihazı veya ticari işlemi esas
+alıyor. **Aşikârlık itirazının zeminini çürütüyor** — beş farklı ana bölüme
+dağılmış, birbirine atıf yapmayan çözümleri birleştirmek uzman kişi için
+rutin iş sayılamaz.
+
+#### P4-P22 — yazıldı, gözden geçirme sürüyor
+
+| P | İçerik | Dayanak |
+|---|---|---|
+| 4 | Bir alanın gereksinimi olmayan şey orada eksik görünmez | §59.1 teras |
+| 5 | Geçiş | — |
+| 6 | Havuz önceden sayılı, toplam büyüklük ön koşul | Piyangonun tanımı |
+| 7 | **Akışta çalışan iki biçim — ikisi de eksik** | §60.2 |
+| 8 | Gerçekleşmemiş öğeye isabet | §35.2 |
+| 9 | Sonuç katılımdan sonra çıkıyor | Piyango/çekilişin tanımı |
+| 10 | Katılım eylemi / nitelik şartı | §39.3 |
+| 11 | Bilgi tutma gerekliliği (daraltıldı) | §60.2 liste ekseni |
+| 12 | Gözetime dayalı güvenilirlik | Piyango mevzuatı |
+| 13 | Ölçüt zamanlaması — iki biçim | §60.4 |
+| 14 | Paralel evren / tek çekilişte kademe | §65.4 |
+| 15 | Ortam bağımlılığı | §35.1 |
+| 16 | **Açıklar birbirine bağlı** | Bu oturum |
+| 17-20 | **Dört takas** | Bu oturum |
+| 21 | Giderilemezlik | Bu oturum |
+| 22 | Dokuz gereksinim listesi | — |
+
+#### ⭐⭐ DÖRT TAKAS — aşikârlık itirazının cevabı
+
+| P | Takas | Hangi unsurumuz kırıyor |
+|---|---|---|
+| 17 | Sayı ↔ anındalık | **Kesitsellik** — sayıyı akış bitmeden tutuyor |
+| 18 | Doğrulanabilirlik ↔ gerçekleşmişlik | **Katılımcılık** — sonuç katılım verisine bağlı, listeye değil |
+| 19 | Eşit olasılık ↔ yöntemin amacı | **Eşihtimallilik** — amaç nitelikten türetilmediği için çelişki yok |
+| 20 | Mercisizlik ↔ ölçütün bilinirliği | **Çift Rastgelelik** — ölçüt bilinir, eşleşme yok |
+
+**Kurucunun çerçevesi:** *"her şeyi mükemmelleştirebiliyoruz ama hiçbiri tek
+mükemmeli oluşturamıyor"* → ⚠️ Bu okuma **tehlikeli**, çünkü *"eksikler
+giderilebilirdi"* anlamına gelir ve aşikârlık itirazının formülüdür.
+
+**Doğru çerçeve:** Ofisler eksik iş yapmıyor. **Tam iş yapıyorlar ve o
+tamlık bir şeyi zorunlu olarak dışarıda bırakıyor.** Dört anahtar, her biri
+kendi kilidini kusursuz açıyor; beşinci kilidin dişleri farklı. Dördünü
+birleştirip beşinciyi açamazsın.
+
+**P21 cümlesi:** *"Her durumda açığın giderilmesi, yöntemin kendisinin
+ortadan kalkmasıyla sonuçlanmaktadır."*
+
+### 74.12 ⚠️ PİYANGO KONUMLANDIRMASI — kritik uyarı
+
+**Kurucunun sorusu:** *"yıllardır süregelen piyangoyu anındalıkla
+mükemmelleştirmiş olmuyor muyuz?"*
+
+❌ **Bu cümle patent dilinde ASLA kullanılmamalı.** Sonucu: incelemeci
+piyangoyu en yakın teknik kabul eder, tek farkı anındalık görür ve sorar —
+*"anlık sonuç veren mekanizmalar zaten biliniyor; piyangoya uygulamak uzman
+kişi için aşikâr değil mi?"* **Tek fark üzerinden buluş basamağı savunmak en
+zayıf pozisyondur.**
+
+**Ve konumlandırma yanlış da:** Piyangoya *"anında olsun"* dediğin anda
+havuzun kendisini kaldırmak zorunda kalıyorsun → satılmayan bilet kavramı
+kalkıyor → bilet numarası kalkıyor → çekiliş kalkıyor → gözeten merci
+kalkıyor. **Geriye piyangodan ne kalıyor? Sadece amaç.**
+
+✅ **Doğru cümle (tarifnameye):**
+> Buluş, mevcut yöntemlerin iyileştirilmesi yoluyla elde edilmiş olmayıp;
+> aynı teknik amaca, mevcut yöntemlerin dayandığı yapısal ön koşullar
+> olmaksızın ulaşan farklı bir mekanizma sunmaktadır.
+
+**Kurucunun kendi düzeltmesi:** *"piyangoya alternatiflik, paralel evrenler
+ile oluşuyor"* — ✅ doğru. Anındalık tek başına alternatif olmaz; piyangonun
+ayırt edici yapısı **kademeli ödül** ve onu veren Paralellik.
+
+| | Piyangoda kademe | Paralel evrenlerde kademe |
+|---|---|---|
+| Kaç belirleme işlemi | Bir — tek çekiliş | Her kademe ayrı evren |
+| Ölçütler | Tek ölçüt, kademeler içinde | Her evren kendi ölçütünü bağımsız alıyor |
+| Bir öğe kaç kademede yarışır | **Bir** | **Hepsinde birden** |
+| Kademenin büyüklüğü | İkramiye planı | **Kesit büyüklüğü** |
+| Sonuç ne zaman | Satış kapandıktan sonra | Katılım anında, her evrende ayrı |
+
+**Alternatifliğin mekanizması:** Paralellik kademeyi veriyor · Anındalık
+çekilişi kaldırıyor · Katılımcılık bilet basımını gereksiz kılıyor ·
+Eşihtimallilik satılmayan bilet sorununu çözüyor.
+
+### 74.13 ⭐ ŞANS OYUNU TEKELİ — patent engellenmiyor
+
+**Kurucunun sorusu:** *"patent alıyoruz o da mı devlet tekelinde"*
+
+**Hayır. İkisi tamamen ayrı:**
+
+| | Patent | Faaliyet izni |
+|---|---|---|
+| Ne verir | **Başkasının kullanmasını yasaklama hakkı** | İşletme hakkı |
+| Hiçbir patent vermez | — | İlaç patenti → ruhsat gerekir |
+
+⭐ **Tekel patenti değersiz kılmıyor, DEĞERLİ kılıyor:** Milli Piyango veya
+lisanslı işletmeci anında sonuçlanan bir ürün kurmak isterse bu patenti
+kullanmak zorunda. **Kurmak değil, yolu kapatmak** — lisanslama geliri.
+
+⚠️ Tek pratik not: tarifnamede bu örnek *"piyango işletme yöntemi"* diye
+konumlandırılmaz. Sebep hukuk değil **patent tekniği** — başvuruyu şans
+oyunu sınıfına çekersen incelemeci m.82 tartışmasını oradan açar.
+*"Kademeli değer dağıtımı"* diye anlatılır, mekanizma aynı kalır, koruma
+daha geniş olur.
+
+---

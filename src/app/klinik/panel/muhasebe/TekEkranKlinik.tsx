@@ -2114,7 +2114,9 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                             <span className={`text-xs font-black tabular-nums ${col.total}`}>{TRY(sum)}</span>
                           </div>
                           {items.length === 0 && <p className="text-xs text-slate-600 px-1 py-2">Kayıt yok.</p>}
-                          <div className="space-y-1 max-h-[360px] overflow-y-auto pr-1">
+                          {/* Ic kaydirma yok: liste oldugu kadar uzar, sayfa kaydirir.
+                              Kutunun kendi cubugu ekranda ikinci bir cubuk gibi duruyordu. */}
+                          <div className="space-y-1">
                             {items.map(t => (
                               <div key={`${t.kind}-${t.id}`} className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-900/50">
                                 <div className="flex items-center gap-2 min-w-0">
