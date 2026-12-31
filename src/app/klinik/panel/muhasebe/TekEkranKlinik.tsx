@@ -985,7 +985,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
 
   return (
     <div
-      className="flex flex-col gap-4 lg:h-full lg:min-h-0 lg:overflow-hidden"
+      className="flex flex-col gap-4"
       suppressHydrationWarning
       style={{
         // Açık tema: invert hilesi — tüm koyu paleti tersine çevirir, görseller
@@ -1625,13 +1625,13 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
 
       {/* Ana gövde: sol akış + sağ karne */}
       {leftView === 'gun' && (
-      /* Ekran SABIT: iki sutun da kendi icinde kayar, sayfa kaymaz.
-         Kaydirma cubuklari .scroll-hover ile gizli durur, sadece fare
-         o alana gelince belirir. */
-      <div className="grid lg:grid-cols-[340px,1fr] gap-4 items-start lg:items-stretch lg:flex-1 lg:basis-0 lg:min-h-0 lg:overflow-hidden">
+      /* Sol gun akisi ekranda SABIT durur ve kendi icinde kayar; sag hasta
+         kartini sayfa normal kaydirir. Boylece hasta kartinda asagi inerken
+         gunun randevulari gozden kaybolmaz. */
+      <div className="grid lg:grid-cols-[340px,1fr] gap-4 items-start">
 
         {/* SOL — GÜN AKIŞI veya ALACAKLAR */}
-        <div className={`space-y-2 lg:h-full lg:overflow-y-auto lg:pr-1 scroll-hover ${mobilePanelOpen ? 'hidden lg:block' : ''}`}>
+        <div className={`space-y-2 lg:sticky lg:top-16 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto lg:pr-1 ${mobilePanelOpen ? 'hidden lg:block' : ''}`}>
 
           {/* SABAH HATIRLATMA ŞERİDİ — bugüne bakarken, gönderilmemiş varsa.
               wa.me otomatik gönderemez (link tıklanmalı); bu şerit sabah
@@ -1912,7 +1912,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
         </div>
 
         {/* SAĞ — HASTA KARNESİ */}
-        <div className={`lg:h-full lg:overflow-y-auto lg:pr-1 scroll-hover ${mobilePanelOpen ? '' : 'hidden lg:block'}`}>
+        <div className={`${mobilePanelOpen ? '' : 'hidden lg:block'}`}>
           {!selected ? (
             <div className="text-center py-16 bg-slate-800/20 border border-dashed border-slate-700 rounded-2xl">
               <p className="text-slate-400">Soldan hasta seç veya yukarıdan ara.</p>
@@ -3314,7 +3314,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
       )}
 
       {/* ALT ŞERİT — masaüstünde sabit; mobilde alt nav var, şerit akışın sonunda */}
-      <div className="sm:sticky sm:bottom-0 pb-1 hidden sm:block shrink-0">
+      <div className="sm:sticky sm:bottom-0 pb-1 hidden sm:block">
         <div className="bg-slate-900/95 backdrop-blur border border-slate-700/60 rounded-xl px-3 py-2 flex flex-wrap items-center gap-2 text-sm">
           <button
             onClick={() => { setLeftView('gun'); setMobilePanelOpen(false) }}

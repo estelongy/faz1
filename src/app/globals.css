@@ -84,30 +84,6 @@
     display: none;
   }
 
-  /* Kaydirma cubugu sadece fare o alandayken gorunur.
-     Klinik panelinde iki sutun da kendi icinde kayar; iki cubugun
-     surekli durmasi ekrani kalabaliklastiriyordu. */
-  .scroll-hover {
-    scrollbar-width: none;
-    scrollbar-color: rgb(71 85 105) transparent;
-  }
-  .scroll-hover::-webkit-scrollbar {
-    width: 8px;
-  }
-  .scroll-hover::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .scroll-hover::-webkit-scrollbar-thumb {
-    background-color: transparent;
-    border-radius: 9999px;
-  }
-  .scroll-hover:hover {
-    scrollbar-width: thin;
-  }
-  .scroll-hover:hover::-webkit-scrollbar-thumb {
-    background-color: rgb(71 85 105);
-  }
-
   /* EsteStore — brand morph button (text fade-up + progress bar) */
   @keyframes brand-morph-in {
     0% {
