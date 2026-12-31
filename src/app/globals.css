@@ -348,8 +348,15 @@ html.is-app .satici-panel-main { padding-bottom: calc(80px + env(safe-area-inset
     overflow: hidden !important;
     padding-bottom: 0 !important;
   }
+  /* Kap KAYMAZ: kaydirma iki sutunun kendi icinde olur, boylece gun
+     akisi ve hasta karti ayri ayri hareket eder. */
   .klinik-panel-main > div > div > .grid {
     flex: 1 1 0% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    align-items: stretch !important;
+  }
+  .klinik-panel-main > div > div > .grid > div {
     min-height: 0 !important;
     overflow-y: auto !important;
   }
@@ -393,6 +400,11 @@ html.pwa-layout-test .klinik-panel-main > div > div {
 }
 html.pwa-layout-test .klinik-panel-main > div > div > .grid {
   flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  align-items: stretch !important;
+}
+html.pwa-layout-test .klinik-panel-main > div > div > .grid > div {
   min-height: 0 !important;
   overflow-y: auto !important;
 }
