@@ -99,7 +99,7 @@
      Cubuk artik var ama saydam; sag kenara gelince renklenir.
      Icerigi daraltmamasi icin sutuna negatif kenar + esit ic bosluk. */
   .scroll-hover::-webkit-scrollbar {
-    width: 10px;
+    width: 20px;
     background: transparent;
   }
   .scroll-hover::-webkit-scrollbar-track { background: transparent; }
@@ -111,7 +111,7 @@
     border-radius: 9999px;
     border: 2px solid transparent;    /* ic bosluk: cubuk kenara yapismaz */
     background-clip: padding-box;
-    min-height: 40px;                 /* cok kisalmasin */
+    min-height: 90px;                 /* ~2.5 cm: cok kisalmasin */
   }
   .scroll-hover.cubuk-yakin::-webkit-scrollbar-thumb {
     background-color: rgb(148 163 184);
