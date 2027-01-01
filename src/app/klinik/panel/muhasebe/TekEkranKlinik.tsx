@@ -1906,22 +1906,38 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                   return (
                     <div key={pid}
                       onClick={() => pickPatient(pid)}
-                      className={`rounded-xl border px-3 py-2 cursor-pointer transition-colors ${pid === selectedId ? 'bg-violet-500/10 border-violet-500/40' : 'bg-slate-900/40 border-slate-700/50 hover:border-slate-500'}`}>
-                      {/* Hasta adı solda, işlemler sağda alt alta */}
-                      <div className="flex items-start justify-between gap-3">
-                        <span className="text-white text-sm font-semibold truncate">{nameOf(pid)}</span>
-                        <span className="text-right shrink-0 min-w-0">
-                          {list.map(t => (
-                            <span key={t.id} className="block text-[13px] leading-snug text-slate-200 font-semibold uppercase tracking-[0.01em] truncate">{t.label}</span>
-                          ))}
+                      /* h-[66px] SABIT: 30 gun olculdu, dort boy cikmisti —
+                         66/78/95/113px, her islem ~17px uzatiyordu. Ilk islem
+                         gorunur, fazlasi "+N" rozetinde: icerik tek satira
+                         iner, kart tek boy olur. */
+                      className={`rounded-xl border px-3 py-2 cursor-pointer transition-colors h-[66px] flex flex-col ${pid === selectedId ? 'bg-violet-500/10 border-violet-500/40' : 'bg-slate-900/40 border-slate-700/50 hover:border-slate-500'}`}>
+                      {/* Hasta adı solda, ilk işlem sağda (+N rozeti) */}
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="min-w-0 text-white text-sm font-semibold truncate">{nameOf(pid)}</span>
+                        <span className="flex items-baseline gap-1.5 shrink-0 max-w-[60%]">
+                          <span className="text-[13px] text-slate-200 font-semibold uppercase tracking-[0.01em] truncate">{list[0].label}</span>
+                          {list.length > 1 && (
+                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-violet-500/25 text-violet-300 shrink-0"
+                              title={list.map(t => t.label).join(' · ')}>
+                              +{list.length - 1}
+                            </span>
+                          )}
                         </span>
                       </div>
-                      {/* Toplam + ödeme durumu */}
-                      <div className="flex items-center gap-1.5 mt-1">
+                      {/* Toplam + ödeme durumu. mt-auto: kart sabit 66px. */}
+                      <div className="flex items-center gap-1.5 mt-auto">
                         <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-violet-400" />
                         <span className="text-xs text-slate-500 tabular-nums">{TRY(toplam)}</span>
-                        {odendi && <span className="text-emerald-400 text-xs font-bold" title="Bakiye kapalı">✓</span>}
-                        {planTam && <span className="text-emerald-400/70 text-xs font-bold" title="Ödeme planı tam">✓</span>}
+                        {odendi && (
+                          <span className="text-emerald-400 text-[10px] font-bold whitespace-nowrap" title="Bakiye kapalı">
+                            ✓ Ödeme Tamamlandı
+                          </span>
+                        )}
+                        {planTam && (
+                          <span className="text-emerald-400/70 text-[10px] font-bold whitespace-nowrap" title="Ödeme planı tam">
+                            ✓ Ödeme Planlandı
+                          </span>
+                        )}
                       </div>
                     </div>
                   )
