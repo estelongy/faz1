@@ -98,25 +98,28 @@
      bu yuzden ::-webkit-scrollbar kurallari hic devreye girmiyordu.
      Cubuk artik var ama saydam; sag kenara gelince renklenir.
      Icerigi daraltmamasi icin sutuna negatif kenar + esit ic bosluk. */
-  /* Sade kaydirma cubugu: ince, yuvarlak, her zaman gorunur.
-     Kendi cubugumuzu cizmek isi gereksiz karmasiklastirmisti. */
-  /* Tarayici cubugu gizli: boyunu icerik oranina gore hesapliyor,
-     ust sinir konulamiyor. Yerine her sutuna kendi cubugu ciziliyor. */
-  .scroll-hover { scrollbar-width: none; }
-  .scroll-hover::-webkit-scrollbar { width: 0; height: 0; }
-
-  .scroll-cubuk {
-    position: fixed;
-    width: 9px;
-    height: 80px;                      /* ~2 cm sabit */
-    border-radius: 9999px;
-    background-color: rgb(148 163 184);
-    opacity: 0;
-    transition: opacity .15s ease;
-    pointer-events: none;
-    z-index: 50;
+  /* Kaydirma cubugu — klinik panelindeki iki sutun.
+     Tarayicinin kendi cubugu: yakalanir, suruklenir, dogru yerde durur.
+     Yalnizca gorunumu ayarlanir. */
+  .kaydir {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(100 116 139) transparent;
   }
-  .scroll-cubuk.gorunur { opacity: 1; }
+  .kaydir::-webkit-scrollbar {
+    width: 12px;
+  }
+  .kaydir::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .kaydir::-webkit-scrollbar-thumb {
+    background-color: rgb(100 116 139);
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+  .kaydir::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(148 163 184);
+  }
 
   /* EsteStore — brand morph button (text fade-up + progress bar) */
   @keyframes brand-morph-in {
