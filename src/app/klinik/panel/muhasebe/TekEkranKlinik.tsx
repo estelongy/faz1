@@ -1736,20 +1736,23 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
             const silinebilir = grup.filter(x => !x.id.startsWith('opt-'))
             return (
               <div key={grup.map(x => x.id).join('|')}
-                /* min-h-[104px]: 40 gun olculdu, iki boy cikti — Planli 104px
-                   (Isleme Al + Gelmedi dugmeleri var), Gelmedi 99px (yok).
-                   Dugme satiri kaybolunca kart kisaliyordu. Sabit degil en
-                   az: icerik artarsa uzar, kirpmaz. */
-                className={`rounded-xl border p-3 cursor-pointer transition-colors min-h-[104px] ${isSel ? 'bg-violet-500/10 border-violet-500/40' : 'bg-slate-800/40 border-slate-700/60 hover:border-slate-500'}`}
+                /* h-[104px] SABIT: 40 gun olculdu, iki boy cikmisti — Planli
+                   104px (Isleme Al + Gelmedi dugmeleri var), Gelmedi 99px
+                   (yok). Icerigin tamami tek satirla sinirli (ad truncate,
+                   islem truncate, rozet+dugmeler tek satir), cok islemli
+                   randevu da " + " ile birlesip tek satira giriyor — yani
+                   104'u asacak icerik uretilemez. flex-col + mt-auto: durum
+                   satiri her kartta dibe yaslanir. */
+                className={`rounded-xl border p-3 cursor-pointer transition-colors h-[104px] flex flex-col ${isSel ? 'bg-violet-500/10 border-violet-500/40' : 'bg-slate-800/40 border-slate-700/60 hover:border-slate-500'}`}
                 onClick={() => pickPatient(a.patient_id)}>
 
                 {/* Ad solda, saat sag ustte (17px). Olculdu: isim alani 269px,
                     en uzun ad 158px — kirpilma olmaz, tek satir yeter. */}
                 <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="min-w-0 text-white text-sm font-semibold truncate leading-tight">
+                  <h3 className="min-w-0 text-white text-[17px] font-semibold truncate leading-tight">
                     {p?.name ?? '—'}
                   </h3>
-                  <span className="text-violet-200 font-semibold text-[17px] tabular-nums shrink-0 leading-tight">{time}</span>
+                  <span className="text-violet-200 font-semibold text-[18px] tabular-nums shrink-0 leading-tight">{time}</span>
                 </div>
                 {/* Islem adlari sola yasli, buyuk harf (gun kartlariyla ayni). */}
                 <div className="mt-0.5">
@@ -1757,7 +1760,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                     const pk = x.package_treatment_id ? pkgById.get(x.package_treatment_id) : null
                     const ad = x.treatment_type ?? x.appointment_type ?? (pk ? pk.name : 'Randevu')
                     return (
-                      <span key={x.id} className="block text-[13px] text-violet-200 font-semibold uppercase tracking-[0.01em] truncate leading-snug">
+                      <span key={x.id} className="block text-[11px] text-violet-200 font-bold uppercase tracking-[0.03em] truncate leading-snug">
                         {ad}
                         {pk && <span className="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-300 whitespace-nowrap">📦 {pk.done}/{pk.session_total}</span>}
                       </span>
@@ -1765,8 +1768,9 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                   })}
                 </div>
 
-                {/* Durum satırı: rozet · aynı ziyaret notu · düzenle/sil · aksiyonlar */}
-                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 mt-1.5">
+                {/* Durum satırı: rozet · aynı ziyaret notu · düzenle/sil · aksiyonlar.
+                    mt-auto: kart sabit 104px, bu satir her zaman dibe yaslanir. */}
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 mt-auto pt-1.5">
                   <span className="flex flex-wrap items-center gap-1.5" onClick={e => e.stopPropagation()}>
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${st.cls}`}>{st.label}</span>
                     {grup.length > 1 && (
