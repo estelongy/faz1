@@ -224,7 +224,15 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
         }
         yerlestir()
         kutu.addEventListener('scroll', yerlestir, { passive: true })
-        temizle.push(() => kutu.removeEventListener('scroll', yerlestir))
+        // Icerik sonradan yuklenince/boyut degisince yeniden hesapla:
+        // tek seferlik olcum "kaymiyor" deyip cubugu gizli birakiyordu.
+        const ro = new ResizeObserver(yerlestir)
+        ro.observe(kutu)
+        if (kutu.firstElementChild) ro.observe(kutu.firstElementChild)
+        temizle.push(() => {
+          kutu.removeEventListener('scroll', yerlestir)
+          ro.disconnect()
+        })
       })
     }
 
