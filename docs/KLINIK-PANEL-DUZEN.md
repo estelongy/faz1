@@ -112,3 +112,43 @@ console.table({
 
 `html.pwa-layout-test` sınıfı `globals.css` içinde tanımlı: standalone
 kurallarının aynısını tarayıcıda uygular.
+
+---
+
+## 7. Çalışma kuralı — dayanaksız tahmin yasak
+
+**Kurucunun talimatı (1 Ocak 2027): "bir daha dayanaksız tahmin etme".**
+
+Bu ekranda iki saat kaybedildi çünkü ölçmeden konuşuldu.
+Neler oldu:
+
+- Kendi tarayıcımda ölçüp "düzeldi" dendi; kurucunun ekranında bozuktu.
+  Ölçülen pencere boyutu onun penceresi değildi.
+- Ekran görüntüsüne bakıp "çubuk kartın üstüne binmiş" dendi.
+  Ölçüm bunu yalanlıyordu: kart 444'te bitiyor, çubuk dışarıda.
+- Her turda sorulmadan bir şey eklendi: `-mr-3`, `-mr-4`,
+  kalınlık 8→16→8. Hiçbiri istenmemişti.
+
+### Kural
+
+1. **Ölçmeden "düzeldi" deme.** Ölçüm yoksa "bilmiyorum" de.
+2. **Ölçümü kurucunun pencere boyutunda yap.** Kendi varsayılanında değil.
+3. **Ekran görüntüsünden sebep çıkarma.** Gördüğünü tarif et, sebebi ölç.
+4. **İstenmeyen şeyi ekleme.** Kalınlık, boy, renk — sorulmadıysa dokunma.
+5. **Ölçüm yorumla çelişiyorsa ölçüm doğrudur.**
+
+### Ölçüm şablonu
+
+```js
+const grid = document.querySelector('.klinik-panel-main > div > div > .grid')
+const [sol, sag] = grid.children
+const sr = sol.getBoundingClientRect()
+const kart = sol.querySelector(':scope > div').getBoundingClientRect()
+console.table({
+  ekran: innerWidth,
+  kutu_genislik: Math.round(sr.width),      // 340 olmali
+  kart_genislik: Math.round(kart.width),
+  kutu_disi: Math.round(kart.right - sr.right),  // 0 olmali
+  cubuk: sol.offsetWidth - sol.clientWidth,
+})
+```
