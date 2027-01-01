@@ -1082,7 +1082,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
       </div>
 
       {/* Üst çubuk: gün gezgini + arama + yeni hasta */}
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap lg:flex-nowrap items-center gap-3">
         <div className="flex items-center gap-1 bg-slate-800/60 rounded-xl px-1 py-1">
           <button onClick={() => shiftDay(-1)} className="px-2.5 py-1.5 text-slate-300 hover:text-white text-lg leading-none" aria-label="Önceki gün">‹</button>
 
@@ -1096,7 +1096,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                 if (typeof el.showPicker === 'function') { try { el.showPicker(); return } catch { /* fallback */ } }
                 el.click()
               }}
-              className={`px-3 py-1.5 text-sm font-bold rounded-lg flex items-center gap-1.5 ${day === todayIso() ? 'text-white' : 'text-violet-300 hover:text-white'}`}
+              className={`px-3 py-1.5 text-sm font-bold rounded-lg flex items-center justify-between gap-1.5 w-[13rem] whitespace-nowrap ${day === todayIso() ? 'text-white' : 'text-violet-300 hover:text-white'}`}
               title="Takvimden gün seç"
             >
               {dayLabel(day)}
@@ -1115,11 +1115,11 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
 
           <button onClick={() => shiftDay(1)} className="px-2.5 py-1.5 text-slate-300 hover:text-white text-lg leading-none" aria-label="Sonraki gün">›</button>
 
-          {day !== todayIso() && (
-            <button onClick={() => setDay(todayIso())}
-              className="ml-0.5 px-2.5 py-1.5 text-xs font-bold rounded-lg bg-violet-600/25 text-violet-200 hover:bg-violet-600/40"
-              title="Bugüne dön">Bugün</button>
-          )}
+          {/* Yeri hep ayrili: bugunken gorunmez olur, serit oynamaz. */}
+          <button onClick={() => setDay(todayIso())}
+            className={`ml-0.5 px-2.5 py-1.5 text-xs font-bold rounded-lg bg-violet-600/25 text-violet-200 hover:bg-violet-600/40 whitespace-nowrap ${day === todayIso() ? 'invisible pointer-events-none' : ''}`}
+            tabIndex={day === todayIso() ? -1 : 0}
+            title="Bugüne dön">Bugün</button>
         </div>
         <div className="relative flex-1 min-w-[200px] max-w-sm">
           <input
