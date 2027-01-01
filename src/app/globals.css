@@ -102,6 +102,9 @@
     background: transparent;
   }
   .scroll-hover::-webkit-scrollbar-track { background: transparent; }
+  /* Cubuk gizli durur; YALNIZCA fare kutunun sag kenarina (cubuk
+     bolgesine) gelince belirir. Bolge tespiti CSS ile yapilamaz,
+     bu yuzden .cubuk-yakin sinifini bir dinleyici ekler. */
   .scroll-hover::-webkit-scrollbar-thumb {
     background-color: transparent;
     border-radius: 9999px;
@@ -109,8 +112,8 @@
     background-clip: padding-box;
     min-height: 40px;                 /* cok kisalmasin */
   }
-  .scroll-hover:hover::-webkit-scrollbar-thumb {
-    background-color: rgb(100 116 139);
+  .scroll-hover.cubuk-yakin::-webkit-scrollbar-thumb {
+    background-color: rgb(148 163 184);
   }
 
   /* EsteStore — brand morph button (text fade-up + progress bar) */

@@ -194,6 +194,22 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
   // Taze server verisi geldiğinde overlay'ler görevini tamamladı → temizle
   useEffect(() => { resetOverlays() }, [txs, appointments, promises, packages, stockItems]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Kaydirma cubugu yalnizca fare kutunun SAG KENARINA yaklasinca belirir.
+  // CSS :hover tum kutuyu kapsar; bolge ayrimi ancak boyle yapilabiliyor.
+  useEffect(() => {
+    const ESIK = 18 // px — cubuk bolgesi sayilan sag serit
+    const onMove = (e: MouseEvent) => {
+      document.querySelectorAll<HTMLElement>('.scroll-hover').forEach(el => {
+        const r = el.getBoundingClientRect()
+        const icinde = e.clientY >= r.top && e.clientY <= r.bottom
+        const kenarda = icinde && e.clientX <= r.right && e.clientX >= r.right - ESIK
+        el.classList.toggle('cubuk-yakin', kenarda)
+      })
+    }
+    window.addEventListener('mousemove', onMove, { passive: true })
+    return () => window.removeEventListener('mousemove', onMove)
+  }, [])
+
   const oid = () => `opt-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
 
   const txsAll = useMemo(() => {
