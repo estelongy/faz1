@@ -166,3 +166,39 @@ console.table({
   cubuk: sol.offsetWidth - sol.clientWidth,
 })
 ```
+
+## Punto tuzağı — panel yazıları ~3px büyütülmüş
+
+`globals.css` (462-470) klinik panelindeki **tüm** yazı sınıflarını eziyor:
+
+| Yazdığın | Ekranda görünen |
+|---|---|
+| `text-[10px]` | 13px |
+| `text-[11px]` | 14px |
+| `text-xs` | 15px |
+| `text-sm` | **17px** |
+| `text-base` | **19px** |
+| `text-lg` | 21px |
+
+Hepsi `!important`. Sonuçları:
+
+- `text-base` yazıp "16px olur" sanma — 19 olur.
+- `text-sm` zaten 17px; 17 istiyorsan sınıf değiştirme, zaten öyle.
+- Sınıfla bu kuralı geçemezsin. Gerçekten farklı punto gerekiyorsa
+  `style={{ fontSize: '11px' }}` gibi satır içi ver.
+
+Bu yüzden ölçmeden punto yazma: `text-[11px]` yazdım, ekranda 14 çıktı.
+
+## Kart boyları (ölçülmüş)
+
+| Kart | Yükseklik | Nasıl |
+|---|---|---|
+| **Randevu kartı** | 104px sabit | `h-[104px] flex flex-col` + durum satırında `mt-auto` |
+| **Gün kartı** | 66px sabit | aynı desen, `h-[66px]` |
+
+Sabit yapılabilmesinin sebebi: içeriğin tamamı tek satır. Ad `truncate`,
+işlem `truncate`, rozet+düğmeler tek satır, çok işlemli randevu `" + "`
+ile birleşip tek satıra giriyor, gün kartında fazla işlem `+N` rozetinde.
+
+Sabitlemeden önce hesapla: randevu kartı içeriği 92px (12px pay),
+gün kartı 60px (6px pay).
