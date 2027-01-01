@@ -1086,7 +1086,10 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
         <div className="flex items-center gap-1 bg-slate-800/60 rounded-xl px-1 py-1">
           <button onClick={() => shiftDay(-1)} className="px-2.5 py-1.5 text-slate-300 hover:text-white text-lg leading-none" aria-label="Önceki gün">‹</button>
 
-          {/* Gün etiketi = takvim açar (gizli date input üstünde) */}
+          {/* Gün etiketi = takvim açar (gizli date input üstünde).
+              w-205px: en uzun etiket "28 Şubat Cumartesi" 165px (bold 17px
+              Inter) + 24px iç boşluk + 16px ok. Sabit genişlik olmazsa gün
+              değişince düğmeler alt satıra iniyor, şerit 44→88px oynuyor. */}
           <span className="relative">
             <button
               onClick={() => {
@@ -1096,7 +1099,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                 if (typeof el.showPicker === 'function') { try { el.showPicker(); return } catch { /* fallback */ } }
                 el.click()
               }}
-              className={`px-3 py-1.5 text-sm font-bold rounded-lg flex items-center justify-between gap-1.5 w-[13rem] whitespace-nowrap ${day === todayIso() ? 'text-white' : 'text-violet-300 hover:text-white'}`}
+              className={`px-3 py-1.5 text-sm font-bold rounded-lg flex items-center justify-between gap-1.5 w-[205px] whitespace-nowrap ${day === todayIso() ? 'text-white' : 'text-violet-300 hover:text-white'}`}
               title="Takvimden gün seç"
             >
               {dayLabel(day)}
