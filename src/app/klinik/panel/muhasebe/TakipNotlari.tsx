@@ -43,11 +43,10 @@ export default function TakipNotlari({
   }
 
   return (
-    /* absolute top-4 bottom-4 right-[150px] h-auto SABIT + overflow-hidden: tahta kunyenin tepesinden
-       (Bakiye hizasi) aksiyon dugmelerinin altina kadar iner — o bos
-       alanin tamami. Olculdu: 3 not 102px tutuyor, 142'de tasma yok
-       ve alt hiza dugmelerle birebir. Kart bu tahta yuzunden buyumez. */
-    <div className="hidden lg:flex flex-col absolute top-4 bottom-4 right-[150px] h-auto w-[300px] shrink-0 overflow-hidden
+    /* Tahta SABIT: kunyenin tepesinden (Bakiye hizasi) aksiyon
+       dugmelerinin altina kadar, 110px. Kart islem formu acilinca
+       uzasa da tahta uzamaz — overflow-hidden ile sigmayan gorunmez. */
+    <div className="hidden lg:flex flex-col absolute top-4 right-[150px] h-[110px] w-[300px] shrink-0 overflow-hidden
                     rounded-lg bg-slate-900/30 border border-slate-700/50 px-2 py-1.5">
       <div className="flex items-center justify-between shrink-0 mb-1">
         <span style={{ fontSize: '9px' }}
