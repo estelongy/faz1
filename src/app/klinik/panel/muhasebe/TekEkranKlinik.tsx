@@ -25,6 +25,7 @@ import SeriKamera from './SeriKamera'
 import UyelikRozet from '@/components/klinik-panel/UyelikRozet'
 import type { ReferansKod } from './referans-tipler'
 import IslemAdiSecici from './IslemAdiSecici'
+import TelefonGirisi from './TelefonGirisi'
 import { uyelikKodGonder, uyelikOnayla, referansKoduBul, referansKoduOnayla, referansGeriAl, puanBakiyeKod, puanlaOdeKod } from './uyelik-actions'
 import { generateSlotsForDay, availabilityForDate, type AvailabilityWeek } from './randevu/slot-utils'
 import { randevuMesaji, whatsappLink, normalizePhone } from './whatsapp'
@@ -1165,7 +1166,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
       {openForm === 'yeniHasta' && (
         <form onSubmit={submitYeniHasta} className="flex flex-wrap items-end gap-2 bg-slate-800/40 border border-slate-700 rounded-xl p-3">
           <div className="flex-1 min-w-[160px]"><input name="name" placeholder="Ad Soyad *" required className={inputCls} /></div>
-          <div className="w-40"><input name="phone" placeholder="Telefon" className={inputCls} /></div>
+          <div className="w-52"><TelefonGirisi name="phone" inputCls={inputCls} /></div>
           <div className="flex-1 min-w-[160px]"><input name="notes" placeholder="Not" className={inputCls} /></div>
           <button type="submit" disabled={pending} className={btnPrimary}>Kaydet</button>
         </form>
@@ -1911,37 +1912,50 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                   return (
                     <div key={pid}
                       onClick={() => pickPatient(pid)}
-                      /* h-[66px] SABIT: 30 gun olculdu, dort boy cikmisti —
-                         66/78/95/113px, her islem ~17px uzatiyordu. Ilk islem
-                         gorunur, fazlasi "+N" rozetinde: icerik tek satira
-                         iner, kart tek boy olur. */
-                      className={`rounded-xl border px-3 py-2 cursor-pointer transition-colors h-[66px] flex flex-col ${pid === selectedId ? 'bg-violet-500/10 border-violet-500/40' : 'bg-slate-900/40 border-slate-700/50 hover:border-slate-500'}`}>
-                      {/* Hasta adı solda, ilk işlem sağda (+N rozeti) */}
-                      <div className="flex items-baseline justify-between gap-3">
+                      /* h-[88px] SABIT, randevu kartiyla ayni duzen: ad ve
+                         tutar ust satirda, islem adi altta. Once tek satirda
+                         yan yanaydilar (66px) ama uzun isim kirpiliyordu
+                         (olculdu: "Dr.Ayse Seyma Utku" 167px gerekiyor, 110px
+                         aliyordu). Alt satira alininca ikisi de tam gorunur. */
+                      className={`rounded-xl border px-3 py-2.5 cursor-pointer transition-colors h-[88px] flex flex-col ${pid === selectedId ? 'bg-violet-500/10 border-violet-500/40' : 'bg-slate-900/40 border-slate-700/50 hover:border-slate-500'}`}>
+                      {/* Ad solda, tutar sag ustte (randevuda saatin yeri) */}
+                      <div className="flex items-baseline justify-between gap-2">
                         <span className="min-w-0 text-white text-sm font-semibold truncate">{nameOf(pid)}</span>
-                        <span className="flex items-baseline gap-1.5 shrink-0 max-w-[60%]">
-                          <span className="text-[13px] text-slate-200 font-semibold uppercase tracking-[0.01em] truncate">{list[0].label}</span>
-                          {list.length > 1 && (
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-violet-500/25 text-violet-300 shrink-0"
-                              title={list.map(t => t.label).join(' · ')}>
-                              +{list.length - 1}
-                            </span>
-                          )}
-                        </span>
+                        <span className="shrink-0 text-slate-300 text-xs font-semibold tabular-nums">{TRY(toplam)}</span>
                       </div>
-                      {/* Toplam + ödeme durumu. mt-auto: kart sabit 66px. */}
-                      <div className="flex items-center gap-1.5 mt-auto">
-                        <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-violet-400" />
-                        <span className="text-xs text-slate-500 tabular-nums">{TRY(toplam)}</span>
-                        {odendi && (
-                          <span className="text-emerald-400 text-[10px] font-bold whitespace-nowrap" title="Bakiye kapalı">
-                            ✓ Ödeme Tamamlandı
+                      {/* Islem adi alt satirda, punto dusuk. fontSize satir ici:
+                          globals.css panelde .text-[11px]'i 14px'e cikariyor. */}
+                      <div className="flex items-baseline gap-1.5 mt-0.5 min-w-0">
+                        <span style={{ fontSize: '11px' }}
+                          className="text-slate-300 font-bold uppercase tracking-[0.03em] truncate">
+                          {list[0].label}
+                        </span>
+                        {list.length > 1 && (
+                          <span style={{ fontSize: '10px' }}
+                            className="font-bold px-1.5 py-0.5 rounded-full bg-violet-500/25 text-violet-300 shrink-0"
+                            title={list.map(t => t.label).join(' · ')}>
+                            +{list.length - 1}
                           </span>
                         )}
-                        {planTam && (
-                          <span className="text-emerald-400/70 text-[10px] font-bold whitespace-nowrap" title="Ödeme planı tam">
-                            ✓ Ödeme Planlandı
-                          </span>
+                      </div>
+                      {/* Odeme durumu — uc hal:
+                            bakiye kapali → yesil tik
+                            plani tam     → sari tik
+                            eksik         → plan kurma dugmesi
+                          mt-auto: kart sabit 88px, satir dibe yaslanir. */}
+                      <div className="flex items-center gap-1.5 mt-auto">
+                        {odendi ? (
+                          <span className="text-emerald-400 text-base font-bold leading-none" title="Ödeme tamamlandı">✓</span>
+                        ) : planTam ? (
+                          <span className="text-amber-400 text-base font-bold leading-none" title="Ödeme planı tam">✓</span>
+                        ) : (
+                          <button type="button"
+                            onClick={e => { e.stopPropagation(); pickPatient(pid, 'soz') }}
+                            className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300
+                                       hover:bg-amber-500/30 whitespace-nowrap"
+                            title={`Kalan ${TRY(kalan)} için ödeme planı oluştur`}>
+                            Ödeme Planı Oluştur
+                          </button>
                         )}
                       </div>
                     </div>
@@ -1972,7 +1986,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                       run(() => updatePatient(selected.id, fd))
                     }} className="grid sm:grid-cols-[1fr,140px,1fr,auto,auto] gap-2 items-center">
                       <input name="name" defaultValue={selected.name} required placeholder="Ad Soyad *" className={inputCls} />
-                      <input name="phone" defaultValue={selected.phone ?? ''} placeholder="Telefon" className={inputCls} />
+                      <TelefonGirisi name="phone" defaultValue={selected.phone ?? ''} inputCls={inputCls} />
                       <input name="notes" defaultValue={selected.notes ?? ''} placeholder="Not" className={inputCls} />
                       <button type="submit" disabled={pending} className={btnPrimary}>Kaydet</button>
                       <button type="button" onClick={() => setHastaDuzenle(false)} className={btnGhost}>Vazgeç</button>

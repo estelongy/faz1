@@ -7,6 +7,7 @@ import MuhasebeListClient from './MuhasebeListClient'
 import { addQuickEntry } from './actions'
 
 import type { UyelikDurumu } from '@/lib/uyelik'
+import TelefonGirisi from './TelefonGirisi'
 
 export interface PatientRow {
   id: string
@@ -321,10 +322,9 @@ export default function MuhasebeShellClient({
                 </div>
                 <div>
                   <label className="block text-sm uppercase tracking-widest text-slate-500 mb-1">Telefon</label>
-                  <input name="new_patient_phone" type="tel" maxLength={32}
+                  <TelefonGirisi name="new_patient_phone"
                     defaultValue={prefillNewPhone}
-                    placeholder="0555…"
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-violet-500" />
+                    inputCls="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-violet-500" />
                 </div>
               </div>
             ) : (

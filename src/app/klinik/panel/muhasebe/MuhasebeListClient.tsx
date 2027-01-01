@@ -4,6 +4,7 @@ import { useState, useTransition, useMemo } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { addPatient, deletePatient } from './actions'
+import TelefonGirisi from './TelefonGirisi'
 
 interface Row {
   id: string
@@ -106,11 +107,7 @@ export default function MuhasebeListClient({ initialRows }: { initialRows: Row[]
             </div>
             <div>
               <label className="block text-sm uppercase tracking-widest text-slate-500 mb-1">Telefon</label>
-              <input
-                name="phone" maxLength={32} type="tel"
-                placeholder="0555…"
-                className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-violet-500"
-              />
+              <TelefonGirisi name="phone" inputCls="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-violet-500" />
             </div>
           </div>
           <div>

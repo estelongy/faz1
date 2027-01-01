@@ -91,3 +91,63 @@ export function adStandart(ham: string): string {
     )
     .join('')
 }
+
+/* ────────────────────────────────────────────────────────────────
+   TELEFON — tek standart: +90 (5xx)-xxx xx xx
+
+   Veritabaninda 142 telefonun 97'si standart disiydi (olculdu):
+   basta 0 olanlar, +90 onekliler, "." ve "1111111" gibi sahteler.
+   Artik tek bicim: 10 hane, basta 5.
+
+   Yabanci numara "+" ile baslar ve serbesttir (ornek: +44 7348
+   380993) — maske uygulanmaz, sadece sakli tutulur.
+   ──────────────────────────────────────────────────────────────── */
+
+/** Numara yabanci mi (kullanici "+" ile yazmis, +90 degil)? */
+export function yabanciTel(ham: string): boolean {
+  const t = ham.trim()
+  if (!t.startsWith('+')) return false
+  return !/^\+90/.test(t.replace(/\s/g, ''))
+}
+
+/**
+ * Turkiye cep numarasini 10 haneye indirger: "5xxxxxxxxx".
+ * Gecersizse null. Kabul ettikleri:
+ *   "0555 123 45 67" / "+90 555 123 45 67" / "(555)-123 45 67"
+ */
+export function telHane(ham: string): string | null {
+  let r = ham.replace(/\D/g, '')
+  if (r.startsWith('90') && r.length === 12) r = r.slice(2)
+  if (r.startsWith('0') && r.length === 11) r = r.slice(1)
+  if (r.length !== 10) return null
+  if (!r.startsWith('5')) return null   // TR cep: 5 ile baslar
+  return r
+}
+
+/** Ekranda/kayitta gorunen bicim: "(555)-123 45 67" */
+export function telBicim(hane: string): string {
+  return `(${hane.slice(0, 3)})-${hane.slice(3, 6)} ${hane.slice(6, 8)} ${hane.slice(8, 10)}`
+}
+
+/**
+ * Kayda giden deger. Yabanci numara oldugu gibi saklanir,
+ * Turkiye numarasi "+90 (555)-123 45 67" olur.
+ * Gecersizse null doner — cagiran taraf reddeder.
+ */
+export function telStandart(ham: string): string | null {
+  const t = ham.trim()
+  if (!t) return null
+  if (yabanciTel(t)) return t.replace(/\s+/g, ' ')
+  const hane = telHane(t)
+  return hane ? `+90 ${telBicim(hane)}` : null
+}
+
+/** Yazarken maske: kullanici rakam girdikce "(555)-123 45 67" kurar. */
+export function telMaske(ham: string): string {
+  const r = ham.replace(/\D/g, '').replace(/^90/, '').replace(/^0/, '').slice(0, 10)
+  if (!r) return ''
+  if (r.length <= 3) return `(${r}`
+  if (r.length <= 6) return `(${r.slice(0, 3)})-${r.slice(3)}`
+  if (r.length <= 8) return `(${r.slice(0, 3)})-${r.slice(3, 6)} ${r.slice(6)}`
+  return `(${r.slice(0, 3)})-${r.slice(3, 6)} ${r.slice(6, 8)} ${r.slice(8)}`
+}
