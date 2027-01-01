@@ -106,7 +106,7 @@
     scrollbar-color: rgb(100 116 139) transparent;
   }
   .kaydir::-webkit-scrollbar {
-    width: 12px;
+    width: 16px;
   }
   .kaydir::-webkit-scrollbar-track {
     background: transparent;
