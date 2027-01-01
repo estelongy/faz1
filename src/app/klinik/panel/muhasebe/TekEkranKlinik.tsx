@@ -1912,27 +1912,45 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                   return (
                     <div key={pid}
                       onClick={() => pickPatient(pid)}
-                      /* h-[88px] SABIT, randevu kartiyla ayni duzen: ad ve
-                         tutar ust satirda, islem adi altta. Once tek satirda
-                         yan yanaydilar (66px) ama uzun isim kirpiliyordu
-                         (olculdu: "Dr.Ayse Seyma Utku" 167px gerekiyor, 110px
-                         aliyordu). Alt satira alininca ikisi de tam gorunur. */
-                      className={`rounded-xl border px-3 py-2.5 cursor-pointer transition-colors h-[88px] flex flex-col ${pid === selectedId ? 'bg-violet-500/10 border-violet-500/40' : 'bg-slate-900/40 border-slate-700/50 hover:border-slate-500'}`}>
+                      /* h-[70px] SABIT, iki satir: ad+tutar ustte, durum ve
+                         islem adi altta yan yana. Once islem adi kendi
+                         satirindaydi (88px) — uc satir kalabalik duruyordu.
+                         gap-1.5 + mt-1.5: satirlar arasi yarim satir. */
+                      className={`rounded-xl border px-3 py-2 cursor-pointer transition-colors h-[70px] flex flex-col ${pid === selectedId ? 'bg-violet-500/10 border-violet-500/40' : 'bg-slate-900/40 border-slate-700/50 hover:border-slate-500'}`}>
                       {/* Ad solda, tutar sag ustte (randevuda saatin yeri) */}
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="min-w-0 text-white text-sm font-semibold truncate">{nameOf(pid)}</span>
                         <span className="shrink-0 text-slate-300 text-xs font-semibold tabular-nums">{TRY(toplam)}</span>
                       </div>
-                      {/* Islem adi alt satirda, punto dusuk. fontSize satir ici:
-                          globals.css panelde .text-[11px]'i 14px'e cikariyor. */}
-                      <div className="flex items-baseline gap-1.5 mt-0.5 min-w-0">
+                      {/* Alt satir: odeme durumu + islem adi yan yana.
+                          Odeme durumu uc hal:
+                            bakiye kapali → yesil tik
+                            plani tam     → sari tik
+                            eksik         → plan kurma dugmesi
+                          mt-auto: kart sabit 70px, satir dibe yaslanir. */}
+                      <div className="flex items-center gap-2 mt-auto min-w-0">
+                        {odendi ? (
+                          <span className="shrink-0 text-emerald-400 text-base font-bold leading-none" title="Ödeme tamamlandı">✓</span>
+                        ) : planTam ? (
+                          <span className="shrink-0 text-amber-400 text-base font-bold leading-none" title="Ödeme planı tam">✓</span>
+                        ) : (
+                          <button type="button"
+                            onClick={e => { e.stopPropagation(); pickPatient(pid, 'soz') }}
+                            className="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300
+                                       hover:bg-amber-500/30 whitespace-nowrap"
+                            title={`Kalan ${TRY(kalan)} için ödeme planı oluştur`}>
+                            Ödeme Planı Oluştur
+                          </button>
+                        )}
+                        {/* fontSize satir ici: globals.css panelde
+                            .text-[11px]'i 14px'e cikariyor. */}
                         <span style={{ fontSize: '11px' }}
-                          className="text-slate-300 font-bold uppercase tracking-[0.03em] truncate">
+                          className="min-w-0 text-slate-300 font-bold uppercase tracking-[0.03em] truncate">
                           {list[0].label}
                         </span>
                         {list.length > 1 && (
                           <span style={{ fontSize: '10px' }}
-                            className="font-bold px-1.5 py-0.5 rounded-full bg-violet-500/25 text-violet-300 shrink-0"
+                            className="shrink-0 font-bold px-1.5 py-0.5 rounded-full bg-violet-500/25 text-violet-300"
                             title={list.map(t => t.label).join(' · ')}>
                             +{list.length - 1}
                           </span>
