@@ -1736,7 +1736,11 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
             const silinebilir = grup.filter(x => !x.id.startsWith('opt-'))
             return (
               <div key={grup.map(x => x.id).join('|')}
-                className={`rounded-xl border p-3 cursor-pointer transition-colors ${isSel ? 'bg-violet-500/10 border-violet-500/40' : 'bg-slate-800/40 border-slate-700/60 hover:border-slate-500'}`}
+                /* min-h-[104px]: 40 gun olculdu, iki boy cikti — Planli 104px
+                   (Isleme Al + Gelmedi dugmeleri var), Gelmedi 99px (yok).
+                   Dugme satiri kaybolunca kart kisaliyordu. Sabit degil en
+                   az: icerik artarsa uzar, kirpmaz. */
+                className={`rounded-xl border p-3 cursor-pointer transition-colors min-h-[104px] ${isSel ? 'bg-violet-500/10 border-violet-500/40' : 'bg-slate-800/40 border-slate-700/60 hover:border-slate-500'}`}
                 onClick={() => pickPatient(a.patient_id)}>
 
                 {/* Ad solda, saat sag ustte (17px). Olculdu: isim alani 269px,
