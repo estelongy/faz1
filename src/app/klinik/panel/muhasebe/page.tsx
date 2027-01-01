@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import { isMuhasebeOwner, clinicOwnerIdFor, getKlinikStaff } from '@/lib/muhasebe-owner'
-import TekEkranKlinik, { type ApptRow, type TxRow, type PackageRow, type PromiseRow, type StockItemRow, type StockMapRow } from './TekEkranKlinik'
+import TekEkranKlinik, { type ApptRow, type TxRow, type PackageRow, type PromiseRow, type StockItemRow, type StockMapRow, type PatientNoteRow } from './TekEkranKlinik'
 import { type DayGroup, type PatientRow, type CatalogItem, type AppointmentPrefill } from './MuhasebeShellClient'
 import type { ReferansKod } from './referans-tipler'
 import { type AppointmentRow } from './randevu/RandevuListClient'
@@ -36,7 +36,7 @@ export default async function MuhasebePage({
   const rangeStartIso = new Date(Date.now() - 30 * 86_400_000).toISOString()
   const rangeEndIso = new Date(Date.now() + 90 * 86_400_000).toISOString()
 
-  const [patientsRes, treatmentsRes, paymentsRes, catalogRes, upcomingRes, rangeRes, pkgApptsRes, promisesRes, stockRes, stockMapRes, availRes, smsRes, refCodeRes] = await Promise.all([
+  const [patientsRes, treatmentsRes, paymentsRes, catalogRes, upcomingRes, rangeRes, pkgApptsRes, promisesRes, stockRes, stockMapRes, availRes, smsRes, refCodeRes, notesRes] = await Promise.all([
     supabase.from('internal_patient').select('id, name, patient_code, phone, notes, uyelik_onay_at, hosgeldin_kullanildi_at').order('created_at', { ascending: false }),
     supabase.from('internal_treatment').select('id, patient_id, name, amount, treatment_date, session_total'),
     supabase.from('internal_payment').select('id, patient_id, amount, paid_at, method, treatment_id'),
@@ -102,6 +102,14 @@ export default async function MuhasebePage({
       .eq('owner_id', clinicOwner)
       .order('created_at', { ascending: false })
       .limit(200),
+    // ─── Takip notlari: hasta kartinin orta tahtasi ───
+    // Sadece yasayanlar (removed_at bos). Kalkanlar tabloda durur,
+    // tam gecmis sayfasinda gorunur.
+    supabase.from('internal_patient_note')
+      .select('id, patient_id, kind, body, created_at')
+      .eq('owner_id', clinicOwner)
+      .is('removed_at', null)
+      .order('created_at', { ascending: false }),
   ])
 
   const patients = patientsRes.data ?? []
@@ -305,6 +313,7 @@ export default async function MuhasebePage({
         })) as StockMapRow[]}
         availability={normalizeWeek((availRes.data ?? []) as Partial<DayAvailability>[])}
         smsAyar={smsRes.data ?? null}
+        takipNotlari={(notesRes.data ?? []) as PatientNoteRow[]}
         refKodlar={(refCodeRes.data ?? []).map((c: Record<string, unknown>) => {
           const link = (Array.isArray(c.referral_link) ? c.referral_link[0] : c.referral_link) as Record<string, unknown> | null
           const vis = (Array.isArray(c.referral_visit) ? c.referral_visit[0] : c.referral_visit) as Record<string, unknown> | null

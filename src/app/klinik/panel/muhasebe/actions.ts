@@ -1633,3 +1633,86 @@ export async function saveSmsSettings(formData: FormData): Promise<Result> {
   revalidatePath('/klinik/panel/muhasebe')
   return { ok: true }
 }
+
+/* ────────────────────────────────────────────────────────────────
+   TAKİP NOTLARI — hasta kartının orta tahtası
+
+   Künyedeki internal_patient.notes ile karıştırma: o tek satırlık
+   künye bilgisi ("alerji: penisilin"), üzerine yazılır. Bunlar
+   tarihli, biriken kayıt.
+
+   ✕ notu SİLMEZ, removed_at'e tarih düşer — tahtadan kalkar ama
+   geçmişte kalır. Tahtada en fazla 3 yaşayan not durur; dördüncü
+   yazılınca en eski HATIRLATMA kendiliğinden kalkar. Tıbbi uyarı
+   (kırmızı) hiç kalkmaz ve bu sayıya girmez.
+   ──────────────────────────────────────────────────────────────── */
+
+/** Tahtada aynı anda duran en fazla hatırlatma sayısı. */
+const TAHTA_SINIR = 3
+
+export async function addPatientNote(patientId: string, formData: FormData): Promise<Result> {
+  const ctx = await requireOwner()
+  if (!ctx.ok) return { ok: false, error: ctx.error }
+
+  const body = (formData.get('body') as string | null)?.trim() ?? ''
+  const kind = formData.get('kind') === 'tibbi' ? 'tibbi' : 'hatirlatma'
+
+  if (body.length < 1) return { ok: false, error: 'Not boş olamaz.' }
+  if (body.length > 200) return { ok: false, error: 'Not en fazla 200 karakter.' }
+
+  // Hasta bu kliniğin mi? RLS zaten keser ama hata mesajı net olsun.
+  const { data: hasta } = await ctx.supabase
+    .from('internal_patient').select('id')
+    .eq('id', patientId).eq('owner_id', ctx.clinicOwnerId).maybeSingle()
+  if (!hasta) return { ok: false, error: 'Hasta bulunamadı.' }
+
+  const { error } = await ctx.supabase.from('internal_patient_note').insert({
+    owner_id: ctx.clinicOwnerId,
+    patient_id: patientId,
+    kind, body,
+    created_by: ctx.user.id,
+  })
+  if (error) return { ok: false, error: error.message }
+
+  // Tahta taşarsa en eski hatırlatma kendiliğinden kalksın.
+  if (kind === 'hatirlatma') {
+    const { data: yasayan } = await ctx.supabase
+      .from('internal_patient_note')
+      .select('id')
+      .eq('owner_id', ctx.clinicOwnerId)
+      .eq('patient_id', patientId)
+      .eq('kind', 'hatirlatma')
+      .is('removed_at', null)
+      .order('created_at', { ascending: false })
+    const fazla = (yasayan ?? []).slice(TAHTA_SINIR)
+    if (fazla.length > 0) {
+      await ctx.supabase
+        .from('internal_patient_note')
+        .update({ removed_at: new Date().toISOString() })
+        .in('id', fazla.map(x => x.id))
+    }
+  }
+
+  revalidatePath('/klinik/panel/muhasebe')
+  revalidatePath(`/klinik/panel/muhasebe/${patientId}`)
+  return { ok: true }
+}
+
+/** ✕ — notu tahtadan kaldırır, kaydı silmez. */
+export async function removePatientNote(id: string): Promise<Result> {
+  const ctx = await requireOwner()
+  if (!ctx.ok) return { ok: false, error: ctx.error }
+
+  const { data: not, error } = await ctx.supabase
+    .from('internal_patient_note')
+    .update({ removed_at: new Date().toISOString() })
+    .eq('id', id)
+    .eq('owner_id', ctx.clinicOwnerId)
+    .select('patient_id')
+    .maybeSingle()
+  if (error) return { ok: false, error: error.message }
+
+  revalidatePath('/klinik/panel/muhasebe')
+  if (not?.patient_id) revalidatePath(`/klinik/panel/muhasebe/${not.patient_id}`)
+  return { ok: true }
+}

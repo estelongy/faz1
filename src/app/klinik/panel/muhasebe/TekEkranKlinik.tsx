@@ -26,6 +26,7 @@ import UyelikRozet from '@/components/klinik-panel/UyelikRozet'
 import type { ReferansKod } from './referans-tipler'
 import IslemAdiSecici from './IslemAdiSecici'
 import TelefonGirisi from './TelefonGirisi'
+import TakipNotlari from './TakipNotlari'
 import { uyelikKodGonder, uyelikOnayla, referansKoduBul, referansKoduOnayla, referansGeriAl, puanBakiyeKod, puanlaOdeKod } from './uyelik-actions'
 import { generateSlotsForDay, availabilityForDate, type AvailabilityWeek } from './randevu/slot-utils'
 import { randevuMesaji, whatsappLink, normalizePhone } from './whatsapp'
@@ -98,6 +99,16 @@ export interface TxRow {
   amount: number
 }
 
+/** Hasta kartinin orta tahtasindaki yapiskan not.
+    'tibbi' = kirmizi, hic kalkmaz. 'hatirlatma' = sari, x ile kalkar. */
+export interface PatientNoteRow {
+  id: string
+  patient_id: string
+  kind: 'tibbi' | 'hatirlatma'
+  body: string
+  created_at: string
+}
+
 interface Props {
   role: KlinikRole
   displayName: string
@@ -111,6 +122,8 @@ interface Props {
   stockMaps: StockMapRow[]
   availability: AvailabilityWeek   // haftalık müsaitlik → slot üretimi
   smsAyar: SmsAyar | null          // klinik SMS şablonları (yoksa varsayılan)
+  /** Yasayan takip notlari. Karne blogu yazilinca kullanilacak. */
+  takipNotlari: PatientNoteRow[]
   // ─── Referans sistemi (kural motoru Postgres'te) ───
   /** Yalnızca sekme rozetindeki "bekliyor" sayısı için; yönetim ayrı sayfada. */
   refKodlar: ReferansKod[]
@@ -138,7 +151,7 @@ const STATUS_META: Record<string, { label: string; cls: string }> = {
   no_show: { label: 'Gelmedi', cls: 'bg-rose-500/20 text-rose-300' },
 }
 
-export default function TekEkranKlinik({ role, displayName, patients, appointments, txs, catalog, packages, promises, stockItems, stockMaps, availability, smsAyar, refKodlar }: Props) {
+export default function TekEkranKlinik({ role, displayName, patients, appointments, txs, catalog, packages, promises, stockItems, stockMaps, availability, smsAyar, takipNotlari, refKodlar }: Props) {
   const [pending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
   const [day, setDay] = useState(todayIso())
@@ -1972,6 +1985,15 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
             </div>
           ) : (
             <div className="bg-slate-800/40 border border-slate-700/60 rounded-2xl p-4 space-y-4">
+              {/* ÜST BLOK — REZERVE ALAN (sabit 110px)
+                  Kunye satiri (54) + bosluk (16) + aksiyon cubugu (40).
+                  Olculdu: isim ne kadar uzun olursa olsun kunye 54'te
+                  kalir (truncate), aksiyon cubugu genis ekranda tek
+                  satir. Yuksekligi sabitliyoruz ki hasta degisince ya
+                  da uyelik kutusu acilinca kart ziplamasin — icerik az
+                  oldugunda alan bos kalir, cok oldugunda sikismaz.
+                  relative: takip notlari tahtasi buna yaslanir. */}
+              <div className="relative lg:h-[110px]">
               {/* Karne başlığı */}
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -2045,6 +2067,11 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                     </>
                   )}
                 </div>
+                {/* Takip notlari tahtasi: kunye ile para sutunu arasindaki
+                    bos alan. Sabit 86px — kart bu yuzden buyumez. */}
+                <TakipNotlari patientId={selected.id}
+                  notlar={takipNotlari.filter(n => n.patient_id === selected.id)} />
+
                 <div className="text-right shrink-0">
                   {selRemaining > 0
                     ? <p className="text-rose-300 font-black">{TRY(selRemaining)} <span className="text-xs font-semibold">borç</span></p>
@@ -2145,6 +2172,9 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                   Tam geçmiş →
                 </Link>
               </div>
+              </div>
+              {/* ↑ REZERVE ALAN burada biter. Asagisi (gecmis blogu)
+                  serbest: kayit sayisina gore uzar. */}
 
               {/* Gecmis: form acikken asagi iner, kapaninca yine ust sirada.
                   Boylece aksiyon formu her zaman ilk sirada gorunur. */}
