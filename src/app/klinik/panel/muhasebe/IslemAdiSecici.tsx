@@ -29,7 +29,7 @@ const sadele = (s: string) =>
 
 export default function IslemAdiSecici({
   catalog, name, placeholder = 'İşlem adı *', required, inputCls,
-  onSec,
+  onSec, coklu = false,
 }: {
   catalog: CatalogItem[]
   name: string
@@ -38,7 +38,11 @@ export default function IslemAdiSecici({
   inputCls: string
   /** Katalogdan seçilince varsayılan fiyatı forma yazdırmak için. */
   onSec?: (kalem: CatalogItem) => void
+  /** Birden fazla islem secilebilsin (randevu formu). Secilenler etiket
+      olur, forma " + " ile birlesik tek metin gider. */
+  coklu?: boolean
 }) {
+  const [secilenler, setSecilenler] = useState<string[]>([])
   const [deger, setDeger] = useState('')
   const [acik, setAcik] = useState(false)
   const [eklendi, setEklendi] = useState<string[]>([])
@@ -84,10 +88,27 @@ export default function IslemAdiSecici({
   const ekleTeklifi = deger.trim().length >= 2 && !tamEslesme
 
   function sec(kalem: CatalogItem) {
-    setDeger(kalem.name)
-    setAcik(false)
+    if (coklu) {
+      // Ayni islem iki kez eklenmesin.
+      setSecilenler(p => p.includes(kalem.name) ? p : [...p, kalem.name])
+      setDeger('')
+      setAcik(false)
+    } else {
+      setDeger(kalem.name)
+      setAcik(false)
+    }
     onSec?.(kalem)
   }
+
+  /** Etiketi kaldir. */
+  function cikar(ad: string) {
+    setSecilenler(p => p.filter(x => x !== ad))
+  }
+
+  /** Forma giden deger: cokluda etiketler " + " ile birlesir. */
+  const formDegeri = coklu
+    ? [...secilenler, ...(deger.trim() ? [deger.trim()] : [])].join(' + ')
+    : deger
 
   function katalogaEkle() {
     const ad = deger.trim()
@@ -95,6 +116,7 @@ export default function IslemAdiSecici({
       const r = await addKatalogKalem(ad)
       if (r.ok) {
         setEklendi(p => [...p, ad])
+        if (coklu) { setSecilenler(p => p.includes(ad) ? p : [...p, ad]); setDeger('') }
         setAcik(false)
       }
     })
@@ -102,7 +124,24 @@ export default function IslemAdiSecici({
 
   return (
     <div ref={kutu} className="relative min-w-0">
-      <input type="hidden" name={name} value={deger} />
+      <input type="hidden" name={name} value={formDegeri} />
+
+      {/* Coklu: secilenler etiket olarak kutunun icinde durur. */}
+      {coklu && secilenler.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 mb-1.5">
+          {secilenler.map(ad => (
+            <span key={ad}
+              className="inline-flex items-center gap-1.5 rounded-md bg-violet-600/25
+                         px-2 py-1 text-xs font-semibold uppercase tracking-[0.01em] text-violet-200">
+              {ad}
+              <button type="button" onClick={() => cikar(ad)}
+                className="text-violet-400 hover:text-white leading-none"
+                aria-label={`${ad} işlemini kaldır`}>×</button>
+            </span>
+          ))}
+        </div>
+      )}
+
       <input
         value={deger}
         onChange={e => { setDeger(e.target.value); setAcik(true) }}
@@ -114,8 +153,8 @@ export default function IslemAdiSecici({
             e.preventDefault(); sec(suzulen[0])
           }
         }}
-        placeholder={placeholder}
-        required={required}
+        placeholder={coklu && secilenler.length > 0 ? 'Başka işlem ekle…' : placeholder}
+        required={required && !(coklu && secilenler.length > 0)}
         /* Tarayıcının kendi "daha önce yazdıkların" önerisi KAPALI: katalog
            listesinin üstüne biniyor, iki ayrı öneri kutusu çıkıyordu.
            Chrome "off" değerini sık sık yok sayar; tanımadığı bir değer

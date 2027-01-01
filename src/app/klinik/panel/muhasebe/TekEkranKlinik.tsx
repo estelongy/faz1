@@ -2744,7 +2744,11 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                     <select name="duration_minutes" defaultValue="30" className={inputCls}>
                       {[15, 20, 30, 45, 60, 90].map(m => <option key={m} value={m}>{m} dk</option>)}
                     </select>
-                    <input name="treatment_type" list="katalog-listesi" autoComplete="off" placeholder="İşlem / sebep" className={inputCls} />
+                    {/* Randevuya birden fazla islem: secilenler etiket olur,
+                        forma " + " ile birlesik tek metin gider. */}
+                    <IslemAdiSecici
+                      catalog={catalog} name="treatment_type" coklu
+                      placeholder="İşlem / sebep" inputCls={inputCls} />
                   </div>
 
                   <SlotSecici tarih={randevuTarih} secili={randevuSaat} onSec={setRandevuSaat} ayniHastaId={selectedId ?? undefined} />
