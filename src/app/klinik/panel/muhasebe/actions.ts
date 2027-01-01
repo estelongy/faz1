@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { sendInfoSms } from '@/lib/netgsm'
 import { duzgunAd, smsRandevuOlusturuldu, smsPaketPlanlandi } from './sms-metinleri'
-import { adStandart } from '@/lib/clinic-format'
+import { adStandart, telStandart } from '@/lib/clinic-format'
 import { createClient } from '@/lib/supabase/server'
 import { getKlinikStaff, type KlinikRole } from '@/lib/muhasebe-owner'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
@@ -76,10 +76,15 @@ export async function addPatient(formData: FormData): Promise<Result> {
   if (!ctx.ok) return { ok: false, error: ctx.error }
 
   const name = (formData.get('name') as string | null)?.trim() ?? ''
-  const phone = (formData.get('phone') as string | null)?.trim() || null
+  const phoneHam = (formData.get('phone') as string | null)?.trim() || null
   const notes = (formData.get('notes') as string | null)?.trim() || null
 
   if (name.length < 2) return { ok: false, error: 'Hasta adı en az 2 karakter.' }
+  // Tek bicim: girilen ne olursa olsun standarda cevrilir, olmuyorsa reddedilir.
+  const phone = phoneHam ? telStandart(phoneHam) : null
+  if (phoneHam && !phone) {
+    return { ok: false, error: 'Telefon 10 hane olmalı ve 5 ile başlamalı. Yabancı numara için başa + koyun.' }
+  }
   if (name.length > 120) return { ok: false, error: 'Hasta adı çok uzun.' }
 
   // Mukerrer kaydi ONCEDEN yakala: DB trigger'i da engelliyor ama burada
@@ -122,10 +127,15 @@ export async function updatePatient(id: string, formData: FormData): Promise<Res
   if (!ctx.ok) return { ok: false, error: ctx.error }
 
   const name = (formData.get('name') as string | null)?.trim() ?? ''
-  const phone = (formData.get('phone') as string | null)?.trim() || null
+  const phoneHam = (formData.get('phone') as string | null)?.trim() || null
   const notes = (formData.get('notes') as string | null)?.trim() || null
 
   if (name.length < 2) return { ok: false, error: 'Hasta adı en az 2 karakter.' }
+  // Tek bicim: girilen ne olursa olsun standarda cevrilir, olmuyorsa reddedilir.
+  const phone = phoneHam ? telStandart(phoneHam) : null
+  if (phoneHam && !phone) {
+    return { ok: false, error: 'Telefon 10 hane olmalı ve 5 ile başlamalı. Yabancı numara için başa + koyun.' }
+  }
   if (name.length > 120) return { ok: false, error: 'Hasta adı çok uzun.' }
 
   // Telefon baskasina aitse engelle
@@ -398,7 +408,8 @@ export async function addQuickEntry(formData: FormData): Promise<QuickResult> {
   // Hasta — mevcut seç veya yeni oluştur
   const existingPatientId = (formData.get('existing_patient_id') as string | null)?.trim() || null
   const newPatientName = (formData.get('new_patient_name') as string | null)?.trim() || null
-  const newPatientPhone = (formData.get('new_patient_phone') as string | null)?.trim() || null
+  const newPatientPhoneHam = (formData.get('new_patient_phone') as string | null)?.trim() || null
+  const newPatientPhone = newPatientPhoneHam ? telStandart(newPatientPhoneHam) : null
 
   let patientId: string
 
@@ -605,11 +616,12 @@ export async function createAppointment(formData: FormData): Promise<Appointment
   const phoneRaw = (formData.get('phone') as string | null)?.trim() ?? ''
   const firstName = (formData.get('first_name') as string | null)?.trim() ?? ''
   const lastName = (formData.get('last_name') as string | null)?.trim() ?? ''
-  const phone = phoneRaw.replace(/\s+/g, '').replace(/^\+?90/, '').replace(/\D/g, '')
+  // Ortak standart (clinic-format): kayit tek bicimde tutulur.
+  const phone = telStandart(phoneRaw)
 
   if (firstName.length < 2) return { ok: false, error: 'Ad en az 2 karakter olmalı.' }
   if (lastName.length < 2) return { ok: false, error: 'Soyad en az 2 karakter olmalı.' }
-  if (phone.length !== 10) return { ok: false, error: 'Telefon 10 haneli olmalı (+90 hariç).' }
+  if (!phone) return { ok: false, error: 'Telefon 10 hane olmalı ve 5 ile başlamalı.' }
 
   // ─── Randevu detayları ─────
   const dateStr = (formData.get('date') as string | null)?.trim() ?? ''         // YYYY-MM-DD
@@ -644,12 +656,16 @@ export async function createAppointment(formData: FormData): Promise<Appointment
 
   // ─── Hasta upsert (telefon eşleşmesi varsa kullan) ─────
   const fullName = `${firstName} ${lastName}`.trim()
-  const { data: existing } = await ctx.supabase
+  // Rakam bazli arama: eski kayitlar farkli bicimlerde ("05551234567",
+  // "+90 555 123 45 67"), tam esleme onlari bulamiyordu.
+  const aranan = phone.replace(/\D/g, '')
+  const { data: adaylar } = await ctx.supabase
     .from('internal_patient')
-    .select('id, name')
+    .select('id, name, phone')
     .eq('owner_id', ctx.clinicOwnerId)
-    .eq('phone', phone)
-    .maybeSingle()
+  const existing = (adaylar ?? []).find(
+    x => (x.phone ?? '').replace(/\D/g, '') === aranan,
+  ) ?? null
 
   let patientId: string
   if (existing) {
