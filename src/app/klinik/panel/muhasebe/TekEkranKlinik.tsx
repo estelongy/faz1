@@ -1956,26 +1956,6 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                           </span>
                         )}
                       </div>
-                      {/* Odeme durumu — uc hal:
-                            bakiye kapali → yesil tik
-                            plani tam     → sari tik
-                            eksik         → plan kurma dugmesi
-                          mt-auto: kart sabit 88px, satir dibe yaslanir. */}
-                      <div className="flex items-center gap-1.5 mt-auto">
-                        {odendi ? (
-                          <span className="text-emerald-400 text-base font-bold leading-none" title="Ödeme tamamlandı">✓</span>
-                        ) : planTam ? (
-                          <span className="text-amber-400 text-base font-bold leading-none" title="Ödeme planı tam">✓</span>
-                        ) : (
-                          <button type="button"
-                            onClick={e => { e.stopPropagation(); pickPatient(pid, 'soz') }}
-                            className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300
-                                       hover:bg-amber-500/30 whitespace-nowrap"
-                            title={`Kalan ${TRY(kalan)} için ödeme planı oluştur`}>
-                            Ödeme Planı Oluştur
-                          </button>
-                        )}
-                      </div>
                     </div>
                   )
                 })}
