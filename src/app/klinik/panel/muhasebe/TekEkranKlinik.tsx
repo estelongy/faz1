@@ -1084,7 +1084,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
       {/* Üst çubuk: gün gezgini + arama + yeni hasta */}
       <div className="flex flex-wrap lg:flex-nowrap items-center gap-3">
         <div className="flex items-center gap-1 bg-slate-800/60 rounded-xl px-1 py-1">
-          <button onClick={() => shiftDay(-1)} className="px-2.5 py-1.5 text-lg leading-none rounded-lg bg-violet-600/25 text-violet-200 hover:bg-violet-600/40" aria-label="Önceki gün">‹</button>
+          <button onClick={() => shiftDay(-1)} className="px-2.5 py-1.5 text-lg leading-none rounded-lg bg-slate-800/60 text-slate-300 hover:text-white hover:bg-slate-700/60" aria-label="Önceki gün">‹</button>
 
           {/* Gün etiketi = takvim açar (gizli date input üstünde).
               w-205px: en uzun etiket "28 Şubat Cumartesi" 165px (bold 17px
@@ -1116,7 +1116,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
             />
           </span>
 
-          <button onClick={() => shiftDay(1)} className="px-2.5 py-1.5 text-lg leading-none rounded-lg bg-violet-600/25 text-violet-200 hover:bg-violet-600/40" aria-label="Sonraki gün">›</button>
+          <button onClick={() => shiftDay(1)} className="px-2.5 py-1.5 text-lg leading-none rounded-lg bg-slate-800/60 text-slate-300 hover:text-white hover:bg-slate-700/60" aria-label="Sonraki gün">›</button>
 
           {/* Hep gorunur: bugunken soluk ve basilamaz, serit oynamaz. */}
           <button onClick={() => setDay(todayIso())}
