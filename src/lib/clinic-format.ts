@@ -65,3 +65,29 @@ export function formatLocation(raw: string | null | undefined): string {
     })
     .join(', ')
 }
+
+/**
+ * Hasta adini "Isim Soyisim" standardina cevirir.
+ *
+ * Girdi nasil olursa olsun ("MEHMET ALPTEKIN", "dilek yaz", "HaTiCe")
+ * her kelimenin ilk harfi buyuk, gerisi kucuk olur. Turkce harf
+ * kurallari gecerlidir: i→İ, ı→I (Irmak, İsmail).
+ *
+ * Tire ve nokta da ayirici sayilir: "ayse-nur" → "Ayse-Nur",
+ * "dr.mehmet" → "Dr.Mehmet". Coklu bosluk teke iner.
+ *
+ * Hem kayit sirasinda (actions.ts) hem gosterirken kullanilir.
+ */
+export function adStandart(ham: string): string {
+  return ham
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLocaleLowerCase('tr-TR')
+    .split(/([ \-.])/)
+    .map(p =>
+      !p || /^[ \-.]$/.test(p)
+        ? p
+        : p.charAt(0).toLocaleUpperCase('tr-TR') + p.slice(1),
+    )
+    .join('')
+}

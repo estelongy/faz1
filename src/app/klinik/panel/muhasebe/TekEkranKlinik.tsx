@@ -19,6 +19,7 @@ import {
   addStockItem, adjustStock, deleteStockItem, addStockMap, deleteStockMap,
   updatePatient, deletePatient, saveSmsSettings,
 } from './actions'
+import { adStandart } from '@/lib/clinic-format'
 import type { KlinikRole } from '@/lib/muhasebe-owner'
 import SeriKamera from './SeriKamera'
 import UyelikRozet from '@/components/klinik-panel/UyelikRozet'
@@ -1865,7 +1866,12 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
             // listesi gibi görünmesin). Günün parası alt şeritte/raporda.
             const dayTxs = txsAll.filter(t => t.date === day && t.kind === 'islem')
             if (dayTxs.length === 0) return null
-            const nameOf = (pid: string) => patients.find(p => p.id === pid)?.name ?? '—'
+            // Kayitta adStandart uygulaniyor; eski kayitlar icin burada da
+            // gecirilir, boylece ekranda her ad ayni bicimde gorunur.
+            const nameOf = (pid: string) => {
+              const ham = patients.find(p => p.id === pid)?.name
+              return ham ? adStandart(ham) : '—'
+            }
             return (
               <div className="pt-2 space-y-1.5">
                 <div className="flex items-center justify-between px-1">

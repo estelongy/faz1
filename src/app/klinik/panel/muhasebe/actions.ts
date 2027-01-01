@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { sendInfoSms } from '@/lib/netgsm'
 import { duzgunAd, smsRandevuOlusturuldu, smsPaketPlanlandi } from './sms-metinleri'
+import { adStandart } from '@/lib/clinic-format'
 import { createClient } from '@/lib/supabase/server'
 import { getKlinikStaff, type KlinikRole } from '@/lib/muhasebe-owner'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
@@ -103,7 +104,7 @@ export async function addPatient(formData: FormData): Promise<Result> {
   }
 
   const { error } = await ctx.supabase.from('internal_patient').insert({
-    owner_id: ctx.clinicOwnerId, name, phone, notes, created_by: ctx.user.id,
+    owner_id: ctx.clinicOwnerId, name: adStandart(name), phone, notes, created_by: ctx.user.id,
   })
   if (error) {
     // DB trigger'i (yaris durumunda) devreye girerse ham mesaji gosterme
@@ -148,7 +149,7 @@ export async function updatePatient(id: string, formData: FormData): Promise<Res
 
   const { error } = await ctx.supabase
     .from('internal_patient')
-    .update({ name, phone, notes, updated_at: new Date().toISOString() })
+    .update({ name: adStandart(name), phone, notes, updated_at: new Date().toISOString() })
     .eq('id', id)
     .eq('owner_id', ctx.clinicOwnerId)
   if (error) return { ok: false, error: error.message }
@@ -408,7 +409,7 @@ export async function addQuickEntry(formData: FormData): Promise<QuickResult> {
     if (newPatientName.length > 120) return { ok: false, error: 'Hasta adı çok uzun.' }
     const { data, error } = await ctx.supabase.from('internal_patient').insert({
       owner_id: ctx.clinicOwnerId,
-      name: newPatientName,
+      name: adStandart(newPatientName),
       phone: newPatientPhone || null,
       created_by: ctx.user.id,
     }).select('id').single()
@@ -656,7 +657,7 @@ export async function createAppointment(formData: FormData): Promise<Appointment
   } else {
     const { data: created, error: pErr } = await ctx.supabase
       .from('internal_patient')
-      .insert({ owner_id: ctx.clinicOwnerId, name: fullName, phone, created_by: ctx.user.id })
+      .insert({ owner_id: ctx.clinicOwnerId, name: adStandart(fullName), phone, created_by: ctx.user.id })
       .select('id')
       .single()
     if (pErr || !created) return { ok: false, error: pErr?.message ?? 'Hasta kaydı oluşturulamadı.' }
