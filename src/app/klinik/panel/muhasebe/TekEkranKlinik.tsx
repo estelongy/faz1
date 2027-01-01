@@ -1984,16 +1984,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
               <p className="text-slate-400">Soldan hasta seç veya yukarıdan ara.</p>
             </div>
           ) : (
-            <div className="bg-slate-800/40 border border-slate-700/60 rounded-2xl p-4 space-y-4">
-              {/* ÜST BLOK — REZERVE ALAN (sabit 110px)
-                  Kunye satiri (54) + bosluk (16) + aksiyon cubugu (40).
-                  Olculdu: isim ne kadar uzun olursa olsun kunye 54'te
-                  kalir (truncate), aksiyon cubugu genis ekranda tek
-                  satir. Yuksekligi sabitliyoruz ki hasta degisince ya
-                  da uyelik kutusu acilinca kart ziplamasin — icerik az
-                  oldugunda alan bos kalir, cok oldugunda sikismaz.
-                  relative: takip notlari tahtasi buna yaslanir. */}
-              <div className="relative lg:h-[110px]">
+            <div className="relative bg-slate-800/40 border border-slate-700/60 rounded-2xl p-4 space-y-4">
               {/* Karne başlığı */}
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -2172,9 +2163,6 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                   Tam geçmiş →
                 </Link>
               </div>
-              </div>
-              {/* ↑ REZERVE ALAN burada biter. Asagisi (gecmis blogu)
-                  serbest: kayit sayisina gore uzar. */}
 
               {/* Gecmis: form acikken asagi iner, kapaninca yine ust sirada.
                   Boylece aksiyon formu her zaman ilk sirada gorunur. */}
