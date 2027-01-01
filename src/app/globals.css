@@ -98,6 +98,16 @@
      bu yuzden ::-webkit-scrollbar kurallari hic devreye girmiyordu.
      Cubuk artik var ama saydam; sag kenara gelince renklenir.
      Icerigi daraltmamasi icin sutuna negatif kenar + esit ic bosluk. */
+  /* Govde kalan alani doldurur. lg:flex-1 Tailwind sinifi grid uzerinde
+     devreye girmiyordu (olculdu: flex "0 1 auto"), govde icerigi kadar
+     kalip sag sutunu kirpiyordu. */
+  @media (min-width: 1024px) {
+    .klinik-panel-main > div > div > .grid {
+      flex: 1 1 0% !important;
+      min-height: 0 !important;
+    }
+  }
+
   /* Kaydirma cubugu — klinik panelindeki iki sutun.
      Tarayicinin kendi cubugu: yakalanir, suruklenir, dogru yerde durur.
      Yalnizca gorunumu ayarlanir. */
