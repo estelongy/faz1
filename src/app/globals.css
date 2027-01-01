@@ -105,10 +105,10 @@
   .scroll-hover { scrollbar-width: none; }
   .scroll-hover::-webkit-scrollbar { width: 0; height: 0; }
 
-  .scroll-sarmal { position: relative; }
+  .scroll-sarmal { position: relative; overflow: visible; }
   .scroll-cubuk {
     position: absolute;
-    right: 2px;
+    right: -11px;                      /* kart disinda, aradaki bosluga */
     width: 8px;
     height: 80px;                      /* ~2 cm sabit */
     border-radius: 9999px;

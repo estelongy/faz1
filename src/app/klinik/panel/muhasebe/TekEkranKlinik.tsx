@@ -234,7 +234,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
         if (!c) return
         const r = kutu.getBoundingClientRect()
         const icinde = e.clientY >= r.top && e.clientY <= r.bottom
-        const kenarda = icinde && e.clientX <= r.right && e.clientX >= r.right - ESIK
+        const kenarda = icinde && e.clientX <= r.right + 14 && e.clientX >= r.right - ESIK
         c.classList.toggle('gorunur', kenarda)
       })
     }
