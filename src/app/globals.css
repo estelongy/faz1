@@ -98,25 +98,23 @@
      bu yuzden ::-webkit-scrollbar kurallari hic devreye girmiyordu.
      Cubuk artik var ama saydam; sag kenara gelince renklenir.
      Icerigi daraltmamasi icin sutuna negatif kenar + esit ic bosluk. */
-  /* Tarayici cubugu GIZLI: boyunu tarayici icerik oranina gore hesapliyor
-     ve min-height ust sinir koymuyordu, cubuk uzun kaliyordu. Yerine
-     kendi cubugumuzu ciziyoruz (JS konumlandirir): sabit kisa boy,
-     kutunun sag kenarinda, icerigi daraltmaz. */
+  /* Sade kaydirma cubugu: ince, yuvarlak, her zaman gorunur.
+     Kendi cubugumuzu cizmek isi gereksiz karmasiklastirmisti. */
+  /* Tarayici cubugu gizli: boyunu icerik oranina gore hesapliyor,
+     ust sinir konulamiyor. Yerine her sutuna kendi cubugu ciziliyor. */
   .scroll-hover { scrollbar-width: none; }
   .scroll-hover::-webkit-scrollbar { width: 0; height: 0; }
 
-  .scroll-sarmal { position: relative; overflow: visible; }
   .scroll-cubuk {
-    position: absolute;
-    right: -11px;                      /* kart disinda, aradaki bosluga */
-    width: 8px;
+    position: fixed;
+    width: 9px;
     height: 80px;                      /* ~2 cm sabit */
     border-radius: 9999px;
     background-color: rgb(148 163 184);
     opacity: 0;
     transition: opacity .15s ease;
     pointer-events: none;
-    z-index: 20;
+    z-index: 50;
   }
   .scroll-cubuk.gorunur { opacity: 1; }
 

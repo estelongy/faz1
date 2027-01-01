@@ -194,69 +194,57 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
   // Taze server verisi geldiğinde overlay'ler görevini tamamladı → temizle
   useEffect(() => { resetOverlays() }, [txs, appointments, promises, packages, stockItems]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Kendi kaydirma cubugumuz: sabit kisa boy, kutunun sag kenarinda,
-  // yalnizca fare kenara yaklasinca gorunur. Tarayici cubugu gizli
-  // (boyunu icerik oranina gore hesapliyor, ust sinir konulamiyordu).
+  // Iki kaydirma cubugu: her sutuna bir tane, kutunun SAG DISINDA.
+  // position:fixed — ekran koordinatiyla calisir, izgaraya takilmaz.
+  // Tarayici cubugu gizli; boyunu icerik orani belirliyor, sabitlenemiyordu.
   useEffect(() => {
-    const ESIK = 24            // px — cubuk bolgesi sayilan sag serit
-    const BOY = 80             // px — cubugun sabit yuksekligi
-    const temizle: (() => void)[] = []
+    const BOY = 80, ESIK = 26, UZAKLIK = 4
+    const cubuklar = new Map<HTMLElement, HTMLElement>()
 
-    const kur = () => {
-      document.querySelectorAll<HTMLElement>('.scroll-hover').forEach(kutu => {
-        const ebeveyn = kutu.parentElement
-        if (!ebeveyn) return
-        ebeveyn.classList.add('scroll-sarmal')
-        let cubuk = ebeveyn.querySelector<HTMLElement>(':scope > .scroll-cubuk')
-        if (!cubuk) {
-          cubuk = document.createElement('div')
-          cubuk.className = 'scroll-cubuk'
-          ebeveyn.appendChild(cubuk)
-        }
-        const c = cubuk
-        const yerlestir = () => {
-          const kayar = kutu.scrollHeight > kutu.clientHeight + 2
-          if (!kayar) { c.style.display = 'none'; return }
-          c.style.display = ''
-          const oran = kutu.scrollTop / (kutu.scrollHeight - kutu.clientHeight)
-          const ust = kutu.offsetTop + oran * (kutu.clientHeight - BOY)
-          c.style.top = `${ust}px`
-        }
-        yerlestir()
-        kutu.addEventListener('scroll', yerlestir, { passive: true })
-        // Icerik sonradan yuklenince/boyut degisince yeniden hesapla:
-        // tek seferlik olcum "kaymiyor" deyip cubugu gizli birakiyordu.
-        const ro = new ResizeObserver(yerlestir)
-        ro.observe(kutu)
-        if (kutu.firstElementChild) ro.observe(kutu.firstElementChild)
-        temizle.push(() => {
-          kutu.removeEventListener('scroll', yerlestir)
-          ro.disconnect()
-        })
-      })
+    const cubukAl = (kutu: HTMLElement) => {
+      let c = cubuklar.get(kutu)
+      if (!c) {
+        c = document.createElement('div')
+        c.className = 'scroll-cubuk'
+        document.body.appendChild(c)
+        cubuklar.set(kutu, c)
+      }
+      return c
     }
 
-    const onMove = (e: MouseEvent) => {
+    const ciz = (e?: MouseEvent) => {
       document.querySelectorAll<HTMLElement>('.scroll-hover').forEach(kutu => {
-        const c = kutu.parentElement?.querySelector<HTMLElement>(':scope > .scroll-cubuk')
-        if (!c) return
+        const c = cubukAl(kutu)
+        const kayar = kutu.scrollHeight > kutu.clientHeight + 2
         const r = kutu.getBoundingClientRect()
-        const icinde = e.clientY >= r.top && e.clientY <= r.bottom
-        const kenarda = icinde && e.clientX <= r.right + 14 && e.clientX >= r.right - ESIK
-        c.classList.toggle('gorunur', kenarda)
+        if (!kayar || r.width === 0) { c.style.display = 'none'; return }
+        c.style.display = ''
+        const oran = kutu.scrollTop / (kutu.scrollHeight - kutu.clientHeight)
+        c.style.top = `${r.top + oran * (r.height - BOY)}px`
+        c.style.left = `${r.right + UZAKLIK}px`
+        if (e) {
+          const dikey = e.clientY >= r.top && e.clientY <= r.bottom
+          const yakin = dikey && e.clientX >= r.right - ESIK && e.clientX <= r.right + ESIK
+          c.classList.toggle('gorunur', yakin)
+        }
       })
     }
 
-    kur()
-    const gozcu = new MutationObserver(kur)
-    gozcu.observe(document.body, { childList: true, subtree: true })
-    window.addEventListener('mousemove', onMove, { passive: true })
+    const onScroll = () => ciz()
+    ciz()
+    window.addEventListener('mousemove', ciz, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true })
+    const zaman = window.setInterval(ciz, 500)   // icerik degisince yakala
     return () => {
-      gozcu.disconnect()
-      window.removeEventListener('mousemove', onMove)
-      temizle.forEach(f => f())
+      window.removeEventListener('mousemove', ciz)
+      window.removeEventListener('resize', onScroll)
+      document.removeEventListener('scroll', onScroll, { capture: true })
+      window.clearInterval(zaman)
+      cubuklar.forEach(c => c.remove())
     }
   }, [])
+
 
   const oid = () => `opt-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
 
