@@ -94,9 +94,10 @@
      icerige bindirmek icin negatif margin yerine saydam track +
      ince kenar veriyoruz; Firefox'ta cubuk gizli (scrollbar-width:none),
      fare ile kaydirma calisir. */
-  .scroll-hover {
-    scrollbar-width: none;
-  }
+  /* scrollbar-width:none Chromium'da da cubugu TAMAMEN kaldiriyordu,
+     bu yuzden ::-webkit-scrollbar kurallari hic devreye girmiyordu.
+     Cubuk artik var ama saydam; sag kenara gelince renklenir.
+     Icerigi daraltmamasi icin sutuna negatif kenar + esit ic bosluk. */
   .scroll-hover::-webkit-scrollbar {
     width: 10px;
     background: transparent;
