@@ -1760,7 +1760,12 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                     const pk = x.package_treatment_id ? pkgById.get(x.package_treatment_id) : null
                     const ad = x.treatment_type ?? x.appointment_type ?? (pk ? pk.name : 'Randevu')
                     return (
-                      <span key={x.id} className="block text-[11px] text-violet-200 font-bold uppercase tracking-[0.03em] truncate leading-snug">
+                      /* style: globals.css'te ".klinik-panel-main .text-[11px]
+                         { font-size:14px !important }" var (panel genelinde
+                         yazilar ~3px buyutulmus). Sinifla gecilemedigi icin
+                         punto satir ici veriliyor. */
+                      <span key={x.id} style={{ fontSize: '11px' }}
+                        className="block text-violet-200 font-bold uppercase tracking-[0.03em] truncate leading-snug">
                         {ad}
                         {pk && <span className="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-300 whitespace-nowrap">📦 {pk.done}/{pk.session_total}</span>}
                       </span>
