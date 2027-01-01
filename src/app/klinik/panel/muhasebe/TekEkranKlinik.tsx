@@ -1118,11 +1118,10 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
 
           <button onClick={() => shiftDay(1)} className="px-2.5 py-1.5 text-lg leading-none rounded-lg bg-slate-800/60 text-slate-300 hover:text-white hover:bg-slate-700/60" aria-label="Sonraki gün">›</button>
 
-          {/* Hep gorunur: bugunken soluk ve basilamaz, serit oynamaz. */}
+          {/* Gorunum sabit: bugunken de ayni renk, serit oynamaz. */}
           <button onClick={() => setDay(todayIso())}
-            disabled={day === todayIso()}
-            className={`ml-0.5 px-2.5 py-1.5 text-xs font-bold rounded-lg whitespace-nowrap ${day === todayIso() ? 'bg-slate-800/60 text-slate-500 cursor-default' : 'bg-violet-600/25 text-violet-200 hover:bg-violet-600/40'}`}
-            title={day === todayIso() ? 'Zaten bugündesiniz' : 'Bugüne dön'}>Bugün</button>
+            className="ml-0.5 px-2.5 py-1.5 text-xs font-bold rounded-lg whitespace-nowrap bg-violet-600/25 text-violet-200 hover:bg-violet-600/40"
+            title="Bugüne dön">Bugün</button>
         </div>
         <div className="relative flex-1 min-w-[200px] max-w-sm">
           <input
