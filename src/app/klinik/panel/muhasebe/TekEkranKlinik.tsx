@@ -1903,7 +1903,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                         <span className="text-white text-sm font-semibold truncate">{nameOf(pid)}</span>
                         <span className="text-right shrink-0 min-w-0">
                           {list.map(t => (
-                            <span key={t.id} className="block text-sm text-slate-200 font-semibold truncate">{t.label}</span>
+                            <span key={t.id} className="block text-[13px] leading-snug text-slate-200 font-semibold uppercase tracking-[0.01em] truncate">{t.label}</span>
                           ))}
                         </span>
                       </div>
@@ -2137,7 +2137,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                                     <span className="text-xs text-slate-500 tabular-nums shrink-0">
                                       {new Date(t.date + 'T12:00:00').toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: '2-digit' })}
                                     </span>
-                                    <span className="text-sm text-slate-200 truncate">
+                                    <span className="text-[13px] text-slate-200 uppercase tracking-[0.01em] truncate">
                                       {t.kind === 'tahsilat' ? (t.label || 'Tahsilat') : t.label}
                                     </span>
                                   </div>
@@ -2902,7 +2902,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                                     <span className="text-xs text-slate-500 tabular-nums shrink-0">
                                       {new Date(t.date + 'T12:00:00').toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: '2-digit' })}
                                     </span>
-                                    <span className="text-sm text-slate-200 truncate">
+                                    <span className="text-[13px] text-slate-200 uppercase tracking-[0.01em] truncate">
                                       {t.kind === 'tahsilat' ? (t.label || 'Tahsilat') : t.label}
                                     </span>
                                   </div>
