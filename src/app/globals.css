@@ -98,24 +98,27 @@
      bu yuzden ::-webkit-scrollbar kurallari hic devreye girmiyordu.
      Cubuk artik var ama saydam; sag kenara gelince renklenir.
      Icerigi daraltmamasi icin sutuna negatif kenar + esit ic bosluk. */
-  .scroll-hover::-webkit-scrollbar {
-    width: 20px;
-    background: transparent;
-  }
-  .scroll-hover::-webkit-scrollbar-track { background: transparent; }
-  /* Cubuk gizli durur; YALNIZCA fare kutunun sag kenarina (cubuk
-     bolgesine) gelince belirir. Bolge tespiti CSS ile yapilamaz,
-     bu yuzden .cubuk-yakin sinifini bir dinleyici ekler. */
-  .scroll-hover::-webkit-scrollbar-thumb {
-    background-color: transparent;
+  /* Tarayici cubugu GIZLI: boyunu tarayici icerik oranina gore hesapliyor
+     ve min-height ust sinir koymuyordu, cubuk uzun kaliyordu. Yerine
+     kendi cubugumuzu ciziyoruz (JS konumlandirir): sabit kisa boy,
+     kutunun sag kenarinda, icerigi daraltmaz. */
+  .scroll-hover { scrollbar-width: none; }
+  .scroll-hover::-webkit-scrollbar { width: 0; height: 0; }
+
+  .scroll-sarmal { position: relative; }
+  .scroll-cubuk {
+    position: absolute;
+    right: 2px;
+    width: 8px;
+    height: 80px;                      /* ~2 cm sabit */
     border-radius: 9999px;
-    border: 2px solid transparent;    /* ic bosluk: cubuk kenara yapismaz */
-    background-clip: padding-box;
-    min-height: 90px;                 /* ~2.5 cm: cok kisalmasin */
-  }
-  .scroll-hover.cubuk-yakin::-webkit-scrollbar-thumb {
     background-color: rgb(148 163 184);
+    opacity: 0;
+    transition: opacity .15s ease;
+    pointer-events: none;
+    z-index: 20;
   }
+  .scroll-cubuk.gorunur { opacity: 1; }
 
   /* EsteStore — brand morph button (text fade-up + progress bar) */
   @keyframes brand-morph-in {

@@ -194,20 +194,60 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
   // Taze server verisi geldiğinde overlay'ler görevini tamamladı → temizle
   useEffect(() => { resetOverlays() }, [txs, appointments, promises, packages, stockItems]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Kaydirma cubugu yalnizca fare kutunun SAG KENARINA yaklasinca belirir.
-  // CSS :hover tum kutuyu kapsar; bolge ayrimi ancak boyle yapilabiliyor.
+  // Kendi kaydirma cubugumuz: sabit kisa boy, kutunun sag kenarinda,
+  // yalnizca fare kenara yaklasinca gorunur. Tarayici cubugu gizli
+  // (boyunu icerik oranina gore hesapliyor, ust sinir konulamiyordu).
   useEffect(() => {
-    const ESIK = 18 // px — cubuk bolgesi sayilan sag serit
-    const onMove = (e: MouseEvent) => {
-      document.querySelectorAll<HTMLElement>('.scroll-hover').forEach(el => {
-        const r = el.getBoundingClientRect()
-        const icinde = e.clientY >= r.top && e.clientY <= r.bottom
-        const kenarda = icinde && e.clientX <= r.right && e.clientX >= r.right - ESIK
-        el.classList.toggle('cubuk-yakin', kenarda)
+    const ESIK = 24            // px — cubuk bolgesi sayilan sag serit
+    const BOY = 80             // px — cubugun sabit yuksekligi
+    const temizle: (() => void)[] = []
+
+    const kur = () => {
+      document.querySelectorAll<HTMLElement>('.scroll-hover').forEach(kutu => {
+        const ebeveyn = kutu.parentElement
+        if (!ebeveyn) return
+        ebeveyn.classList.add('scroll-sarmal')
+        let cubuk = ebeveyn.querySelector<HTMLElement>(':scope > .scroll-cubuk')
+        if (!cubuk) {
+          cubuk = document.createElement('div')
+          cubuk.className = 'scroll-cubuk'
+          ebeveyn.appendChild(cubuk)
+        }
+        const c = cubuk
+        const yerlestir = () => {
+          const kayar = kutu.scrollHeight > kutu.clientHeight + 2
+          if (!kayar) { c.style.display = 'none'; return }
+          c.style.display = ''
+          const oran = kutu.scrollTop / (kutu.scrollHeight - kutu.clientHeight)
+          const ust = kutu.offsetTop + oran * (kutu.clientHeight - BOY)
+          c.style.top = `${ust}px`
+        }
+        yerlestir()
+        kutu.addEventListener('scroll', yerlestir, { passive: true })
+        temizle.push(() => kutu.removeEventListener('scroll', yerlestir))
       })
     }
+
+    const onMove = (e: MouseEvent) => {
+      document.querySelectorAll<HTMLElement>('.scroll-hover').forEach(kutu => {
+        const c = kutu.parentElement?.querySelector<HTMLElement>(':scope > .scroll-cubuk')
+        if (!c) return
+        const r = kutu.getBoundingClientRect()
+        const icinde = e.clientY >= r.top && e.clientY <= r.bottom
+        const kenarda = icinde && e.clientX <= r.right && e.clientX >= r.right - ESIK
+        c.classList.toggle('gorunur', kenarda)
+      })
+    }
+
+    kur()
+    const gozcu = new MutationObserver(kur)
+    gozcu.observe(document.body, { childList: true, subtree: true })
     window.addEventListener('mousemove', onMove, { passive: true })
-    return () => window.removeEventListener('mousemove', onMove)
+    return () => {
+      gozcu.disconnect()
+      window.removeEventListener('mousemove', onMove)
+      temizle.forEach(f => f())
+    }
   }, [])
 
   const oid = () => `opt-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
@@ -1646,7 +1686,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
       <div className="grid lg:grid-cols-[340px,1fr] gap-4 items-start lg:items-stretch lg:flex-1 lg:min-h-0 lg:overflow-hidden">
 
         {/* SOL — GÜN AKIŞI veya ALACAKLAR */}
-        <div className={`space-y-2 lg:min-h-0 lg:overflow-y-auto lg:-mr-5 lg:pr-5 scroll-hover ${mobilePanelOpen ? 'hidden lg:block' : ''}`}>
+        <div className={`space-y-2 lg:min-h-0 lg:overflow-y-auto scroll-hover ${mobilePanelOpen ? 'hidden lg:block' : ''}`}>
 
           {/* SABAH HATIRLATMA ŞERİDİ — bugüne bakarken, gönderilmemiş varsa.
               wa.me otomatik gönderemez (link tıklanmalı); bu şerit sabah
@@ -1927,7 +1967,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
         </div>
 
         {/* SAĞ — HASTA KARNESİ */}
-        <div className={`lg:min-h-0 lg:overflow-y-auto lg:-mr-5 lg:pr-5 scroll-hover ${mobilePanelOpen ? '' : 'hidden lg:block'}`}>
+        <div className={`lg:min-h-0 lg:overflow-y-auto scroll-hover ${mobilePanelOpen ? '' : 'hidden lg:block'}`}>
           {!selected ? (
             <div className="text-center py-16 bg-slate-800/20 border border-dashed border-slate-700 rounded-2xl">
               <p className="text-slate-400">Soldan hasta seç veya yukarıdan ara.</p>
