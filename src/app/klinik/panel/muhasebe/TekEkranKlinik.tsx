@@ -1874,7 +1874,9 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                     <span className="text-slate-500 font-normal"> · {new Set(dayTxs.map(t => t.patient_id)).size} hasta</span>
                   </span>
                 </div>
-                {/* Hasta bazında tek kart: o gün yapılan işlemler alt alta */}
+                {/* GÜN KARTLARI — gün akışındaki hasta kartları.
+                    Hasta başına tek kart: solda ad, sağda o gün yapılan
+                    işlemler alt alta, altta toplam + ödeme durumu. */}
                 {Array.from(
                   dayTxs.reduce((m, t) => {
                     m.set(t.patient_id, [...(m.get(t.patient_id) ?? []), t])

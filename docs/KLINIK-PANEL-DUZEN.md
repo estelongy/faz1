@@ -29,6 +29,20 @@ Doğru seçici: `.klinik-panel-main > div > div`
 
 ---
 
+## 1b. Adlandırma
+
+Konuşurken kullanılan adlar:
+
+| Ad | Nerede | Kodda |
+|---|---|---|
+| **Gün kartları** | Sol sütun, "Yapılan işlemler" altındaki hasta kutuları | `{/* GÜN KARTLARI */}` |
+| **Gün akışı** | Sol sütunun tamamı | `.grid` ilk çocuk |
+| **Hasta kartı** | Sağ sütunun tamamı | `.grid` ikinci çocuk |
+| **Araç çubuğu** | Tarih + arama + Hastalar/Takvim şeridi | `.flex-wrap` |
+| **Alt şerit** | Ekranın dibindeki özet satırı | `.sm:sticky.bottom-0` |
+
+---
+
 ## 2. Ölçüler (1920×1030 ekranda, canlıdan ölçüldü)
 
 | Ne | Değer |
