@@ -1739,20 +1739,21 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                 className={`rounded-xl border p-3 cursor-pointer transition-colors ${isSel ? 'bg-violet-500/10 border-violet-500/40' : 'bg-slate-800/40 border-slate-700/60 hover:border-slate-500'}`}
                 onClick={() => pickPatient(a.patient_id)}>
 
-                {/* Klinik kartı disiplini: saat sabit, isim sarar (kırpılmaz) */}
-                <div className="flex items-start gap-2.5">
-                  <span className="text-white font-black text-sm tabular-nums shrink-0 leading-tight">{time}</span>
-                  <h3 className="min-w-0 flex-1 text-white text-sm font-semibold line-clamp-2 leading-tight">
+                {/* Ad solda, saat sag ustte (17px). Olculdu: isim alani 269px,
+                    en uzun ad 158px — kirpilma olmaz, tek satir yeter. */}
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="min-w-0 text-white text-sm font-semibold truncate leading-tight">
                     {p?.name ?? '—'}
                   </h3>
+                  <span className="text-violet-200 font-semibold text-[17px] tabular-nums shrink-0 leading-tight">{time}</span>
                 </div>
-                {/* İşlemler kendi satırında, sağa yaslı, her biri alt alta */}
-                <div className="text-right mt-1">
+                {/* Islem adlari sola yasli, buyuk harf (gun kartlariyla ayni). */}
+                <div className="mt-0.5">
                   {grup.map(x => {
                     const pk = x.package_treatment_id ? pkgById.get(x.package_treatment_id) : null
                     const ad = x.treatment_type ?? x.appointment_type ?? (pk ? pk.name : 'Randevu')
                     return (
-                      <span key={x.id} className="block text-sm text-slate-200 font-semibold line-clamp-1">
+                      <span key={x.id} className="block text-[13px] text-violet-200 font-semibold uppercase tracking-[0.01em] truncate leading-snug">
                         {ad}
                         {pk && <span className="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-300 whitespace-nowrap">📦 {pk.done}/{pk.session_total}</span>}
                       </span>
@@ -1774,7 +1775,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                         title={grup.length > 1
                           ? `Düzenle: ${x.treatment_type ?? x.appointment_type ?? 'randevu'}`
                           : 'Randevuyu düzenle (saat / süre / işlem)'}
-                        className={`text-xs font-bold shrink-0 ${editAppt?.id === x.id ? 'text-violet-300' : 'text-slate-600 hover:text-violet-300'}`}
+                        className={`text-base font-bold shrink-0 leading-none ${editAppt?.id === x.id ? 'text-violet-300' : 'text-slate-400 hover:text-violet-300'}`}
                         aria-label="Randevuyu düzenle">
                         ✎{grup.length > 1 ? <span className="text-[9px]">{i + 1}</span> : null}
                       </button>
@@ -1802,7 +1803,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                           title={grup.length > 1
                             ? `Sil: ${x.treatment_type ?? x.appointment_type ?? 'randevu'}`
                             : 'Randevuyu sil'}
-                          className="text-slate-600 hover:text-rose-300 text-xs font-bold shrink-0" aria-label="Randevuyu sil">
+                          className="text-slate-400 hover:text-rose-300 text-base font-bold shrink-0 leading-none" aria-label="Randevuyu sil">
                           ✕{grup.length > 1 ? <span className="text-[9px]">{i + 1}</span> : null}
                         </button>
                       )
@@ -1812,7 +1813,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                       const link = waLinkFor(grup, day === todayIso() ? 'hatirlatma' : 'olusturuldu')
                       if (!link) {
                         return (
-                          <span className="text-[10px] text-slate-600 shrink-0" title="Hastanın telefonu kayıtlı değil — hasta kartından ekleyin">
+                          <span className="text-base text-slate-500 shrink-0 leading-none" title="Hastanın telefonu kayıtlı değil — hasta kartından ekleyin">
                             📵
                           </span>
                         )
@@ -1821,7 +1822,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                         <a href={link} target="_blank" rel="noopener noreferrer"
                           onClick={() => setWaGonderildi(prev => new Set(prev).add(grup[0].id))}
                           title={day === todayIso() ? 'WhatsApp ile bugünkü randevuyu hatırlat' : 'WhatsApp ile randevu bilgisi gönder'}
-                          className={`text-xs shrink-0 ${waGonderildi.has(grup[0].id) ? 'opacity-40' : 'hover:scale-110'} transition-transform`}>
+                          className={`text-base shrink-0 leading-none ${waGonderildi.has(grup[0].id) ? 'opacity-40' : 'hover:scale-110'} transition-transform`}>
                           💬
                         </a>
                       )
