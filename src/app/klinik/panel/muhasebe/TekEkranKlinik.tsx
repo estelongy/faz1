@@ -1978,13 +1978,17 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
         </div>
 
         {/* SAĞ — HASTA KARNESİ */}
-        <div className={`lg:min-h-0 lg:overflow-y-auto kaydir ${mobilePanelOpen ? '' : 'hidden lg:block'}`}>
+        <div className={`lg:min-h-0 lg:flex lg:flex-col lg:overflow-hidden ${mobilePanelOpen ? '' : 'hidden lg:block'}`}>
           {!selected ? (
             <div className="text-center py-16 bg-slate-800/20 border border-dashed border-slate-700 rounded-2xl">
               <p className="text-slate-400">Soldan hasta seç veya yukarıdan ara.</p>
             </div>
           ) : (
-            <div className="relative bg-slate-800/40 border border-slate-700/60 rounded-2xl p-4 space-y-4">
+            <div className="relative bg-slate-800/40 border border-slate-700/60 rounded-2xl p-4 space-y-4
+                            lg:flex lg:flex-col lg:min-h-0 lg:h-full lg:space-y-0">
+              {/* ŞERİT — SABİT: künye · takip notları · para · aksiyon
+                  düğmeleri. Gövde kayarken bu şerit tepede kalır. */}
+              <div className="lg:flex-none space-y-4 lg:pb-4">
               {/* Karne başlığı */}
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -2070,6 +2074,32 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                   <p className="text-xs text-slate-500 mt-0.5">{selected.treatment_count} işlem · {TRY(selected.total_amount)}</p>
                 </div>
               </div>
+              {/* Aksiyon çubuğu */}
+              <div className="flex flex-wrap gap-2">
+                {(['islem', 'tahsilat', 'randevu', 'foto'] as const).map(k => (
+                  <button key={k}
+                    onClick={() => {
+                      setOpenForm(openForm === k ? null : k)
+                      setFromApptId(null)
+                      if (k === 'randevu') {
+                        setRandevuPkgId(activePackages.length === 1 ? activePackages[0].treatment_id : '')
+                        setRandevuTarih(day)
+                        setRandevuSaat('')
+                      }
+                    }}
+                    className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors ${openForm === k ? 'bg-violet-600 text-white' : 'bg-slate-700/60 text-slate-200 hover:bg-slate-600'}`}>
+                    + {k === 'islem' ? 'İşlem' : k === 'tahsilat' ? 'Tahsilat' : k === 'randevu' ? 'Randevu' : 'Foto'}
+                  </button>
+                ))}
+                <Link href={`/klinik/panel/muhasebe/${selected.id}`} className="ml-auto px-3 py-2 text-xs font-semibold text-slate-400 hover:text-white">
+                  Tam geçmiş →
+                </Link>
+              </div>
+              </div>
+
+              {/* GÖVDE — kayar: üyelik, aksiyon formları, geçmiş, paketler,
+                  fotoğraflar, yaklaşan randevular, ödeme sözleri. */}
+              <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto kaydir space-y-4">
 
               {/* ── Üyelik başlatma: kutucuk → SMS → kod ──
                   Hasta onaylamadan üye olmuyor; rıza SMS ile kanıtlanıyor. */}
@@ -2141,28 +2171,6 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                   )}
                 </div>
               )}
-
-              {/* Aksiyon çubuğu */}
-              <div className="flex flex-wrap gap-2">
-                {(['islem', 'tahsilat', 'randevu', 'foto'] as const).map(k => (
-                  <button key={k}
-                    onClick={() => {
-                      setOpenForm(openForm === k ? null : k)
-                      setFromApptId(null)
-                      if (k === 'randevu') {
-                        setRandevuPkgId(activePackages.length === 1 ? activePackages[0].treatment_id : '')
-                        setRandevuTarih(day)
-                        setRandevuSaat('')
-                      }
-                    }}
-                    className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors ${openForm === k ? 'bg-violet-600 text-white' : 'bg-slate-700/60 text-slate-200 hover:bg-slate-600'}`}>
-                    + {k === 'islem' ? 'İşlem' : k === 'tahsilat' ? 'Tahsilat' : k === 'randevu' ? 'Randevu' : 'Foto'}
-                  </button>
-                ))}
-                <Link href={`/klinik/panel/muhasebe/${selected.id}`} className="ml-auto px-3 py-2 text-xs font-semibold text-slate-400 hover:text-white">
-                  Tam geçmiş →
-                </Link>
-              </div>
 
               {/* Gecmis: form acikken asagi iner, kapaninca yine ust sirada.
                   Boylece aksiyon formu her zaman ilk sirada gorunur. */}
@@ -3286,6 +3294,7 @@ export default function TekEkranKlinik({ role, displayName, patients, appointmen
                 )
               })()}
 
+              </div>{/* /GÖVDE */}
             </div>
           )}
         </div>
