@@ -43,10 +43,10 @@ export default function TakipNotlari({
   }
 
   return (
-    /* Tahta, kunye ile para sutunu arasindaki hucre: flex-1 ile
-       aradaki tum bosluga yayilir. Yuksekligi 110px sabit, self-start
-       ile satiri uzatmaz; sigmayan not overflow-hidden ile gorunmez. */
-    <div className="hidden lg:flex flex-col flex-1 min-w-0 self-start h-[110px] overflow-hidden
+    /* Tahta akistan cikarildi (absolute): boylece isim/kunye alaninin
+       genisligini sikistirmaz. Sol kenar Foto dugmesinin sagi, sag
+       kenar para sutunu; yukseklik 110px sabit, kart uzasa da uzamaz. */
+    <div className="hidden lg:flex flex-col absolute top-4 right-[150px] h-[110px] w-[300px] shrink-0 overflow-hidden
                     rounded-lg bg-slate-900/30 border border-slate-700/50 px-2 py-1.5">
       <div className="flex items-center justify-between shrink-0 mb-1">
         <span style={{ fontSize: '9px' }}
