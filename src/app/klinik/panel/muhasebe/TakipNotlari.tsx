@@ -46,7 +46,7 @@ export default function TakipNotlari({
     /* Tahta akistan cikarildi (absolute): boylece isim/kunye alaninin
        genisligini sikistirmaz. Sol kenar Foto dugmesinin sagi, sag
        kenar para sutunu; yukseklik 110px sabit, kart uzasa da uzamaz. */
-    <div className="hidden lg:flex flex-col absolute top-4 right-[150px] h-[110px] w-[300px] shrink-0 overflow-hidden
+    <div className="hidden lg:flex flex-col absolute top-4 left-[450px] right-[150px] h-[110px] overflow-hidden
                     rounded-lg bg-slate-900/30 border border-slate-700/50 px-2 py-1.5">
       <div className="flex items-center justify-between shrink-0 mb-1">
         <span style={{ fontSize: '9px' }}
